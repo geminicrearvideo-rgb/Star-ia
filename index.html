@@ -113,8 +113,8 @@ async function fb(met, ruta, datos) {
 }
 
 /* ---------- confirmación y paso a WhatsApp ---------- */
-let cuenta3 = null;
-const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido desde la web");
+let cuenta3 = null, COD = "";
+const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Pedido " + COD);
 function modal(ok, titulo, texto, ir) {
   clearTimeout(cuenta3);
   $("mi").textContent = ok ? "✅" : "⚠️"; $("mt").textContent = titulo; $("mp").textContent = texto;
@@ -164,9 +164,10 @@ function cuenta() { const n = SEL.size; $("enviar").disabled = !n || !EST;
 $("enviar").onclick = async () => {
   $("enviar").disabled = true;
   try {
-    await fb("POST", "pedidos/" + T, { accion: "enviar", t: Date.now(), ids: [...SEL].join(",") });
+    const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
+    await fb("POST", "pedidos/" + T, { accion: "enviar", t, ids: [...SEL].join(",") });
     SEL.clear(); pintar();
-    modal(true, "Pedido enviado", "El bot recibió tu petición y te manda los stickers en el chat.", true);
+    modal(true, "Pedido listo", "En WhatsApp toca ENVIAR el mensaje para confirmar y el bot te manda los stickers.", true);
   } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); cuenta(); }
 };
 
@@ -246,8 +247,9 @@ $("gen").onclick = async () => {
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: blob });
     if (!up.ok) throw new Error("subida " + up.status);
-    await fb("POST", "pedidos/" + T, { accion: "crear", t: Date.now(), slot: sl, seg: +(b - a).toFixed(2), sonido: con });
-    modal(true, "Sticker enviado", "El bot recibió tu video y lo está procesando.", true);
+    const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
+    await fb("POST", "pedidos/" + T, { accion: "crear", t, slot: sl, seg: +(b - a).toFixed(2), sonido: con });
+    modal(true, "Video listo", "En WhatsApp toca ENVIAR el mensaje para confirmar y el bot crea tu sticker.", true);
     $("est").textContent = "";
   } catch (e) { modal(false, "No se pudo crear", /40[13]/.test(e.message) ? VENCIDO : "Inténtalo de nuevo. (" + (e.message || e) + ")"); $("est").textContent = ""; }
   finally { ocupado = false; $("gen").disabled = false; vid.currentTime = a; }
