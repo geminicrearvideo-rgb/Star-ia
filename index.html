@@ -114,7 +114,7 @@ async function fb(met, ruta, datos) {
 
 /* ---------- confirmación y paso a WhatsApp ---------- */
 let cuenta3 = null, COD = "";
-const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Pedido " + COD);
+const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD);
 function modal(ok, titulo, texto, ir) {
   clearTimeout(cuenta3);
   $("mi").textContent = ok ? "✅" : "⚠️"; $("mt").textContent = titulo; $("mp").textContent = texto;
