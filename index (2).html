@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star IA · Stickers</title>
+<style>
+:root{--bg:#140a28;--card:#2a1155;--deep:#1d0e3d;--acc:#b44cff;--txt:#f1eaff;--mut:#a897d6;--bad:#ff5c8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:14px 14px 96px}
+h1{font-size:19px;margin:0 0 10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button,.btn{border:0;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;background:var(--card);color:var(--txt)}
+.tabs button.on,.btn.pri{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.4}
+.aviso{background:#4a1330;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:0;border-radius:20px;padding:7px 12px;font-size:13px;background:var(--card);color:var(--mut)}
+.chips button.on{background:var(--acc);color:#fff}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.s{position:relative;background:var(--card);border-radius:12px;padding:5px;border:3px solid transparent}
+.s.sel{border-color:var(--bad);background:#3d1a6e}
+.s img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--deep);border-radius:8px;display:block}
+.s .tag{position:absolute;top:8px;left:8px;font-size:11px;background:#000a;border-radius:8px;padding:1px 6px}
+.s .pl{position:absolute;bottom:8px;right:8px;border:0;border-radius:50%;width:30px;height:30px;background:var(--acc);color:#fff}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--deep);border-top:1px solid #3a2270;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center}
+.barra span{flex:1;font-size:13px;color:var(--mut)}
+.box{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px}
+canvas{width:100%;max-width:340px;aspect-ratio:1;background:repeating-conic-gradient(#2d1a52 0 25%,#241345 0 50%) 0 0/20px 20px;border-radius:12px;display:block;margin:0 auto;touch-action:none}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+input[type=range]{width:100%}
+.fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.on{display:flex}
+.modal>div{background:var(--card);border-radius:18px;padding:20px;max-width:340px;text-align:center}
+.modal a{display:block;text-decoration:none;margin-top:10px}
+.mut{color:var(--mut);font-size:13px}
+</style></head><body>
+<h1>⭐ Star IA · Stickers</h1>
+<div class="tabs"><button id="t1" class="on">📚 Mis stickers</button><button id="t2">✂️ Crear sticker</button></div>
+<div id="aviso" class="aviso" hidden></div>
+
+<section id="p1">
+  <div class="chips" id="chips"></div>
+  <div id="g"></div>
+  <p class="mut" id="vacio" hidden>No hay stickers para mostrar.</p>
+  <div class="barra"><span id="cuenta">Toca los stickers que quieras recibir.</span>
+    <button class="btn pri" id="enviar" disabled>Enviar al chat</button></div>
+</section>
+
+<section id="p2" hidden>
+  <div class="box">
+    <input type="file" id="f" accept="video/*">
+    <p class="mut">Elige un video de tu galería (máx. <span id="mx"></span> min). El sticker dura hasta <span id="ms"></span> s.</p>
+  </div>
+  <div id="ed" hidden><div class="box">
+    <canvas id="cv" width="512" height="512"></canvas>
+    <p class="mut" style="text-align:center">Arrastra para mover · usa el zoom para acercar</p>
+    <label>🔍 Zoom <input type="range" id="zm" min="1" max="4" step="0.05" value="1"></label>
+    <label>⏱ Inicio <input type="range" id="a" min="0" max="1" step="0.1" value="0"></label>
+    <label>⏱ Fin <input type="range" id="b" min="0" max="1" step="0.1" value="1"></label>
+    <p id="tr" style="font-weight:600"></p>
+    <label>🎚 Calidad <select id="q"><option value="1200000">Alta</option><option value="700000" selected>Media</option><option value="350000">Baja (más liviano)</option></select></label>
+    <label><input type="checkbox" id="snd" checked> Con sonido</label>
+    <div class="fila"><button class="btn" id="pv">▶ Vista previa</button><button class="btn pri" id="gen">✨ Crear sticker</button></div>
+    <p class="mut" id="est"></p>
+  </div></div>
+</section>
+
+<div class="modal" id="m"><div>
+  <div style="font-size:42px" id="mi">✅</div>
+  <h2 id="mt" style="margin:6px 0"></h2>
+  <p class="mut" id="mp"></p>
+  <a class="btn pri" id="wa">💬 Abrir WhatsApp</a>
+  <a class="btn" href="#" id="mc">Seguir aquí</a>
+</div></div>
+
+<script>
+/* ======== CONFIGURA ESTO ======== */
+const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
+const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";   // la misma URL que pusiste en web_pedidos.py
+const WA_NUM = "";           // número del bot con código de país, sin +  (ej. 51912345678)
+const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+const T = new URLSearchParams(location.search).get("t");
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+$("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
+function aviso(t) { $("aviso").hidden = false; $("aviso").textContent = t; }
+function tab(n) { $("p1").hidden = n != 1; $("p2").hidden = n != 2; $("t1").classList.toggle("on", n == 1); $("t2").classList.toggle("on", n == 2); }
+$("t1").onclick = () => tab(1); $("t2").onclick = () => tab(2);
+
+/* ---------- Firebase (REST, sin conexión abierta: no gasta cuota de conexiones) ---------- */
+let tok = null, tokExp = 0;
+async function auth() {
+  if (tok && Date.now() < tokExp - 300000) return tok;
+  const rt = ls.get("rt");
+  if (rt) {
+    const r = await (await fetch("https://securetoken.googleapis.com/v1/token?key=" + FB_KEY, { method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(rt) })).json();
+    if (r.id_token) { tok = r.id_token; tokExp = Date.now() + r.expires_in * 1000; ls.set("rt", r.refresh_token); return tok; }
+  }
+  const r = await (await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FB_KEY, { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' })).json();
+  tok = r.idToken; tokExp = Date.now() + r.expiresIn * 1000; ls.set("rt", r.refreshToken);
+  return tok;
+}
+async function fb(met, ruta, datos) {
+  const r = await fetch(`${DB}/${ruta}.json?auth=${await auth()}`, { method: met, body: datos ? JSON.stringify(datos) : undefined });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+/* ---------- confirmación y paso a WhatsApp ---------- */
+let cuenta3 = null;
+const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido desde la web");
+function modal(ok, titulo, texto, ir) {
+  clearTimeout(cuenta3);
+  $("mi").textContent = ok ? "✅" : "⚠️"; $("mt").textContent = titulo; $("mp").textContent = texto;
+  $("wa").hidden = !ok; $("wa").href = WA(); $("m").classList.add("on");
+  if (ok && ir) { let n = 3; const paso = () => { if (!$("m").classList.contains("on")) return;
+    if (n == 0) { location.href = WA(); return; } $("mp").textContent = texto + ` Abriendo WhatsApp en ${n}…`; n--; cuenta3 = setTimeout(paso, 1000); }; paso(); }
+}
+$("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").classList.remove("on"); };
+const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
+
+/* ---------- catálogo ---------- */
+let CAT = [], EST = null, filtro = "todos"; const SEL = new Set();
+const TIPOS = { todos: "Todos", sonido: "🔊 Con sonido", animado: "🎞 Animados", estatico: "🖼 Imágenes" };
+$("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) => `<button data-k="${k}" class="${k == "todos" ? "on" : ""}">${v}</button>`).join("");
+$("chips").onclick = e => { const k = e.target.dataset.k; if (!k) return; filtro = k;
+  [...$("chips").children].forEach(b => b.classList.toggle("on", b.dataset.k == k)); pintar(); };
+const ruta = k => k.split("/").map(encodeURIComponent).join("/");
+
+async function cargar() {
+  if (!T) { aviso("Abre esta página desde el link que te manda el bot, para que sepa quién eres."); return pintar(); }
+  try {
+    EST = await fb("GET", "estado/" + T);
+    if (!EST) { aviso(VENCIDO); return pintar(); }
+    let c = null; try { c = JSON.parse(ls.get("cat") || "null"); } catch (e) {}
+    if (!c || Date.now() - c.t > 600000) { c = { t: Date.now(), d: await fb("GET", "catalogo") }; ls.set("cat", JSON.stringify(c)); }
+    const d = c.d || {}, b = d.bases || {};
+    CAT = (d.s || []).map(s => ({ id: s.i, tipo: s.t, img: (b[s.a] || "") + "/" + ruta(s.k), audio: s.u ? (b[s.a] || "") + "/" + ruta(s.u) : "" }));
+  } catch (e) { aviso("No pude cargar los stickers. Intenta de nuevo en un momento."); }
+  pintar();
+}
+function pintar() {
+  const lista = CAT.filter(s => filtro == "todos" || s.tipo.startsWith(filtro));
+  $("vacio").hidden = lista.length > 0; $("g").innerHTML = "";
+  for (const s of lista) {
+    const d = document.createElement("div"); d.className = "s" + (SEL.has(s.id) ? " sel" : "");
+    d.innerHTML = `<img loading="lazy" src="${s.img}" alt="">` + (s.audio ? `<span class="tag">🔊</span>` : "");
+    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.textContent = "▶";
+      b.onclick = e => { e.stopPropagation(); new Audio(s.audio).play(); }; d.appendChild(b); }
+    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return;
+      d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
+    $("g").appendChild(d);
+  }
+  cuenta();
+}
+function cuenta() { const n = SEL.size; $("enviar").disabled = !n || !EST;
+  $("cuenta").textContent = n ? `${n} seleccionado(s) (máx. ${MAX_SEL})` : "Toca los stickers que quieras recibir."; }
+$("enviar").onclick = async () => {
+  $("enviar").disabled = true;
+  try {
+    await fb("POST", "pedidos/" + T, { accion: "enviar", t: Date.now(), ids: [...SEL].join(",") });
+    SEL.clear(); pintar();
+    modal(true, "Pedido enviado", "El bot recibió tu petición y te manda los stickers en el chat.", true);
+  } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); cuenta(); }
+};
+
+/* ---------- editor de video ---------- */
+const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
+vid.playsInline = true; vid.preload = "auto";
+let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, dest = null, ocupado = false;
+$("f").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f); vid.src = url;
+};
+vid.onloadedmetadata = () => {
+  if (!isFinite(vid.duration) || vid.duration > MAX_VIDEO_MIN * 60) {
+    $("ed").hidden = true; return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
+  }
+  const d = vid.duration; $("a").max = d; $("b").max = d; $("a").value = 0; $("b").value = Math.min(d, MAX_SEG);
+  zoom = 1; ox = oy = 0; $("zm").value = 1; $("ed").hidden = false; marcar(); vid.currentTime = 0;
+};
+vid.onseeked = () => dibujar();
+function marcar() {
+  let a = +$("a").value, b = +$("b").value;
+  if (b - a > MAX_SEG) { if (document.activeElement === $("a")) b = a + MAX_SEG; else a = b - MAX_SEG; }
+  if (b - a < 0.5) { if (document.activeElement === $("a")) a = b - 0.5; else b = a + 0.5; }
+  a = Math.max(0, a); b = Math.min(vid.duration, b); $("a").value = a; $("b").value = b;
+  $("tr").textContent = `Tramo: ${a.toFixed(1)} s → ${b.toFixed(1)} s  (${(b - a).toFixed(1)} s de ${MAX_SEG} máx.)`;
+  $("est").textContent = "Peso aproximado: " + ((+$("q").value * (b - a)) / 8 / 1024).toFixed(0) + " KB (el bot lo comprime al final).";
+  return [a, b];
+}
+$("a").oninput = () => { marcar(); vid.currentTime = +$("a").value; };
+$("b").oninput = () => { marcar(); vid.currentTime = +$("b").value; };
+$("q").onchange = marcar; $("zm").oninput = e => { zoom = +e.target.value; dibujar(); };
+function dibujar() {
+  cx.clearRect(0, 0, 512, 512); if (!vid.videoWidth) return;
+  const k = 512 / Math.max(vid.videoWidth, vid.videoHeight) * zoom, w = vid.videoWidth * k, h = vid.videoHeight * k;
+  cx.drawImage(vid, (512 - w) / 2 + ox, (512 - h) / 2 + oy, w, h);
+}
+let arr = null;
+cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => { if (!arr) return; const r = 512 / cv.getBoundingClientRect().width;
+  ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; dibujar(); };
+cv.onpointerup = () => arr = null;
+function audioListo() {
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); nodo = ac.createMediaElementSource(vid);
+    dest = ac.createMediaStreamDestination(); nodo.connect(dest); }
+  return ac.resume();
+}
+async function reproducir(a, b, alFinal, oyendo) {
+  await audioListo(); if (oyendo) nodo.connect(ac.destination);
+  vid.currentTime = a; await new Promise(r => { vid.onseeked = r; }); vid.onseeked = () => dibujar();
+  await vid.play();
+  await new Promise(res => { const paso = () => { dibujar(); alFinal && alFinal(vid.currentTime - a);
+    if (vid.currentTime >= b || vid.ended) res(); else requestAnimationFrame(paso); }; paso(); });
+  vid.pause(); if (oyendo) nodo.disconnect(ac.destination); nodo.connect(dest);
+}
+$("pv").onclick = async () => { if (ocupado) return; ocupado = true; const [a, b] = marcar();
+  try { await reproducir(a, b, null, $("snd").checked); } finally { ocupado = false; vid.currentTime = a; } };
+
+$("gen").onclick = async () => {
+  if (ocupado) return;
+  if (!EST) return modal(false, "Falta tu link", VENCIDO);
+  if (!window.MediaRecorder) return modal(false, "Navegador no compatible", "Abre este link en Chrome para poder crear stickers.");
+  ocupado = true; $("gen").disabled = true;
+  const [a, b] = marcar(), con = $("snd").checked;
+  try {
+    const flujo = cv.captureStream(30);
+    if (con) { await audioListo(); dest.stream.getAudioTracks().forEach(t => flujo.addTrack(t)); }
+    const tipo = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
+    const rec = new MediaRecorder(flujo, { mimeType: tipo, videoBitsPerSecond: +$("q").value, audioBitsPerSecond: 64000 });
+    const trozos = []; rec.ondataavailable = e => e.data.size && trozos.push(e.data);
+    const fin = new Promise(r => rec.onstop = r); rec.start(250);
+    await reproducir(a, b, t => { $("est").textContent = `Preparando tu sticker… ${t.toFixed(1)} / ${(b - a).toFixed(1)} s`; }, false);
+    rec.stop(); await fin;
+    const blob = new Blob(trozos, { type: "video/webm" });
+    $("est").textContent = "Enviando…";
+    const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
+    const up = await fetch(EST.slots[sl], { method: "PUT", body: blob });
+    if (!up.ok) throw new Error("subida " + up.status);
+    await fb("POST", "pedidos/" + T, { accion: "crear", t: Date.now(), slot: sl, seg: +(b - a).toFixed(2), sonido: con });
+    modal(true, "Sticker enviado", "El bot recibió tu video y lo está procesando.", true);
+    $("est").textContent = "";
+  } catch (e) { modal(false, "No se pudo crear", /40[13]/.test(e.message) ? VENCIDO : "Inténtalo de nuevo. (" + (e.message || e) + ")"); $("est").textContent = ""; }
+  finally { ocupado = false; $("gen").disabled = false; vid.currentTime = a; }
+};
+
+cargar();
+</script></body></html>
