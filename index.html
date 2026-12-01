@@ -1,75 +1,186 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#140a28">
+<meta name="theme-color" content="#07030f">
 <title>Star IA · Stickers</title>
 <style>
-:root{--bg:#120826;--bg2:#1b0d3a;--card:#2a1155;--deep:#1d0e3d;--line:#3a2270;--acc:#b44cff;--acc2:#7a5cff;--txt:#f1eaff;--mut:#a897d6;--bad:#ff5c8a;--ok:#3ddc97}
+:root{
+  --bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;
+  --acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#8d80b6;--bad:#ff5c8a;--ok:#3ddc97;
+  --nav:calc(64px + env(safe-area-inset-bottom,0px));
+  --PAD:18px;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{scroll-padding-top:70px}
-body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#3b1a7a55,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 14px calc(104px + env(safe-area-inset-bottom,0px))}
-header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#120826ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.logo i{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2))}
-.logo i img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.logo i.pulso{animation:pl .9s ease-out}
+body{margin:0;background:radial-gradient(900px 420px at 85% -140px,#4a1d9433,transparent),radial-gradient(700px 400px at -10% 110%,#2a0f5a33,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px calc(150px + env(safe-area-inset-bottom,0px));min-height:100vh;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+svg.i{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+
+/* encabezado: solo título */
+header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 12px;background:#07030feb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.05;background:linear-gradient(100deg,#fff 20%,#c9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.3s}
+.dot.pulso{animation:pl .9s ease-out;background:var(--ok)}
 @keyframes pl{0%{box-shadow:0 0 0 0 #3ddc97aa}100%{box-shadow:0 0 0 16px #3ddc9700}}
-.logo b{font-size:17px;display:block;line-height:1.1}.logo span{font-size:12px;color:var(--mut)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--deep);border-radius:14px;padding:4px}
-.tabs button{border:0;border-radius:11px;padding:10px;font-size:14px;font-weight:600;background:transparent;color:var(--mut);transition:.2s}
-.tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 4px 14px #7a5cff55}
-button{font-family:inherit;cursor:pointer}
-.btn{border:0;border-radius:13px;padding:12px 16px;font-size:14px;font-weight:700;background:var(--card);color:var(--txt);transition:.15s}
+
+/* botones */
+.btn{border:0;border-radius:15px;padding:13px 16px;font-size:14px;font-weight:700;background:var(--card2);color:var(--txt);transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;text-decoration:none}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 18px #7a5cff55}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 22px #6a4bff44}
 .btn:disabled{opacity:.4;box-shadow:none}
-.aviso{background:#4a1330;border:1px solid #7a2250;border-radius:14px;padding:11px 13px;font-size:13px;margin-bottom:12px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.btn.busy::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:#ffffff30;transition:width .2s}
+.btn.sq{width:50px;padding:0;flex:none}
+
+.aviso{background:#2b0f26;border:1px solid #5a1f4a;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.aviso svg{color:var(--bad);margin-top:1px}
+
+/* chips */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:13px;background:var(--bg2);color:var(--mut)}
-.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
-.s{position:relative;background:var(--card);border-radius:16px;padding:5px;border:2px solid transparent;transition:.15s;cursor:pointer;user-select:none}
+.chips button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:13px;font-weight:600;background:var(--bg2);color:var(--mut);transition:.15s}
+.chips button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+
+/* cuadrícula */
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.s{position:relative;background:var(--card);border-radius:18px;padding:5px;border:2px solid transparent;transition:.15s;cursor:pointer}
 .s:active{transform:scale(.97)}
-.s.sel{border-color:var(--bad);background:#3d1a6e;box-shadow:0 0 0 3px #ff5c8a33}
-.s img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--deep);border-radius:12px;display:block}
-.s .ck{position:absolute;top:9px;right:9px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-size:13px;font-weight:800;display:none;place-items:center}
+.s.sel{border-color:var(--hot);background:#241048;box-shadow:0 0 0 4px #d35cff22}
+.s img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--deep);border-radius:13px;display:block}
+.s .ck{position:absolute;top:10px;right:10px;width:23px;height:23px;border-radius:50%;background:var(--hot);color:#fff;display:none;place-items:center;font-size:13px}
 .s.sel .ck{display:grid}
-.s .tag{position:absolute;top:9px;left:9px;font-size:11px;background:#000a;border-radius:8px;padding:1px 6px}
-.s .pl{position:absolute;bottom:9px;right:9px;border:0;border-radius:50%;width:32px;height:32px;font-size:15px;background:var(--acc);color:#fff;box-shadow:0 2px 8px #0008;transition:.15s}
+.s .tag{position:absolute;top:10px;left:10px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;background:#000b;border-radius:8px;color:#d9c2ff}
+.s .pl{position:absolute;bottom:10px;right:10px;border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;background:#6a4bffee;color:#fff;box-shadow:0 2px 10px #000a;transition:.15s}
 .s .pl.on{background:var(--bad)}
-.sk{aspect-ratio:1;border-radius:16px;background:linear-gradient(100deg,var(--card) 30%,#3a1d70 50%,var(--card) 70%);background-size:200% 100%;animation:br 1.2s linear infinite}
+.sk{aspect-ratio:1;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,#22123f 50%,var(--card) 70%);background-size:200% 100%;animation:br 1.2s linear infinite}
 @keyframes br{to{background-position:-200% 0}}
 .vacio{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#1d0e3df2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center}
+
+/* barras fijas */
+.barra{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #000a}
 .barra span{flex:1;font-size:13px;color:var(--mut)}
-.box{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
-.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;color:var(--mut);font-size:14px;transition:.2s}
-.drop:hover{border-color:var(--acc);color:var(--txt)}
-.drop b{display:block;font-size:30px;margin-bottom:4px}
+.barra .btn{padding:11px 15px}
+
+/* navegación inferior */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:7;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+nav button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;transition:.2s;position:relative}
+nav button svg{width:24px;height:24px}
+nav button.on{color:#fff}
+nav button.on::before{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--acc),var(--hot))}
+nav button.on svg{color:var(--hot)}
+
+/* crear: carga */
+.box{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;border:1px solid #1d1138}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #3a2270;border-radius:22px;padding:42px 16px;text-align:center;cursor:pointer;color:var(--mut);font-size:14px;transition:.2s;background:radial-gradient(300px 140px at 50% 0,#6a4bff1f,transparent)}
+.drop:active{border-color:var(--acc)}
+.drop .big{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:30px;box-shadow:0 10px 28px #6a4bff55;margin-bottom:6px}
+.drop b{color:var(--txt);font-size:17px}
 .drop input{display:none}
-canvas{width:100%;max-width:340px;aspect-ratio:1;background:repeating-conic-gradient(#2d1a52 0 25%,#241345 0 50%) 0 0/20px 20px;border-radius:16px;display:block;margin:0 auto;touch-action:none;cursor:grab}
-label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
-input[type=range]{width:100%;accent-color:var(--acc)}
-select{width:100%;margin-top:4px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:14px}
-.chk{display:flex;align-items:center;gap:8px;color:var(--txt)}
-.chk input{width:20px;height:20px;accent-color:var(--acc)}
-.fila{display:flex;gap:8px;margin-top:14px}.fila .btn{flex:1}
-.prog{height:8px;background:var(--deep);border-radius:6px;overflow:hidden;margin-top:14px;display:none}
-.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
 .mut{color:var(--mut);font-size:13px}
-#tr{font-weight:700;margin:12px 0 0}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+
+/* editor */
+.stage{position:relative;background:#050209;border-radius:22px;padding:14px;margin-bottom:12px;border:1px solid #1d1138}
+canvas{width:100%;max-width:330px;aspect-ratio:1;background:repeating-conic-gradient(#1a0f33 0 25%,#140a28 0 50%) 0 0/18px 18px;border-radius:14px;display:block;margin:0 auto;touch-action:none;cursor:grab}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:#0a0515b8;backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 0 0 2px #ffffff30;transition:.2s}
+.play:active{transform:translate(-50%,-50%) scale(.94)}
+.play.on{opacity:.45;top:auto;bottom:22px;transform:translate(-50%,0);width:48px;height:48px;font-size:20px}
+.play:disabled{opacity:.3}
+.chipt{position:absolute;left:22px;top:22px;background:#000b;border-radius:10px;padding:4px 9px;font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center}
+.hint{text-align:center;margin:10px 0 0;font-size:12px;color:var(--mut)}
+
+.tool{background:var(--card);border:1px solid #1d1138;border-radius:20px;padding:14px;margin-bottom:12px}
+.th2{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:10px}
+.th2 svg{color:var(--hot)}
+.th2 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}
+.rowt{display:flex;align-items:center;gap:12px}
+.rowt .ico{color:var(--mut);font-size:20px}
+.mini{border:0;width:36px;height:36px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--mut)}
+
+/* línea de tiempo */
+.tlw{overflow-x:auto;overflow-y:hidden;border-radius:14px;background:var(--deep);scrollbar-width:none;touch-action:pan-x;border:1px solid #1d1138}
+.tlw::-webkit-scrollbar{display:none}
+.tli{position:relative;height:84px}
+.ths{position:absolute;left:var(--PAD);top:14px;height:56px;display:flex;border-radius:9px;overflow:hidden;background:#1a1033}
+.ths div{height:100%;background-size:cover;background-position:center;flex:none}
+.win{position:absolute;top:8px;height:68px;border:3px solid var(--hot);border-radius:12px;box-shadow:0 0 0 100vmax #06020dba;cursor:grab;touch-action:none;z-index:2}
+.hd{position:absolute;top:-3px;bottom:-3px;width:16px;background:var(--hot);display:grid;place-items:center}
+.hd::before{content:"";width:3px;height:22px;border-radius:2px;background:#fff9}
+.hd::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-14px;right:-14px}
+.hd.l{left:-3px;border-radius:10px 0 0 10px}
+.hd.r{right:-3px;border-radius:0 10px 10px 0}
+.ph{position:absolute;top:2px;height:80px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;display:none;z-index:3;pointer-events:none}
+.trt{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.trt b{color:var(--txt)}
+
+/* controles */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--hot) var(--v,50%),#2a1a50 var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8.5px;box-shadow:0 2px 8px #000a}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#2a1a50}
+input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--hot))}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+input[type=range]:disabled{opacity:.35}
+.val{min-width:46px;text-align:right;font-size:12.5px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
+.sw{position:relative;width:46px;height:27px;flex:none;margin-left:auto}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;z-index:2;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:20px;background:#2a1a50;transition:.2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.sw input:checked+i::after{transform:translateX(19px)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--deep);border-radius:14px;padding:4px}
+.seg button{border:0;border-radius:11px;padding:9px 4px;background:transparent;color:var(--mut);font-size:13px;font-weight:700;line-height:1.25;transition:.2s}
+.seg button small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 4px 14px #6a4bff55}
+#est{margin:2px 4px 0;text-align:center}
+
+#bar2{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:9px;display:flex;gap:8px;box-shadow:0 10px 30px #000a}
+#bar2 .pri{flex:1;font-size:15px}
+
+/* modales */
+.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
 .modal.on{display:flex}
-.modal>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;width:100%;max-width:340px;text-align:center}
+.modal>div{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 20px 20px;width:100%;max-width:340px;text-align:center}
+.modal h2{margin:12px 0 4px;font-size:19px;letter-spacing:-.2px}
+.mic{width:60px;height:60px;border-radius:20px;margin:0 auto;display:grid;place-items:center;font-size:30px;background:#3ddc9722;color:var(--ok)}
+.mic.bad{background:#ff5c8a22;color:var(--bad)}
+.mic.acc{background:#a35cff22;color:var(--hot)}
 .modal img{width:150px;height:150px;object-fit:contain;background:var(--deep);border-radius:14px;margin:8px auto 4px;display:none}
-.modal a{display:block;text-decoration:none;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#000d;color:#fff;border-radius:20px;padding:9px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.modal .btn{display:flex;margin-top:10px;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 86px);transform:translateX(-50%) translateY(20px);background:#1a1033;border:1px solid var(--line);color:#fff;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10;display:flex;gap:8px;align-items:center;max-width:92vw;box-shadow:0 8px 24px #000a}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.toast svg.ok{color:var(--ok)}.toast svg.err{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+
+<!-- iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.4v.01"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.2 8.3L20 19M8.2 15.7L20 5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6l11-6.8z" fill="currentColor"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.6 9a4 4 0 010 6M18.2 6.4a8 8 0 010 11.2"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
+<symbol id="i-magic" viewBox="0 0 24 24"><path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></symbol>
+<symbol id="i-bubble" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-5 4v-4H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.5-4 4 3.5 2.5-2 4 3"/></symbol>
+<symbol id="i-anim" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8.5 5v14M15.5 5v14M4 9.5h4.5M4 14.5h4.5M15.5 9.5H20M15.5 14.5H20"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 107.5-7.5c-2.2 0-4.2 1-5.6 2.5M4.5 4v4.5H9"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a2 2 0 01-2 2H6a2 2 0 01-2-2zM4 13h4.5l1 2.5h5l1-2.5H20"/></symbol>
+</defs></svg>
+
 <header>
-  <div class="logo"><i>⭐</i><div><b>Star IA</b><span>Tus stickers, a tu manera</span></div></div>
-  <div class="tabs"><button id="t1" class="on">📚 Mis stickers</button><button id="t2">✂️ Crear sticker</button></div>
+  <div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div>
+  <span class="dot" id="dot"></span>
 </header>
 <div id="aviso" class="aviso" hidden></div>
 
@@ -83,47 +194,86 @@ select{width:100%;margin-top:4px;padding:10px;border-radius:12px;border:1px soli
 </section>
 
 <section id="p2" hidden>
-  <div class="box">
-    <label class="drop"><b>🎬</b>Elige un video de tu galería<br><span class="mut">Máx. <span id="mx"></span> min · el sticker dura hasta <span id="ms"></span> s</span>
-      <input type="file" id="f" accept="video/*"></label>
-  </div>
-  <div id="ed" hidden><div class="box">
-    <canvas id="cv" width="512" height="512"></canvas>
-    <p class="mut" style="text-align:center;margin:8px 0 0">Arrastra para mover · usa el zoom para acercar</p>
-    <label>🔍 Zoom <input type="range" id="zm" min="1" max="4" step="0.05" value="1"></label>
-    <label>⏱ Inicio <input type="range" id="a" min="0" max="1" step="0.1" value="0"></label>
-    <label>⏱ Fin <input type="range" id="b" min="0" max="1" step="0.1" value="1"></label>
-    <p id="tr"></p>
-    <label>🎚 Calidad
-      <select id="q"><option value="alta">Alta (hasta ~900 KB)</option><option value="media" selected>Media (~450 KB)</option><option value="baja">Baja (~250 KB, más liviano)</option></select></label>
-    <label class="chk"><input type="checkbox" id="snd" checked> 🔊 Con sonido</label>
-    <div class="fila"><button class="btn" id="pv">▶ Vista previa</button><button class="btn pri" id="gen">✨ Crear sticker</button></div>
-    <div class="prog" id="pg"><div id="pb"></div></div>
+  <label class="drop" id="up"><span class="big"><svg class="i"><use href="#i-film"/></svg></span><b>Elige un video</b>
+    <span>Desde tu galería · máx. <span id="mx"></span> min<br>El sticker dura hasta <span id="ms"></span> s</span>
+    <input type="file" id="f" accept="video/*"></label>
+
+  <div id="ed" hidden>
+    <div class="stage">
+      <canvas id="cv" width="512" height="512"></canvas>
+      <button class="play" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
+      <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
+      <p class="hint">Arrastra para mover el encuadre</p>
+    </div>
+
+    <div class="tool">
+      <div class="th2"><svg class="i"><use href="#i-cut"/></svg>Recortar tramo<em>máx. <span id="ms2"></span> s</em></div>
+      <div class="tlw" id="tlw"><div class="tli" id="tli">
+        <div class="ths" id="ths"></div>
+        <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
+        <div class="ph" id="ph"></div>
+      </div></div>
+      <div class="trt"><span id="tr"></span><span id="trd"></span></div>
+      <input type="hidden" id="a" value="0"><input type="hidden" id="b" value="1">
+    </div>
+
+    <div class="tool">
+      <div class="th2"><svg class="i"><use href="#i-crop"/></svg>Encuadre</div>
+      <div class="rowt"><svg class="i ico"><use href="#i-zoom"/></svg>
+        <input type="range" id="zm" min="1" max="4" step="0.05" value="1">
+        <button class="mini" id="zr" aria-label="Restablecer"><svg class="i"><use href="#i-reset"/></svg></button></div>
+    </div>
+
+    <div class="tool">
+      <div class="th2"><svg class="i"><use href="#i-vol"/></svg>Audio
+        <label class="sw"><input type="checkbox" id="snd" checked><i></i></label></div>
+      <div class="rowt"><svg class="i ico" id="vi"><use href="#i-vol"/></svg>
+        <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
+    </div>
+
+    <div class="tool">
+      <div class="th2"><svg class="i"><use href="#i-sliders"/></svg>Calidad</div>
+      <div class="seg" id="q">
+        <button data-q="alta">Alta<small>~900 KB</small></button>
+        <button data-q="media" class="on">Media<small>~450 KB</small></button>
+        <button data-q="baja">Baja<small>~250 KB</small></button>
+      </div>
+    </div>
     <p class="mut" id="est">El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.</p>
-  </div></div>
+
+    <div id="bar2">
+      <button class="btn sq" id="cambiar" aria-label="Cambiar video"><svg class="i"><use href="#i-film"/></svg></button>
+      <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
+    </div>
+  </div>
 </section>
 
+<nav>
+  <button id="t1" class="on"><svg class="i"><use href="#i-grid"/></svg>Mis stickers</button>
+  <button id="t2"><svg class="i"><use href="#i-cut"/></svg>Crear sticker</button>
+</nav>
+
 <div class="modal" id="m"><div>
-  <div style="font-size:42px" id="mi">✅</div>
-  <h2 id="mt" style="margin:6px 0"></h2>
+  <div class="mic" id="mi"></div>
+  <h2 id="mt"></h2>
   <img id="mimg" alt="">
   <p class="mut" id="mp"></p>
-  <a class="btn pri" id="wa">💬 Abrir WhatsApp</a>
+  <a class="btn pri" id="wa"><svg class="i"><use href="#i-bubble"/></svg>Abrir WhatsApp</a>
   <a class="btn" href="#" id="mc">Seguir aquí</a>
 </div></div>
 
 <!-- aviso de primera vez en la web: le dice al bot que este usuario usará el modo web -->
 <div class="modal" id="mw"><div>
-  <div style="font-size:42px">🌐</div>
-  <h2 style="margin:6px 0">Modo web</h2>
+  <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
+  <h2>Modo web</h2>
   <p class="mut">No se pudo iniciar en la app (APK), así que usarás Star IA solo desde la web. Toca el botón y envía el mensaje en WhatsApp para que el bot lo sepa.</p>
-  <a class="btn pri" id="mwgo" href="#">🌐 Iniciar modo web</a>
-  <a class="btn" href="#" id="mwno">Ya lo avisé, seguir</a>
+  <a class="btn pri" id="mwgo" href="#"><svg class="i"><use href="#i-globe"/></svg>Iniciar modo web</a>
+  <a class="btn" id="mwno" href="#">Ya lo avisé, seguir</a>
 </div></div>
 <!-- bloqueo de modo: cada usuario usa UNA sola forma (burbuja o web), sin mezclar -->
-<div class="modal" id="mb" style="z-index:12;background:#120826f5"><div>
-  <div style="font-size:42px" id="mbi">🫧</div>
-  <h2 id="mbt" style="margin:6px 0"></h2>
+<div class="modal" id="mb" style="z-index:12;background:#07030ff5"><div>
+  <div class="mic acc" id="mbi"></div>
+  <h2 id="mbt"></h2>
   <p class="mut" id="mbp"></p>
   <a class="btn pri" id="mb1" href="#"></a>
   <a class="btn" id="mb2" href="#"></a>
@@ -138,19 +288,22 @@ const WA_NUM = "51952102023";   // número del bot
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
 const MARCA = "Creado por Star IA";   // misma marca de agua que ponía el bot
 const TOPE_WEBP = 980000;             // WhatsApp rechaza stickers de más de 1 MB
-const LOGO = "";   // link de tu logo, por ejemplo "logo.png" si lo subes junto al index.html
+const LOGO = "";   // opcional: solo se usa como icono de pestaña (favicon)
 /* ================================ */
 
 const $ = id => document.getElementById(id);
+const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
 const T = new URLSearchParams(location.search).get("t");
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-$("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
-function aviso(t) { $("aviso").hidden = false; $("aviso").textContent = t; }
+$("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG; $("ms2").textContent = MAX_SEG;
+function aviso(t) { const a = $("aviso"); a.hidden = false; a.innerHTML = ic("warn"); const s = document.createElement("span"); s.textContent = t; a.appendChild(s); }
 let tt = null;
-function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2200); }
-function tab(n) { parar(); $("p1").hidden = n != 1; $("p2").hidden = n != 2; $("t1").classList.toggle("on", n == 1); $("t2").classList.toggle("on", n == 2); }
+function toast(t, k) { const e = $("toast"); e.innerHTML = k ? ic(k === "err" ? "warn" : "check", k) : ""; const s = document.createElement("span"); s.textContent = t; e.appendChild(s);
+  e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2400); }
+function tab(n) { parar(); $("p1").hidden = n != 1; $("p2").hidden = n != 2; $("t1").classList.toggle("on", n == 1); $("t2").classList.toggle("on", n == 2); scrollTo(0, 0); }
 $("t1").onclick = () => tab(1); $("t2").onclick = () => tab(2);
+const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
 
 /* ---------- Firebase (REST, sin conexión abierta: no gasta cuota de conexiones) ---------- */
 let tok = null, tokExp = 0;
@@ -175,18 +328,20 @@ async function fb(met, ruta, datos) {
 }
 
 /* ---------- confirmación y paso a WhatsApp ---------- */
+/* OJO: los textos que van a WhatsApp conservan sus emojis, porque el bot los lee para saber qué hacer. */
 let cuenta3 = null, COD = "";
 const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD + (EN_APP ? " 🫧" : ""));   // el 🫧 le dice al bot que la burbuja está abierta
 function modal(ok, titulo, texto, ir, vista) {
   clearTimeout(cuenta3);
-  $("mi").textContent = ok ? "✅" : "⚠️"; $("mt").textContent = titulo; $("mp").textContent = texto;
+  const mi = $("mi"); mi.className = "mic" + (ok ? "" : " bad"); mi.innerHTML = ic(ok ? "check" : "warn");
+  $("mt").textContent = titulo; $("mp").textContent = texto;
   const im = $("mimg"); if (vista) { im.src = vista; im.style.display = "block"; } else { im.style.display = "none"; }
   $("wa").hidden = !ok; $("wa").href = WA(); $("m").classList.add("on");
   if (ok && ir) { let n = 3; const paso = () => { if (!$("m").classList.contains("on")) return;
     if (n == 0) { location.href = WA(); return; } $("mp").textContent = texto + ` Abriendo WhatsApp en ${n}…`; n--; cuenta3 = setTimeout(paso, 1000); }; paso(); }
 }
 $("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").classList.remove("on"); };
-function listo(txt) { toast(txt); setTimeout(() => { location.href = WA(); }, 700); }
+function listo(txt) { toast(txt, "ok"); setTimeout(() => { location.href = WA(); }, 700); }
 const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
 
 /* ---------- primera vez en modo web: avisa al bot con «Modo web listo» ---------- */
@@ -196,31 +351,31 @@ $("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐
 $("mwgo").onclick = () => { ls.set("modoweb", "1"); setTimeout(() => $("mw").classList.remove("on"), 400); };
 $("mwno").onclick = e => { e.preventDefault(); ls.set("modoweb", "1"); $("mw").classList.remove("on"); };
 
-/* ---------- audio de las tarjetas: suena una vez; 🔊 = oír, 🔇 = silenciar ---------- */
+/* ---------- audio de las tarjetas: suena una vez; primer toque = oír, segundo = silenciar ---------- */
 let audioAct = null, btnAct = null;
 function parar() {
   if (audioAct) { audioAct.onended = audioAct.onerror = null; audioAct.pause(); audioAct = null; }
-  if (btnAct) { btnAct.textContent = "🔊"; btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
+  if (btnAct) { btnAct.innerHTML = ic("vol"); btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
 }
 function sonar(url, btn) {
   if (btnAct === btn) return parar();          // segundo toque = silenciar
   parar();
   const au = new Audio(url); au.loop = false;
   audioAct = au; btnAct = btn;
-  btn.textContent = "🔇"; btn.classList.add("on"); btn.setAttribute("aria-label", "Silenciar");
+  btn.innerHTML = ic("mute"); btn.classList.add("on"); btn.setAttribute("aria-label", "Silenciar");
   au.onended = au.onerror = () => { if (audioAct === au) parar(); };
   au.play().catch(() => { if (audioAct === au) parar(); });
 }
 
 /* ---------- catálogo ---------- */
 let CAT = [], EST = null, filtro = "todos"; const SEL = new Set();
-const TIPOS = { todos: "Todos", sonido: "🔊 Con sonido", animado: "🎞 Animados", estatico: "🖼 Imágenes" };
+const TIPOS = { todos: "Todos", sonido: ic("vol") + "Con sonido", animado: ic("anim") + "Animados", estatico: ic("image") + "Imágenes" };
 const coincide = (s, k) => k == "todos" || s.tipo.startsWith(k);
 function chips() {
   $("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) =>
     `<button data-k="${k}" class="${k == filtro ? "on" : ""}">${v}${CAT.length ? " · " + CAT.filter(s => coincide(s, k)).length : ""}</button>`).join("");
 }
-$("chips").onclick = e => { const k = e.target.dataset.k; if (!k) return; filtro = k; chips(); pintar(); };
+$("chips").onclick = e => { const b = e.target.closest("button"); const k = b && b.dataset.k; if (!k) return; filtro = k; chips(); pintar(); };
 const ruta = k => k.split("/").map(encodeURIComponent).join("/");
 
 function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
@@ -245,8 +400,8 @@ function pintar() {
   $("vacio").hidden = lista.length > 0; $("g").innerHTML = "";
   for (const s of lista) {
     const d = document.createElement("div"); d.className = "s" + (SEL.has(s.id) ? " sel" : "");
-    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">✓</span>` + (s.audio ? `<span class="tag">🔊</span>` : "");
-    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.textContent = "🔊"; b.setAttribute("aria-label", "Oír");
+    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">${ic("check")}</span>` + (s.audio ? `<span class="tag">${ic("vol")}</span>` : "");
+    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.innerHTML = ic("vol"); b.setAttribute("aria-label", "Oír");
       b.onclick = e => { e.stopPropagation(); sonar(s.audio, b); }; d.appendChild(b); }
     d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Máximo ${MAX_SEL} a la vez`);
       d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
@@ -263,7 +418,7 @@ $("enviar").onclick = async () => {
     const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
     await fb("POST", "pedidos/" + T, { accion: "enviar", t, ids: [...SEL].join(",") });
     SEL.clear(); pintar();
-    listo("✅ Pedido listo · toca ENVIAR en WhatsApp");
+    listo("Pedido listo · toca ENVIAR en WhatsApp");
   } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); cuenta(); }
 };
 
@@ -271,37 +426,94 @@ $("enviar").onclick = async () => {
 /* Cuadros WebP (canvas) -> WebP animado (se ensambla a mano) + audio. El bot ya no convierte nada. */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
 vid.playsInline = true; vid.preload = "auto";
-let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, dest = null, analiza = null, ocupado = false, corte = 0;
+let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
+let calidad = "media", volumen = 1, foco = "a", pps = 30, tkn = 0;
+const PAD = 18;
 
 /* niveles de más a menos pesado: [lado px, cuadros/s, calidad WebP]. Se elige el primero que cabe en el peso objetivo. */
 const PRESETS = [[512, 15, .72], [512, 15, .58], [512, 15, .45], [448, 15, .45], [384, 15, .42], [384, 12, .38], [320, 12, .36], [256, 10, .32]];
 const OBJETIVO = { alta: 900e3, media: 450e3, baja: 250e3 };
 
+function setPv(on) { const p = $("pv"); p.innerHTML = ic(on ? "stop" : "play"); p.classList.toggle("on", !!on); }
+
 $("f").onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
   if (url) URL.revokeObjectURL(url);
   url = URL.createObjectURL(f); vid.src = url;
 };
+$("cambiar").onclick = () => { if (!ocupado) $("f").click(); };
 vid.onloadedmetadata = () => {
   if (!isFinite(vid.duration) || vid.duration > MAX_VIDEO_MIN * 60) {
-    $("ed").hidden = true; return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
+    $("ed").hidden = true; $("up").hidden = false; return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
   }
-  const d = vid.duration; $("a").max = d; $("b").max = d; $("a").value = 0; $("b").value = Math.min(d, MAX_SEG);
-  zoom = 1; ox = oy = 0; $("zm").value = 1; $("ed").hidden = false; marcar(); vid.currentTime = 0;
+  const d = vid.duration; $("a").value = 0; $("b").value = Math.min(d, MAX_SEG); foco = "a";
+  zoom = 1; ox = oy = 0; $("zm").value = 1; rango($("zm"));
+  $("up").hidden = true; $("ed").hidden = false; montarTL(); marcar(); vid.currentTime = 0;
 };
 vid.onseeked = () => dibujar();
+
+/* ---------- línea de tiempo con miniaturas ---------- */
+function montarTL() {
+  const d = vid.duration, cw = $("tlw").clientWidth - PAD * 2 || 300;
+  pps = Math.max(28, Math.min(90, cw / d));
+  const ancho = d * pps, n = Math.max(1, Math.min(80, Math.ceil(ancho / 64)));
+  $("tli").style.width = (ancho + PAD * 2) + "px";
+  const ths = $("ths"); ths.innerHTML = ""; ths.style.width = ancho + "px"; $("tlw").scrollLeft = 0;
+  const tw = ancho / n, celdas = [];
+  for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.style.width = tw + "px"; ths.appendChild(c); celdas.push(c); }
+  miniaturas(celdas, tw, ++tkn);
+}
+async function miniaturas(celdas, tw, id) {
+  const tv = document.createElement("video"); tv.muted = true; tv.playsInline = true; tv.preload = "auto"; tv.src = url;
+  try {
+    await new Promise((ok, no) => { tv.onloadeddata = ok; tv.onerror = no; });
+    const c = document.createElement("canvas"), W = Math.max(8, Math.ceil(tw)), H = 56; c.width = W; c.height = H; const g = c.getContext("2d"), d = tv.duration;
+    for (let i = 0; i < celdas.length; i++) {
+      if (id !== tkn) return;
+      await new Promise(r => { tv.onseeked = r; tv.currentTime = Math.min(d - 0.05, (i + 0.5) * d / celdas.length); });
+      const k = Math.max(W / tv.videoWidth, H / tv.videoHeight), w = tv.videoWidth * k, h = tv.videoHeight * k;
+      g.drawImage(tv, (W - w) / 2, (H - h) / 2, w, h);
+      celdas[i].style.backgroundImage = `url(${c.toDataURL("image/jpeg", .55)})`;
+    }
+  } catch (e) {}
+  tv.removeAttribute("src"); tv.load();
+}
 function marcar() {
+  const d = vid.duration || 0;
   let a = +$("a").value, b = +$("b").value;
-  if (b - a > MAX_SEG) { if (document.activeElement === $("a")) b = a + MAX_SEG; else a = b - MAX_SEG; }
-  if (b - a < 0.5) { if (document.activeElement === $("a")) a = b - 0.5; else b = a + 0.5; }
-  a = Math.max(0, a); b = Math.min(vid.duration, b); $("a").value = a; $("b").value = b;
-  $("tr").textContent = `Tramo: ${a.toFixed(1)} s → ${b.toFixed(1)} s  (${(b - a).toFixed(1)} s de ${MAX_SEG} máx.)`;
+  if (b - a > MAX_SEG) { if (foco === "a") b = a + MAX_SEG; else a = b - MAX_SEG; }
+  if (b - a < 0.5) { if (foco === "a") a = b - 0.5; else b = a + 0.5; }
+  a = Math.max(0, a); b = Math.min(d, b); $("a").value = a; $("b").value = b;
+  $("tr").innerHTML = `<b>${a.toFixed(1)} s</b> → <b>${b.toFixed(1)} s</b>`;
+  $("trd").textContent = `${(b - a).toFixed(1)} s de ${MAX_SEG} máx.`;
+  $("tc").textContent = (b - a).toFixed(1) + " s";
+  const w = $("win"); w.style.left = (PAD + a * pps) + "px"; w.style.width = ((b - a) * pps) + "px";
   return [a, b];
 }
-$("a").oninput = () => { marcar(); vid.currentTime = +$("a").value; };
-$("b").oninput = () => { marcar(); vid.currentTime = +$("b").value; };
-$("zm").oninput = e => { zoom = +e.target.value; dibujar(); };
+(() => {
+  const w = $("win"); let m = null;
+  w.onpointerdown = e => { if (ocupado) return;
+    m = { modo: e.target.classList.contains("l") ? "l" : e.target.classList.contains("r") ? "r" : "m", x: e.clientX, a: +$("a").value, b: +$("b").value };
+    w.setPointerCapture(e.pointerId); w.style.cursor = "grabbing"; e.preventDefault(); };
+  w.onpointermove = e => { if (!m) return;
+    const d = vid.duration, dt = (e.clientX - m.x) / pps; let a = m.a, b = m.b;
+    if (m.modo === "l") { foco = "a"; a = Math.max(0, Math.min(m.a + dt, m.b - 0.5)); }
+    else if (m.modo === "r") { foco = "b"; b = Math.min(d, Math.max(m.b + dt, m.a + 0.5)); }
+    else { foco = "m"; const len = m.b - m.a; a = Math.max(0, Math.min(m.a + dt, d - len)); b = a + len; }
+    $("a").value = a; $("b").value = b; const [x, y] = marcar();
+    if (!ocupado) vid.currentTime = m.modo === "r" ? Math.max(x, y - 0.05) : x; };
+  w.onpointerup = w.onpointercancel = () => { m = null; w.style.cursor = "grab"; };
+  $("tli").onpointerdown = e => { if (ocupado || e.target.closest("#win")) return;
+    const r = $("tli").getBoundingClientRect(); vid.currentTime = Math.max(0, Math.min(vid.duration, (e.clientX - r.left - PAD) / pps)); };
+})();
+$("zm").oninput = e => { zoom = +e.target.value; rango(e.target); dibujar(); };
+$("zr").onclick = () => { zoom = 1; ox = oy = 0; $("zm").value = 1; rango($("zm")); dibujar(); };
+$("vol").oninput = e => { volumen = +e.target.value / 100; rango(e.target); $("vv").textContent = e.target.value + " %"; if (gan) gan.gain.value = volumen;
+  $("vi").innerHTML = `<use href="#i-${volumen == 0 ? "mute" : "vol"}"/>`; };
+$("snd").onchange = () => { $("vol").disabled = !$("snd").checked; $("vi").innerHTML = `<use href="#i-${$("snd").checked && volumen > 0 ? "vol" : "mute"}"/>`; };
+$("q").onclick = e => { const b = e.target.closest("button"); if (!b) return; calidad = b.dataset.q; [...$("q").children].forEach(x => x.classList.toggle("on", x === b)); };
+rango($("vol")); rango($("zm")); setPv(false);
 
 /* dibuja el video (con zoom y desplazamiento) en un lienzo de lado S, más la marca de agua */
 function pintarEn(c, S) {
@@ -328,8 +540,9 @@ function audioListo() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     nodo = ac.createMediaElementSource(vid);
-    dest = ac.createMediaStreamDestination(); nodo.connect(dest);
-    analiza = ac.createAnalyser(); analiza.fftSize = 2048; nodo.connect(analiza);
+    gan = ac.createGain(); gan.gain.value = volumen; nodo.connect(gan);       // el volumen elegido se graba en el sticker
+    dest = ac.createMediaStreamDestination(); gan.connect(dest);
+    analiza = ac.createAnalyser(); analiza.fftSize = 2048; gan.connect(analiza);
   }
   return ac.resume();
 }
@@ -338,17 +551,18 @@ const aBlob = (c, q) => new Promise(r => c.toBlob(r, "image/webp", q));
 const lienzos = {};
 function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas"); c.width = c.height = S; lienzos[S] = c; } return lienzos[S]; }
 
-/* vista previa: ▶ / ⏹ */
+/* vista previa: reproducir / detener */
 $("pv").onclick = async () => {
   if (ocupado) { if ($("pv").dataset.on) corte++; return; }
-  ocupado = true; const yo = ++corte, [a, b] = marcar(); $("pv").textContent = "⏹ Detener"; $("pv").dataset.on = "1"; $("gen").disabled = true;
+  ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1"; $("gen").disabled = true;
+  const ph = $("ph");
   try {
-    await audioListo(); if ($("snd").checked) nodo.connect(ac.destination);
-    await buscar(a); await vid.play();
-    await new Promise(res => { const paso = () => { dibujar(); if (corte != yo || vid.currentTime >= b || vid.ended) res(); else requestAnimationFrame(paso); }; paso(); });
+    await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
+    await buscar(a); await vid.play(); ph.style.display = "block";
+    await new Promise(res => { const paso = () => { dibujar(); ph.style.left = (PAD + vid.currentTime * pps) + "px"; if (corte != yo || vid.currentTime >= b || vid.ended) res(); else requestAnimationFrame(paso); }; paso(); });
   } finally {
-    vid.pause(); try { nodo.disconnect(ac.destination); } catch (e) {}
-    ocupado = false; delete $("pv").dataset.on; $("pv").textContent = "▶ Vista previa"; $("gen").disabled = false; vid.currentTime = a;
+    vid.pause(); try { gan.disconnect(ac.destination); } catch (e) {} ph.style.display = "none";
+    ocupado = false; delete $("pv").dataset.on; setPv(false); $("gen").disabled = false; vid.currentTime = a;
   }
 };
 
@@ -450,14 +664,16 @@ function empacar(webp, audio) {
   return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });   // el tipo no importa: el bot lee los bytes
 }
 
-function prog(p, txt) { $("pg").style.display = "block"; $("pb").style.width = Math.round(p * 100) + "%"; if (txt) $("est").textContent = txt; }
+/* el progreso se ve dentro del propio botón «Crear sticker» */
+function prog(p, txt) { const g = $("gen"); g.classList.add("busy"); g.style.setProperty("--p", Math.round(p * 100) + "%");
+  $("gl").textContent = p >= 1 ? "Listo" : "Creando… " + Math.round(p * 100) + " %"; if (txt) $("est").textContent = txt; }
 
 $("gen").onclick = async () => {
   if (ocupado) return;
   if (!EST) return modal(false, "Falta tu link", VENCIDO);
   if (!window.MediaRecorder) return modal(false, "Navegador no compatible", "Abre este link en Chrome para poder crear stickers.");
-  ocupado = true; $("gen").disabled = true; $("pv").disabled = true;
-  const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[$("q").value] || OBJETIVO.media;
+  ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("cambiar").disabled = true;
+  const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
   try {
     prog(0.02, "Preparando… midiendo el peso del sticker");
     const est = await estimar(a, b);
@@ -479,18 +695,18 @@ $("gen").onclick = async () => {
     await fb("POST", "pedidos/" + T, { accion: "crear", t, slot: sl, seg: +(b - a).toFixed(2), sonido: !!res.audio });
     prog(1, "");
     const kb = Math.round(res.webp.size / 1024);
-    listo("✅ Sticker listo (" + kb + " KB" + (res.audio ? " · con sonido 🔊" : "") + ") · toca ENVIAR en WhatsApp");
+    listo("Sticker listo (" + kb + " KB" + (res.audio ? " · con sonido" : "") + ") · toca ENVIAR en WhatsApp");
     $("est").textContent = "El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.";
   } catch (e) {
     const m = String(e.message || e);
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir el sticker", `El almacén rechazó la subida (código ${m.slice(7)}). Avísale al administrador.`);
     else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? VENCIDO : "Inténtalo de nuevo. (" + m + ")");
     $("est").textContent = "";
-  } finally { ocupado = false; $("gen").disabled = false; $("pv").disabled = false; $("pg").style.display = "none"; vid.currentTime = a; }
+  } finally { ocupado = false; $("gen").disabled = false; $("pv").disabled = false; $("cambiar").disabled = false;
+    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; vid.currentTime = a; }
 };
 
-if (LOGO) { const li = document.querySelector(".logo i"); li.innerHTML = '<img alt="" src="' + LOGO + '">'; li.style.background = "none";
-  const ic = document.createElement("link"); ic.rel = "icon"; ic.href = LOGO; document.head.appendChild(ic); }
+if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
 /* ---------- un solo modo a la vez: burbuja (APK) o web en Chrome ---------- */
 let modoAct = null;
 const waModo = txt => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(txt);
@@ -499,15 +715,15 @@ function aplicarModo() {
   let bloquea = false;
   if (T && !EN_APP && modoAct === "apk") {
     bloquea = true;
-    $("mbi").textContent = "🫧"; $("mbt").textContent = "Estás en modo burbuja";
+    $("mbi").innerHTML = ic("bubble"); $("mbt").textContent = "Estás en modo burbuja";
     $("mbp").textContent = "Star IA funciona dentro de la burbuja, sobre tu chat. Ábrela desde la app; en el navegador esta página queda desactivada.";
-    uno.textContent = "🫧 Abrir mi burbuja"; uno.href = "staria://abrir?t=" + encodeURIComponent(T);
-    dos.textContent = "🌐 Prefiero usar solo la web"; dos.href = waModo("🌐 Modo web listo"); dos.style.display = "block";
+    uno.innerHTML = ic("bubble") + "Abrir mi burbuja"; uno.href = "staria://abrir?t=" + encodeURIComponent(T);
+    dos.innerHTML = ic("globe") + "Prefiero usar solo la web"; dos.href = waModo("🌐 Modo web listo"); dos.style.display = "flex";
   } else if (T && EN_APP && modoAct === "web") {
     bloquea = true;
-    $("mbi").textContent = "🌐"; $("mbt").textContent = "Estás en modo web";
+    $("mbi").innerHTML = ic("globe"); $("mbt").textContent = "Estás en modo web";
     $("mbp").textContent = "Elegiste usar Star IA solo en Chrome, así que la burbuja se cierra sola. Si prefieres la burbuja, pásate a ese modo.";
-    uno.textContent = "🫧 Pasar a modo burbuja"; uno.href = waModo("🫧 APK listo");
+    uno.innerHTML = ic("bubble") + "Pasar a modo burbuja"; uno.href = waModo("🫧 APK listo");
     dos.style.display = "none";
   }
   $("mb").classList.toggle("on", bloquea);
@@ -515,7 +731,7 @@ function aplicarModo() {
   else if (T && !EN_APP && !ls.get("modoweb")) $("mw").classList.add("on");
 }
 
-/* cada 5 s mira el modo y los avisos del bot (pulso del logo en el navegador; dentro de la app brilla la burbuja) */
+/* cada 5 s mira el modo y los avisos del bot (pulso junto al título en el navegador; dentro de la app brilla la burbuja) */
 let evUlt = null, evBase = false;
 async function sondeo() {
   if (!T || !EST || document.hidden) return;
@@ -526,9 +742,9 @@ async function sondeo() {
     const v = await fb("GET", "estado/" + T + "/ev");
     if (!evBase) { evBase = true; evUlt = v; return; }
     if (v && v !== evUlt) {
-      evUlt = v; const k = String(v).split("-")[0], li = document.querySelector(".logo i");
-      li.classList.remove("pulso"); void li.offsetWidth; li.classList.add("pulso");
-      toast(k === "ok" ? "✅ ¡Listo! Ya te lo mandé" : k === "err" ? "⚠️ Algo falló, inténtalo otra vez" : "📥 El bot recibió tu pedido");
+      evUlt = v; const k = String(v).split("-")[0], dt = $("dot");
+      dt.classList.remove("pulso"); void dt.offsetWidth; dt.classList.add("pulso");
+      if (k === "ok") toast("¡Listo! Ya te lo mandé", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("El bot recibió tu pedido");
     }
   } catch (e) {}
 }
