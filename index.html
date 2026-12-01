@@ -11,6 +11,9 @@ body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#3b1a7a55,tr
 header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#120826ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .logo i{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.logo i img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.logo i.pulso{animation:pl .9s ease-out}
+@keyframes pl{0%{box-shadow:0 0 0 0 #3ddc97aa}100%{box-shadow:0 0 0 16px #3ddc9700}}
 .logo b{font-size:17px;display:block;line-height:1.1}.logo span{font-size:12px;color:var(--mut)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--deep);border-radius:14px;padding:4px}
 .tabs button{border:0;border-radius:11px;padding:10px;font-size:14px;font-weight:600;background:transparent;color:var(--mut);transition:.2s}
@@ -127,6 +130,7 @@ const WA_NUM = "51952102023";   // número del bot
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
 const MARCA = "Creado por Star IA";   // misma marca de agua que ponía el bot
 const TOPE_WEBP = 980000;             // WhatsApp rechaza stickers de más de 1 MB
+const LOGO = "";   // link de tu logo, por ejemplo "logo.png" si lo subes junto al index.html
 /* ================================ */
 
 const $ = id => document.getElementById(id);
@@ -174,6 +178,7 @@ function modal(ok, titulo, texto, ir, vista) {
     if (n == 0) { location.href = WA(); return; } $("mp").textContent = texto + ` Abriendo WhatsApp en ${n}…`; n--; cuenta3 = setTimeout(paso, 1000); }; paso(); }
 }
 $("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").classList.remove("on"); };
+function listo(txt) { toast(txt); setTimeout(() => { location.href = WA(); }, 700); }
 const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
 
 /* ---------- primera vez en modo web: avisa al bot con «Modo web listo» ---------- */
@@ -252,7 +257,7 @@ $("enviar").onclick = async () => {
     const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
     await fb("POST", "pedidos/" + T, { accion: "enviar", t, ids: [...SEL].join(",") });
     SEL.clear(); pintar();
-    modal(true, "Pedido listo", "En WhatsApp toca ENVIAR el mensaje para confirmar y el bot te manda los stickers.", true);
+    listo("✅ Pedido listo · toca ENVIAR en WhatsApp");
   } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); cuenta(); }
 };
 
@@ -468,7 +473,7 @@ $("gen").onclick = async () => {
     await fb("POST", "pedidos/" + T, { accion: "crear", t, slot: sl, seg: +(b - a).toFixed(2), sonido: !!res.audio });
     prog(1, "");
     const kb = Math.round(res.webp.size / 1024);
-    modal(true, "Sticker listo", `${kb} KB${res.audio ? " · con sonido 🔊" : ""}. En WhatsApp toca ENVIAR el mensaje y el bot te lo manda al instante.`, true, URL.createObjectURL(res.webp));
+    listo("✅ Sticker listo (" + kb + " KB" + (res.audio ? " · con sonido 🔊" : "") + ") · toca ENVIAR en WhatsApp");
     $("est").textContent = "El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.";
   } catch (e) {
     const m = String(e.message || e);
@@ -478,5 +483,22 @@ $("gen").onclick = async () => {
   } finally { ocupado = false; $("gen").disabled = false; $("pv").disabled = false; $("pg").style.display = "none"; vid.currentTime = a; }
 };
 
+if (LOGO) { const li = document.querySelector(".logo i"); li.innerHTML = '<img alt="" src="' + LOGO + '">'; li.style.background = "none";
+  const ic = document.createElement("link"); ic.rel = "icon"; ic.href = LOGO; document.head.appendChild(ic); }
+/* pulso cuando el bot recibe o termina el pedido (solo en el navegador; dentro de la app brilla la burbuja) */
+let evUlt = null, evBase = false;
+async function mirarEv() {
+  if (EN_APP || !T || !EST || document.hidden) return;
+  try {
+    const v = await fb("GET", "estado/" + T + "/ev");
+    if (!evBase) { evBase = true; evUlt = v; return; }
+    if (v && v !== evUlt) {
+      evUlt = v; const k = String(v).split("-")[0], li = document.querySelector(".logo i");
+      li.classList.remove("pulso"); void li.offsetWidth; li.classList.add("pulso");
+      toast(k === "ok" ? "✅ ¡Listo! Ya te lo mandé" : k === "err" ? "⚠️ Algo falló, inténtalo otra vez" : "📥 El bot recibió tu pedido");
+    }
+  } catch (e) {}
+}
+setInterval(mirarEv, 5000);
 cargar();
 </script></body></html>
