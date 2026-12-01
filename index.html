@@ -108,6 +108,15 @@ select{width:100%;margin-top:4px;padding:10px;border-radius:12px;border:1px soli
   <a class="btn pri" id="wa">💬 Abrir WhatsApp</a>
   <a class="btn" href="#" id="mc">Seguir aquí</a>
 </div></div>
+
+<!-- aviso de primera vez en la web: le dice al bot que este usuario usará el modo web -->
+<div class="modal" id="mw"><div>
+  <div style="font-size:42px">🌐</div>
+  <h2 style="margin:6px 0">Modo web</h2>
+  <p class="mut">No se pudo iniciar en la app (APK), así que usarás Star IA solo desde la web. Toca el botón y envía el mensaje en WhatsApp para que el bot lo sepa.</p>
+  <a class="btn pri" id="mwgo" href="#">🌐 Iniciar modo web</a>
+  <a class="btn" href="#" id="mwno">Ya lo avisé, seguir</a>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -166,6 +175,16 @@ function modal(ok, titulo, texto, ir, vista) {
 }
 $("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").classList.remove("on"); };
 const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
+
+/* ---------- primera vez en modo web: avisa al bot con «Modo web listo» ---------- */
+/* La app (APK) añade «StarIA» al identificador de su WebView: ahí este aviso no sale. */
+const EN_APP = /StarIA/i.test(navigator.userAgent);
+if (T && !EN_APP && !ls.get("modoweb")) {
+  $("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
+  $("mw").classList.add("on");
+}
+$("mwgo").onclick = () => { ls.set("modoweb", "1"); setTimeout(() => $("mw").classList.remove("on"), 400); };
+$("mwno").onclick = e => { e.preventDefault(); ls.set("modoweb", "1"); $("mw").classList.remove("on"); };
 
 /* ---------- audio de las tarjetas: suena una vez; 🔊 = oír, 🔇 = silenciar ---------- */
 let audioAct = null, btnAct = null;
