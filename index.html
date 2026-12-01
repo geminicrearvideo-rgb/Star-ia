@@ -1,77 +1,114 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a28">
 <title>Star IA · Stickers</title>
 <style>
-:root{--bg:#140a28;--card:#2a1155;--deep:#1d0e3d;--acc:#b44cff;--txt:#f1eaff;--mut:#a897d6;--bad:#ff5c8a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:14px 14px 96px}
-h1{font-size:19px;margin:0 0 10px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button,.btn{border:0;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;background:var(--card);color:var(--txt)}
-.tabs button.on,.btn.pri{background:var(--acc);color:#fff}
-.btn:disabled{opacity:.4}
-.aviso{background:#4a1330;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.chips button{border:0;border-radius:20px;padding:7px 12px;font-size:13px;background:var(--card);color:var(--mut)}
-.chips button.on{background:var(--acc);color:#fff}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.s{position:relative;background:var(--card);border-radius:12px;padding:5px;border:3px solid transparent}
-.s.sel{border-color:var(--bad);background:#3d1a6e}
-.s img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--deep);border-radius:8px;display:block}
-.s .tag{position:absolute;top:8px;left:8px;font-size:11px;background:#000a;border-radius:8px;padding:1px 6px}
-.s .pl{position:absolute;bottom:8px;right:8px;border:0;border-radius:50%;width:30px;height:30px;background:var(--acc);color:#fff}
-.barra{position:fixed;left:0;right:0;bottom:0;background:var(--deep);border-top:1px solid #3a2270;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center}
+:root{--bg:#120826;--bg2:#1b0d3a;--card:#2a1155;--deep:#1d0e3d;--line:#3a2270;--acc:#b44cff;--acc2:#7a5cff;--txt:#f1eaff;--mut:#a897d6;--bad:#ff5c8a;--ok:#3ddc97}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#3b1a7a55,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 14px calc(104px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#120826ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo i{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.logo b{font-size:17px;display:block;line-height:1.1}.logo span{font-size:12px;color:var(--mut)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--deep);border-radius:14px;padding:4px}
+.tabs button{border:0;border-radius:11px;padding:10px;font-size:14px;font-weight:600;background:transparent;color:var(--mut);transition:.2s}
+.tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 4px 14px #7a5cff55}
+button{font-family:inherit;cursor:pointer}
+.btn{border:0;border-radius:13px;padding:12px 16px;font-size:14px;font-weight:700;background:var(--card);color:var(--txt);transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 18px #7a5cff55}
+.btn:disabled{opacity:.4;box-shadow:none}
+.aviso{background:#4a1330;border:1px solid #7a2250;border-radius:14px;padding:11px 13px;font-size:13px;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:13px;background:var(--bg2);color:var(--mut)}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.s{position:relative;background:var(--card);border-radius:16px;padding:5px;border:2px solid transparent;transition:.15s;cursor:pointer;user-select:none}
+.s:active{transform:scale(.97)}
+.s.sel{border-color:var(--bad);background:#3d1a6e;box-shadow:0 0 0 3px #ff5c8a33}
+.s img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--deep);border-radius:12px;display:block}
+.s .ck{position:absolute;top:9px;right:9px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-size:13px;font-weight:800;display:none;place-items:center}
+.s.sel .ck{display:grid}
+.s .tag{position:absolute;top:9px;left:9px;font-size:11px;background:#000a;border-radius:8px;padding:1px 6px}
+.s .pl{position:absolute;bottom:9px;right:9px;border:0;border-radius:50%;width:32px;height:32px;font-size:15px;background:var(--acc);color:#fff;box-shadow:0 2px 8px #0008;transition:.15s}
+.s .pl.on{background:var(--bad)}
+.sk{aspect-ratio:1;border-radius:16px;background:linear-gradient(100deg,var(--card) 30%,#3a1d70 50%,var(--card) 70%);background-size:200% 100%;animation:br 1.2s linear infinite}
+@keyframes br{to{background-position:-200% 0}}
+.vacio{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#1d0e3df2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center}
 .barra span{flex:1;font-size:13px;color:var(--mut)}
-.box{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px}
-canvas{width:100%;max-width:340px;aspect-ratio:1;background:repeating-conic-gradient(#2d1a52 0 25%,#241345 0 50%) 0 0/20px 20px;border-radius:12px;display:block;margin:0 auto;touch-action:none}
-label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
-input[type=range]{width:100%}
-.fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
-.modal.on{display:flex}
-.modal>div{background:var(--card);border-radius:18px;padding:20px;max-width:340px;text-align:center}
-.modal a{display:block;text-decoration:none;margin-top:10px}
+.box{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;color:var(--mut);font-size:14px;transition:.2s}
+.drop:hover{border-color:var(--acc);color:var(--txt)}
+.drop b{display:block;font-size:30px;margin-bottom:4px}
+.drop input{display:none}
+canvas{width:100%;max-width:340px;aspect-ratio:1;background:repeating-conic-gradient(#2d1a52 0 25%,#241345 0 50%) 0 0/20px 20px;border-radius:16px;display:block;margin:0 auto;touch-action:none;cursor:grab}
+label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+select{width:100%;margin-top:4px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:14px}
+.chk{display:flex;align-items:center;gap:8px;color:var(--txt)}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.fila{display:flex;gap:8px;margin-top:14px}.fila .btn{flex:1}
+.prog{height:8px;background:var(--deep);border-radius:6px;overflow:hidden;margin-top:14px;display:none}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
 .mut{color:var(--mut);font-size:13px}
+#tr{font-weight:700;margin:12px 0 0}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.on{display:flex}
+.modal>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;width:100%;max-width:340px;text-align:center}
+.modal img{width:150px;height:150px;object-fit:contain;background:var(--deep);border-radius:14px;margin:8px auto 4px;display:none}
+.modal a{display:block;text-decoration:none;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#000d;color:#fff;border-radius:20px;padding:9px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.toast.on{opacity:1;transform:translateX(-50%)}
 </style></head><body>
-<h1>⭐ Star IA · Stickers</h1>
-<div class="tabs"><button id="t1" class="on">📚 Mis stickers</button><button id="t2">✂️ Crear sticker</button></div>
+<header>
+  <div class="logo"><i>⭐</i><div><b>Star IA</b><span>Tus stickers, a tu manera</span></div></div>
+  <div class="tabs"><button id="t1" class="on">📚 Mis stickers</button><button id="t2">✂️ Crear sticker</button></div>
+</header>
 <div id="aviso" class="aviso" hidden></div>
 
 <section id="p1">
   <div class="chips" id="chips"></div>
   <div id="g"></div>
-  <p class="mut" id="vacio" hidden>No hay stickers para mostrar.</p>
+  <p class="vacio" id="vacio" hidden>No hay stickers para mostrar.</p>
   <div class="barra"><span id="cuenta">Toca los stickers que quieras recibir.</span>
+    <button class="btn" id="limpiar" hidden>Limpiar</button>
     <button class="btn pri" id="enviar" disabled>Enviar al chat</button></div>
 </section>
 
 <section id="p2" hidden>
   <div class="box">
-    <input type="file" id="f" accept="video/*">
-    <p class="mut">Elige un video de tu galería (máx. <span id="mx"></span> min). El sticker dura hasta <span id="ms"></span> s.</p>
+    <label class="drop"><b>🎬</b>Elige un video de tu galería<br><span class="mut">Máx. <span id="mx"></span> min · el sticker dura hasta <span id="ms"></span> s</span>
+      <input type="file" id="f" accept="video/*"></label>
   </div>
   <div id="ed" hidden><div class="box">
     <canvas id="cv" width="512" height="512"></canvas>
-    <p class="mut" style="text-align:center">Arrastra para mover · usa el zoom para acercar</p>
+    <p class="mut" style="text-align:center;margin:8px 0 0">Arrastra para mover · usa el zoom para acercar</p>
     <label>🔍 Zoom <input type="range" id="zm" min="1" max="4" step="0.05" value="1"></label>
     <label>⏱ Inicio <input type="range" id="a" min="0" max="1" step="0.1" value="0"></label>
     <label>⏱ Fin <input type="range" id="b" min="0" max="1" step="0.1" value="1"></label>
-    <p id="tr" style="font-weight:600"></p>
-    <label>🎚 Calidad <select id="q"><option value="1200000">Alta</option><option value="700000" selected>Media</option><option value="350000">Baja (más liviano)</option></select></label>
-    <label><input type="checkbox" id="snd" checked> Con sonido</label>
+    <p id="tr"></p>
+    <label>🎚 Calidad
+      <select id="q"><option value="alta">Alta (hasta ~900 KB)</option><option value="media" selected>Media (~450 KB)</option><option value="baja">Baja (~250 KB, más liviano)</option></select></label>
+    <label class="chk"><input type="checkbox" id="snd" checked> 🔊 Con sonido</label>
     <div class="fila"><button class="btn" id="pv">▶ Vista previa</button><button class="btn pri" id="gen">✨ Crear sticker</button></div>
-    <p class="mut" id="est"></p>
+    <div class="prog" id="pg"><div id="pb"></div></div>
+    <p class="mut" id="est">El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.</p>
   </div></div>
 </section>
 
 <div class="modal" id="m"><div>
   <div style="font-size:42px" id="mi">✅</div>
   <h2 id="mt" style="margin:6px 0"></h2>
+  <img id="mimg" alt="">
   <p class="mut" id="mp"></p>
   <a class="btn pri" id="wa">💬 Abrir WhatsApp</a>
   <a class="btn" href="#" id="mc">Seguir aquí</a>
 </div></div>
+<div class="toast" id="toast"></div>
 
 <script>
 /* ======== CONFIGURA ESTO ======== */
@@ -79,6 +116,8 @@ const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";   // la misma URL que pusiste en web_pedidos.py
 const WA_NUM = "51952102023";   // número del bot
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
+const MARCA = "Creado por Star IA";   // misma marca de agua que ponía el bot
+const TOPE_WEBP = 980000;             // WhatsApp rechaza stickers de más de 1 MB
 /* ================================ */
 
 const $ = id => document.getElementById(id);
@@ -87,7 +126,9 @@ const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { ret
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 $("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
 function aviso(t) { $("aviso").hidden = false; $("aviso").textContent = t; }
-function tab(n) { $("p1").hidden = n != 1; $("p2").hidden = n != 2; $("t1").classList.toggle("on", n == 1); $("t2").classList.toggle("on", n == 2); }
+let tt = null;
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2200); }
+function tab(n) { parar(); $("p1").hidden = n != 1; $("p2").hidden = n != 2; $("t1").classList.toggle("on", n == 1); $("t2").classList.toggle("on", n == 2); }
 $("t1").onclick = () => tab(1); $("t2").onclick = () => tab(2);
 
 /* ---------- Firebase (REST, sin conexión abierta: no gasta cuota de conexiones) ---------- */
@@ -115,9 +156,10 @@ async function fb(met, ruta, datos) {
 /* ---------- confirmación y paso a WhatsApp ---------- */
 let cuenta3 = null, COD = "";
 const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD);
-function modal(ok, titulo, texto, ir) {
+function modal(ok, titulo, texto, ir, vista) {
   clearTimeout(cuenta3);
   $("mi").textContent = ok ? "✅" : "⚠️"; $("mt").textContent = titulo; $("mp").textContent = texto;
+  const im = $("mimg"); if (vista) { im.src = vista; im.style.display = "block"; } else { im.style.display = "none"; }
   $("wa").hidden = !ok; $("wa").href = WA(); $("m").classList.add("on");
   if (ok && ir) { let n = 3; const paso = () => { if (!$("m").classList.contains("on")) return;
     if (n == 0) { location.href = WA(); return; } $("mp").textContent = texto + ` Abriendo WhatsApp en ${n}…`; n--; cuenta3 = setTimeout(paso, 1000); }; paso(); }
@@ -125,16 +167,38 @@ function modal(ok, titulo, texto, ir) {
 $("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").classList.remove("on"); };
 const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
 
+/* ---------- audio de las tarjetas: suena una vez; 🔊 = oír, 🔇 = silenciar ---------- */
+let audioAct = null, btnAct = null;
+function parar() {
+  if (audioAct) { audioAct.onended = audioAct.onerror = null; audioAct.pause(); audioAct = null; }
+  if (btnAct) { btnAct.textContent = "🔊"; btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
+}
+function sonar(url, btn) {
+  if (btnAct === btn) return parar();          // segundo toque = silenciar
+  parar();
+  const au = new Audio(url); au.loop = false;
+  audioAct = au; btnAct = btn;
+  btn.textContent = "🔇"; btn.classList.add("on"); btn.setAttribute("aria-label", "Silenciar");
+  au.onended = au.onerror = () => { if (audioAct === au) parar(); };
+  au.play().catch(() => { if (audioAct === au) parar(); });
+}
+
 /* ---------- catálogo ---------- */
 let CAT = [], EST = null, filtro = "todos"; const SEL = new Set();
 const TIPOS = { todos: "Todos", sonido: "🔊 Con sonido", animado: "🎞 Animados", estatico: "🖼 Imágenes" };
-$("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) => `<button data-k="${k}" class="${k == "todos" ? "on" : ""}">${v}</button>`).join("");
-$("chips").onclick = e => { const k = e.target.dataset.k; if (!k) return; filtro = k;
-  [...$("chips").children].forEach(b => b.classList.toggle("on", b.dataset.k == k)); pintar(); };
+const coincide = (s, k) => k == "todos" || s.tipo.startsWith(k);
+function chips() {
+  $("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) =>
+    `<button data-k="${k}" class="${k == filtro ? "on" : ""}">${v}${CAT.length ? " · " + CAT.filter(s => coincide(s, k)).length : ""}</button>`).join("");
+}
+$("chips").onclick = e => { const k = e.target.dataset.k; if (!k) return; filtro = k; chips(); pintar(); };
 const ruta = k => k.split("/").map(encodeURIComponent).join("/");
 
+function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
 async function cargar() {
+  chips();
   if (!T) { aviso("Abre esta página desde el link que te manda el bot, para que sepa quién eres."); return pintar(); }
+  esqueleto();
   try {
     EST = await fb("GET", "estado/" + T);
     if (!EST) { aviso(VENCIDO); return pintar(); }
@@ -143,24 +207,26 @@ async function cargar() {
     const d = c.d || {}, b = d.bases || {};
     CAT = (d.s || []).map(s => ({ id: s.i, tipo: s.t, img: (b[s.a] || "") + "/" + ruta(s.k), audio: s.u ? (b[s.a] || "") + "/" + ruta(s.u) : "" }));
   } catch (e) { aviso("No pude cargar los stickers. Intenta de nuevo en un momento."); }
-  pintar();
+  chips(); pintar();
 }
 function pintar() {
-  const lista = CAT.filter(s => filtro == "todos" || s.tipo.startsWith(filtro));
+  parar();
+  const lista = CAT.filter(s => coincide(s, filtro));
   $("vacio").hidden = lista.length > 0; $("g").innerHTML = "";
   for (const s of lista) {
     const d = document.createElement("div"); d.className = "s" + (SEL.has(s.id) ? " sel" : "");
-    d.innerHTML = `<img loading="lazy" src="${s.img}" alt="">` + (s.audio ? `<span class="tag">🔊</span>` : "");
-    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.textContent = "▶";
-      b.onclick = e => { e.stopPropagation(); new Audio(s.audio).play(); }; d.appendChild(b); }
-    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return;
+    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">✓</span>` + (s.audio ? `<span class="tag">🔊</span>` : "");
+    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.textContent = "🔊"; b.setAttribute("aria-label", "Oír");
+      b.onclick = e => { e.stopPropagation(); sonar(s.audio, b); }; d.appendChild(b); }
+    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Máximo ${MAX_SEL} a la vez`);
       d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
     $("g").appendChild(d);
   }
   cuenta();
 }
-function cuenta() { const n = SEL.size; $("enviar").disabled = !n || !EST;
+function cuenta() { const n = SEL.size; $("enviar").disabled = !n || !EST; $("limpiar").hidden = !n;
   $("cuenta").textContent = n ? `${n} seleccionado(s) (máx. ${MAX_SEL})` : "Toca los stickers que quieras recibir."; }
+$("limpiar").onclick = () => { SEL.clear(); pintar(); };
 $("enviar").onclick = async () => {
   $("enviar").disabled = true;
   try {
@@ -171,10 +237,16 @@ $("enviar").onclick = async () => {
   } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); cuenta(); }
 };
 
-/* ---------- editor de video ---------- */
+/* ======================= EDITOR: arma el sticker FINAL en el navegador ======================= */
+/* Cuadros WebP (canvas) -> WebP animado (se ensambla a mano) + audio. El bot ya no convierte nada. */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
 vid.playsInline = true; vid.preload = "auto";
-let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, dest = null, ocupado = false;
+let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, dest = null, analiza = null, ocupado = false, corte = 0;
+
+/* niveles de más a menos pesado: [lado px, cuadros/s, calidad WebP]. Se elige el primero que cabe en el peso objetivo. */
+const PRESETS = [[512, 15, .72], [512, 15, .58], [512, 15, .45], [448, 15, .45], [384, 15, .42], [384, 12, .38], [320, 12, .36], [256, 10, .32]];
+const OBJETIVO = { alta: 900e3, media: 450e3, baja: 250e3 };
+
 $("f").onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
@@ -195,64 +267,194 @@ function marcar() {
   if (b - a < 0.5) { if (document.activeElement === $("a")) a = b - 0.5; else b = a + 0.5; }
   a = Math.max(0, a); b = Math.min(vid.duration, b); $("a").value = a; $("b").value = b;
   $("tr").textContent = `Tramo: ${a.toFixed(1)} s → ${b.toFixed(1)} s  (${(b - a).toFixed(1)} s de ${MAX_SEG} máx.)`;
-  $("est").textContent = "Peso aproximado: " + ((+$("q").value * (b - a)) / 8 / 1024).toFixed(0) + " KB (el bot lo comprime al final).";
   return [a, b];
 }
 $("a").oninput = () => { marcar(); vid.currentTime = +$("a").value; };
 $("b").oninput = () => { marcar(); vid.currentTime = +$("b").value; };
-$("q").onchange = marcar; $("zm").oninput = e => { zoom = +e.target.value; dibujar(); };
-function dibujar() {
-  cx.clearRect(0, 0, 512, 512); if (!vid.videoWidth) return;
-  const k = 512 / Math.max(vid.videoWidth, vid.videoHeight) * zoom, w = vid.videoWidth * k, h = vid.videoHeight * k;
-  cx.drawImage(vid, (512 - w) / 2 + ox, (512 - h) / 2 + oy, w, h);
+$("zm").oninput = e => { zoom = +e.target.value; dibujar(); };
+
+/* dibuja el video (con zoom y desplazamiento) en un lienzo de lado S, más la marca de agua */
+function pintarEn(c, S) {
+  c.clearRect(0, 0, S, S);
+  if (vid.videoWidth) {
+    const k = S / Math.max(vid.videoWidth, vid.videoHeight) * zoom, w = vid.videoWidth * k, h = vid.videoHeight * k, f = S / 512;
+    c.drawImage(vid, (S - w) / 2 + ox * f, (S - h) / 2 + oy * f, w, h);
+  }
+  c.font = `bold ${Math.max(10, Math.floor(S / 28))}px Arial, sans-serif`;
+  c.textAlign = "right"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
+  c.lineWidth = Math.max(2, S / 128); c.strokeStyle = "rgba(0,0,0,.8)"; c.fillStyle = "rgba(255,255,255,.9)";
+  const x = S - Math.max(6, S / 50), y = S - Math.max(5, S / 70);
+  c.strokeText(MARCA, x, y); c.fillText(MARCA, x, y);
 }
+function dibujar() { pintarEn(cx, 512); }
 let arr = null;
-cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy]; cv.setPointerCapture(e.pointerId); };
+cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
 cv.onpointermove = e => { if (!arr) return; const r = 512 / cv.getBoundingClientRect().width;
   ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; dibujar(); };
-cv.onpointerup = () => arr = null;
+cv.onpointerup = () => { arr = null; cv.style.cursor = "grab"; };
+
+/* audio: el video suena solo por el "grafo" (no por el altavoz) salvo en la vista previa */
 function audioListo() {
-  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); nodo = ac.createMediaElementSource(vid);
-    dest = ac.createMediaStreamDestination(); nodo.connect(dest); }
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    nodo = ac.createMediaElementSource(vid);
+    dest = ac.createMediaStreamDestination(); nodo.connect(dest);
+    analiza = ac.createAnalyser(); analiza.fftSize = 2048; nodo.connect(analiza);
+  }
   return ac.resume();
 }
-async function reproducir(a, b, alFinal, oyendo) {
-  await audioListo(); if (oyendo) nodo.connect(ac.destination);
-  vid.currentTime = a; await new Promise(r => { vid.onseeked = r; }); vid.onseeked = () => dibujar();
-  await vid.play();
-  await new Promise(res => { const paso = () => { dibujar(); alFinal && alFinal(vid.currentTime - a);
-    if (vid.currentTime >= b || vid.ended) res(); else requestAnimationFrame(paso); }; paso(); });
-  vid.pause(); if (oyendo) nodo.disconnect(ac.destination); nodo.connect(dest);
+const buscar = t => new Promise(r => { vid.addEventListener("seeked", r, { once: true }); vid.currentTime = t; });
+const aBlob = (c, q) => new Promise(r => c.toBlob(r, "image/webp", q));
+const lienzos = {};
+function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas"); c.width = c.height = S; lienzos[S] = c; } return lienzos[S]; }
+
+/* vista previa: ▶ / ⏹ */
+$("pv").onclick = async () => {
+  if (ocupado) { if ($("pv").dataset.on) corte++; return; }
+  ocupado = true; const yo = ++corte, [a, b] = marcar(); $("pv").textContent = "⏹ Detener"; $("pv").dataset.on = "1"; $("gen").disabled = true;
+  try {
+    await audioListo(); if ($("snd").checked) nodo.connect(ac.destination);
+    await buscar(a); await vid.play();
+    await new Promise(res => { const paso = () => { dibujar(); if (corte != yo || vid.currentTime >= b || vid.ended) res(); else requestAnimationFrame(paso); }; paso(); });
+  } finally {
+    vid.pause(); try { nodo.disconnect(ac.destination); } catch (e) {}
+    ocupado = false; delete $("pv").dataset.on; $("pv").textContent = "▶ Vista previa"; $("gen").disabled = false; vid.currentTime = a;
+  }
+};
+
+/* ---------- ensamblado de WebP animado (RIFF: VP8X + ANIM + un ANMF por cuadro) ---------- */
+const ascii = (u, i) => String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]);
+function chunk(cc, data) {
+  const o = new Uint8Array(8 + data.length + (data.length & 1));
+  for (let i = 0; i < 4; i++) o[i] = cc.charCodeAt(i);
+  new DataView(o.buffer).setUint32(4, data.length, true); o.set(data, 8); return o;
 }
-$("pv").onclick = async () => { if (ocupado) return; ocupado = true; const [a, b] = marcar();
-  try { await reproducir(a, b, null, $("snd").checked); } finally { ocupado = false; vid.currentTime = a; } };
+const u24 = v => [v & 255, (v >> 8) & 255, (v >> 16) & 255];
+function partesFrame(u) {
+  if (u.length < 20 || ascii(u, 0) !== "RIFF" || ascii(u, 8) !== "WEBP") throw new Error("el navegador no creó un WebP");
+  const dv = new DataView(u.buffer, u.byteOffset, u.byteLength), out = []; let i = 12;
+  while (i + 8 <= u.length) {
+    const f = ascii(u, i), n = dv.getUint32(i + 4, true);
+    if (f === "ALPH" || f === "VP8 " || f === "VP8L") out.push(chunk(f, u.subarray(i + 8, i + 8 + n)));
+    i += 8 + n + (n & 1);
+  }
+  if (!out.length) throw new Error("cuadro WebP sin imagen"); return out;
+}
+function ensamblar(frames, lado) {            // frames: [{u: Uint8Array, ms}]
+  const vp8x = new Uint8Array(10); vp8x[0] = 0x12; vp8x.set(u24(lado - 1), 4); vp8x.set(u24(lado - 1), 7);   // animación + transparencia
+  const trozos = [chunk("VP8X", vp8x), chunk("ANIM", new Uint8Array(6))];                                      // fondo transparente, bucle infinito
+  for (const fr of frames) {
+    const ps = partesFrame(fr.u); let tam = 0; for (const p of ps) tam += p.length;
+    const h = new Uint8Array(16 + tam);
+    h.set(u24(0), 0); h.set(u24(0), 3); h.set(u24(lado - 1), 6); h.set(u24(lado - 1), 9);
+    h.set(u24(Math.max(8, Math.min(16777215, Math.round(fr.ms)))), 12); h[15] = 0x02;      // 0x02 = sin mezclar: cada cuadro reemplaza al anterior
+    let o = 16; for (const p of ps) { h.set(p, o); o += p.length; }
+    trozos.push(chunk("ANMF", h));
+  }
+  let total = 4; for (const t of trozos) total += t.length;
+  const r = new Uint8Array(8 + total); r.set([82, 73, 70, 70]); new DataView(r.buffer).setUint32(4, total, true); r.set([87, 69, 66, 80], 8);
+  let o = 12; for (const t of trozos) { r.set(t, o); o += t.length; }
+  return r;
+}
+
+/* ---------- elegir nivel: mide unos cuadros de prueba y estima el peso de cada nivel ---------- */
+async function estimar(a, b) {
+  const pos = [0.1, 0.35, 0.6, 0.85].map(p => a + (b - a) * p), suma = PRESETS.map(() => 0);
+  for (const t of pos) {
+    await buscar(t);
+    const bl = await Promise.all(PRESETS.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
+    bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Tu navegador no crea WebP. Abre este link en Chrome."); suma[i] += x.size; });
+  }
+  return PRESETS.map(([, fps], i) => suma[i] / pos.length * Math.max(1, (b - a) * fps) * 1.12);
+}
+
+/* ---------- grabar: reproduce el tramo, toma cuadros y (si hay) el audio ---------- */
+const MIME_AUDIO = () => ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm", "audio/mp4"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+async function grabar(a, b, [S, fps, q], conAudio, avance) {
+  await audioListo();
+  await buscar(a);
+  const c = lienzo(S), c2 = c.getContext("2d"), paso = 1 / fps, muestras = [], pend = [], buf = new Uint8Array(analiza.fftSize);
+  let rec = null, partes = [], pico = 0, ultimo = -1;
+  if (conAudio) {
+    const mime = MIME_AUDIO();
+    if (mime) { rec = new MediaRecorder(dest.stream, { mimeType: mime, audioBitsPerSecond: 64000 }); rec.ondataavailable = e => e.data.size && partes.push(e.data); rec.start(250); }
+  }
+  const yo = ++corte;
+  await vid.play();
+  await new Promise(res => {
+    const limite = setTimeout(res, ((b - a) + 4) * 1000);
+    const al = (_, meta) => {
+      const t = meta ? meta.mediaTime : vid.currentTime;
+      if (t >= b || vid.ended || corte != yo) { clearTimeout(limite); return res(); }
+      if (ultimo < 0 || t - ultimo >= paso - 0.004) {
+        pintarEn(c2, S); ultimo = t;
+        pend.push(aBlob(c, q)); muestras.push(t);
+        if (rec) { analiza.getByteTimeDomainData(buf); for (let i = 0; i < buf.length; i++) pico = Math.max(pico, Math.abs(buf[i] - 128)); }
+        avance && avance(Math.min(1, (t - a) / (b - a)));
+        if (muestras.length % 3 == 0) dibujar();
+      }
+      sig();
+    };
+    const sig = () => vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
+    sig();
+  });
+  vid.pause();
+  let audio = null;
+  if (rec) { const fin = new Promise(r => rec.onstop = r); rec.stop(); await fin; if (pico >= 3 && partes.length) audio = new Blob(partes, { type: rec.mimeType }); }
+  if (corte != yo) throw new Error("cancelado");
+  const blobs = await Promise.all(pend);
+  if (blobs.length < 2) throw new Error("no pude tomar suficientes cuadros del video");
+  if (blobs.some(x => !x || x.type !== "image/webp")) throw new Error("Tu navegador no crea WebP. Abre este link en Chrome.");
+  const frames = [];
+  for (let i = 0; i < blobs.length; i++) {
+    const fin = i + 1 < muestras.length ? muestras[i + 1] : Math.min(b, muestras[i] + paso);
+    frames.push({ u: new Uint8Array(await blobs[i].arrayBuffer()), ms: (fin - muestras[i]) * 1000 });
+  }
+  return { webp: new Blob([ensamblar(frames, S)], { type: "image/webp" }), audio, cuadros: frames.length };
+}
+
+/* ---------- paquete que sube a la nube: "STK2" + largo webp + largo audio + datos ---------- */
+function empacar(webp, audio) {
+  const h = new Uint8Array(12), dv = new DataView(h.buffer); h.set([0x53, 0x54, 0x4b, 0x32]);
+  dv.setUint32(4, webp.size); dv.setUint32(8, audio ? audio.size : 0);
+  return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });   // el tipo no importa: el bot lee los bytes
+}
+
+function prog(p, txt) { $("pg").style.display = "block"; $("pb").style.width = Math.round(p * 100) + "%"; if (txt) $("est").textContent = txt; }
 
 $("gen").onclick = async () => {
   if (ocupado) return;
   if (!EST) return modal(false, "Falta tu link", VENCIDO);
   if (!window.MediaRecorder) return modal(false, "Navegador no compatible", "Abre este link en Chrome para poder crear stickers.");
-  ocupado = true; $("gen").disabled = true;
-  const [a, b] = marcar(), con = $("snd").checked;
+  ocupado = true; $("gen").disabled = true; $("pv").disabled = true;
+  const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[$("q").value] || OBJETIVO.media;
   try {
-    const flujo = cv.captureStream(30);
-    if (con) { await audioListo(); dest.stream.getAudioTracks().forEach(t => flujo.addTrack(t)); }
-    const tipo = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
-    const rec = new MediaRecorder(flujo, { mimeType: tipo, videoBitsPerSecond: +$("q").value, audioBitsPerSecond: 64000 });
-    const trozos = []; rec.ondataavailable = e => e.data.size && trozos.push(e.data);
-    const fin = new Promise(r => rec.onstop = r); rec.start(250);
-    await reproducir(a, b, t => { $("est").textContent = `Preparando tu sticker… ${t.toFixed(1)} / ${(b - a).toFixed(1)} s`; }, false);
-    rec.stop(); await fin;
-    const blob = new Blob(trozos, { type: "video/webm" });
-    $("est").textContent = "Enviando…";
+    prog(0.02, "Preparando… midiendo el peso del sticker");
+    const est = await estimar(a, b);
+    let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = PRESETS.length - 1;
+    let res = null;
+    for (let intento = 0; intento < 3; intento++) {
+      const [S, fps] = PRESETS[idx];
+      res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75, `Grabando tu sticker… ${Math.round(p * 100)} %`));
+      if (res.webp.size <= TOPE_WEBP || idx >= PRESETS.length - 1) break;
+      idx = Math.min(PRESETS.length - 1, idx + 2);                      // se pasó del tope: otra vez con menos peso
+      prog(0.05, "Quedó muy pesado, lo hago más liviano…");
+    }
+    if (res.webp.size > 1000000) throw new Error("el sticker sigue pesando más de 1 MB; baja la calidad o acorta el tramo");
+    prog(0.85, "Subiendo…");
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
-    const up = await fetch(EST.slots[sl], { method: "PUT", body: blob });
+    const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("subida " + up.status);
     const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
-    await fb("POST", "pedidos/" + T, { accion: "crear", t, slot: sl, seg: +(b - a).toFixed(2), sonido: con });
-    modal(true, "Video listo", "En WhatsApp toca ENVIAR el mensaje para confirmar y el bot crea tu sticker.", true);
+    await fb("POST", "pedidos/" + T, { accion: "crear", v: 2, t, slot: sl, seg: +(b - a).toFixed(2), sonido: !!res.audio });
+    prog(1, "");
+    const kb = Math.round(res.webp.size / 1024);
+    modal(true, "Sticker listo", `${kb} KB${res.audio ? " · con sonido 🔊" : ""}. En WhatsApp toca ENVIAR el mensaje y el bot te lo manda al instante.`, true, URL.createObjectURL(res.webp));
+    $("est").textContent = "El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.";
+  } catch (e) {
+    if (String(e.message) !== "cancelado") modal(false, "No se pudo crear", /40[13]/.test(e.message) ? VENCIDO : "Inténtalo de nuevo. (" + (e.message || e) + ")");
     $("est").textContent = "";
-  } catch (e) { modal(false, "No se pudo crear", /40[13]/.test(e.message) ? VENCIDO : "Inténtalo de nuevo. (" + (e.message || e) + ")"); $("est").textContent = ""; }
-  finally { ocupado = false; $("gen").disabled = false; vid.currentTime = a; }
+  } finally { ocupado = false; $("gen").disabled = false; $("pv").disabled = false; $("pg").style.display = "none"; vid.currentTime = a; }
 };
 
 cargar();
