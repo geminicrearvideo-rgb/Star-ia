@@ -120,6 +120,14 @@ select{width:100%;margin-top:4px;padding:10px;border-radius:12px;border:1px soli
   <a class="btn pri" id="mwgo" href="#">🌐 Iniciar modo web</a>
   <a class="btn" href="#" id="mwno">Ya lo avisé, seguir</a>
 </div></div>
+<!-- bloqueo de modo: cada usuario usa UNA sola forma (burbuja o web), sin mezclar -->
+<div class="modal" id="mb" style="z-index:12;background:#120826f5"><div>
+  <div style="font-size:42px" id="mbi">🫧</div>
+  <h2 id="mbt" style="margin:6px 0"></h2>
+  <p class="mut" id="mbp"></p>
+  <a class="btn pri" id="mb1" href="#"></a>
+  <a class="btn" id="mb2" href="#"></a>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -168,7 +176,7 @@ async function fb(met, ruta, datos) {
 
 /* ---------- confirmación y paso a WhatsApp ---------- */
 let cuenta3 = null, COD = "";
-const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD);
+const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD + (EN_APP ? " 🫧" : ""));   // el 🫧 le dice al bot que la burbuja está abierta
 function modal(ok, titulo, texto, ir, vista) {
   clearTimeout(cuenta3);
   $("mi").textContent = ok ? "✅" : "⚠️"; $("mt").textContent = titulo; $("mp").textContent = texto;
@@ -184,10 +192,7 @@ const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al
 /* ---------- primera vez en modo web: avisa al bot con «Modo web listo» ---------- */
 /* La app (APK) añade «StarIA» al identificador de su WebView: ahí este aviso no sale. */
 const EN_APP = /StarIA/i.test(navigator.userAgent);
-if (T && !EN_APP && !ls.get("modoweb")) {
-  $("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
-  $("mw").classList.add("on");
-}
+$("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");   // el aviso se muestra en aplicarModo()
 $("mwgo").onclick = () => { ls.set("modoweb", "1"); setTimeout(() => $("mw").classList.remove("on"), 400); };
 $("mwno").onclick = e => { e.preventDefault(); ls.set("modoweb", "1"); $("mw").classList.remove("on"); };
 
@@ -226,6 +231,7 @@ async function cargar() {
   try {
     EST = await fb("GET", "estado/" + T);
     if (!EST) { aviso(VENCIDO); return pintar(); }
+    modoAct = EST.modo || null; aplicarModo();
     let c = null; try { c = JSON.parse(ls.get("cat") || "null"); } catch (e) {}
     if (!c || Date.now() - c.t > 600000) { c = { t: Date.now(), d: await fb("GET", "catalogo") }; ls.set("cat", JSON.stringify(c)); }
     const d = c.d || {}, b = d.bases || {};
@@ -485,11 +491,38 @@ $("gen").onclick = async () => {
 
 if (LOGO) { const li = document.querySelector(".logo i"); li.innerHTML = '<img alt="" src="' + LOGO + '">'; li.style.background = "none";
   const ic = document.createElement("link"); ic.rel = "icon"; ic.href = LOGO; document.head.appendChild(ic); }
-/* pulso cuando el bot recibe o termina el pedido (solo en el navegador; dentro de la app brilla la burbuja) */
+/* ---------- un solo modo a la vez: burbuja (APK) o web en Chrome ---------- */
+let modoAct = null;
+const waModo = txt => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(txt);
+function aplicarModo() {
+  const uno = $("mb1"), dos = $("mb2");
+  let bloquea = false;
+  if (T && !EN_APP && modoAct === "apk") {
+    bloquea = true;
+    $("mbi").textContent = "🫧"; $("mbt").textContent = "Estás en modo burbuja";
+    $("mbp").textContent = "Star IA funciona dentro de la burbuja, sobre tu chat. Ábrela desde la app; en el navegador esta página queda desactivada.";
+    uno.textContent = "🫧 Abrir mi burbuja"; uno.href = "staria://abrir?t=" + encodeURIComponent(T);
+    dos.textContent = "🌐 Prefiero usar solo la web"; dos.href = waModo("🌐 Modo web listo"); dos.style.display = "block";
+  } else if (T && EN_APP && modoAct === "web") {
+    bloquea = true;
+    $("mbi").textContent = "🌐"; $("mbt").textContent = "Estás en modo web";
+    $("mbp").textContent = "Elegiste usar Star IA solo en Chrome, así que la burbuja se cierra sola. Si prefieres la burbuja, pásate a ese modo.";
+    uno.textContent = "🫧 Pasar a modo burbuja"; uno.href = waModo("🫧 APK listo");
+    dos.style.display = "none";
+  }
+  $("mb").classList.toggle("on", bloquea);
+  if (modoAct) $("mw").classList.remove("on");                                   // ya eligió: no hace falta el aviso de primera vez
+  else if (T && !EN_APP && !ls.get("modoweb")) $("mw").classList.add("on");
+}
+
+/* cada 5 s mira el modo y los avisos del bot (pulso del logo en el navegador; dentro de la app brilla la burbuja) */
 let evUlt = null, evBase = false;
-async function mirarEv() {
-  if (EN_APP || !T || !EST || document.hidden) return;
+async function sondeo() {
+  if (!T || !EST || document.hidden) return;
   try {
+    const m = (await fb("GET", "estado/" + T + "/modo")) || null;
+    if (m !== modoAct) { modoAct = m; aplicarModo(); }
+    if (EN_APP) return;
     const v = await fb("GET", "estado/" + T + "/ev");
     if (!evBase) { evBase = true; evUlt = v; return; }
     if (v && v !== evUlt) {
@@ -499,6 +532,6 @@ async function mirarEv() {
     }
   } catch (e) {}
 }
-setInterval(mirarEv, 5000);
+setInterval(sondeo, 5000);
 cargar();
 </script></body></html>
