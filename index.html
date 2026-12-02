@@ -373,7 +373,7 @@ input[type=range]:disabled{opacity:.35}
 /* ======== CONFIGURA ESTO ======== */
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";   // la misma URL que pusiste en web_pedidos.py
-const WA_NUM = "51952102023";   // número del bot
+let WA_NUM = "51952102023";   // número del bot (respaldo; el bueno lo publica el bot en config/numero)
 const APP_PKG = "com.example.staria";   // paquete de la app (para abrirla desde Chrome)
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
 const MARCA = "Creado por Star IA";   // misma marca de agua que ponía el bot
@@ -560,6 +560,13 @@ const ruta = k => k.split("/").map(encodeURIComponent).join("/");
 
 function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
 async function cargar() {
+  try {
+    const n = await fb("GET", "config/numero");
+    if (typeof n === "string" && /^\d{8,15}$/.test(n)) {
+      WA_NUM = n;
+      $("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
+    }
+  } catch (e) {}                       // sin red: se queda el número de respaldo
   chips();
   if (!T) { aviso("Abre esta página desde el link que te manda el bot, para que sepa quién eres."); return pintar(); }
   esqueleto();
