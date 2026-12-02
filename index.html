@@ -916,13 +916,13 @@ function aplicarModo() {
     bloquea = true;
     $("mbi").innerHTML = ic("bubble"); $("mbt").textContent = "Estás en modo burbuja";
     $("mbp").textContent = "Star IA funciona dentro de la burbuja, sobre tu chat. Ábrela desde la app; en el navegador esta página queda desactivada.";
-    uno.innerHTML = ic("bubble") + "Abrir mi burbuja"; uno.href = waModo("🫧 APK listo");
+    uno.innerHTML = ic("bubble") + "Abrir mi burbuja"; uno.href = waModo("🔁 Cambiar a APK");
     dos.innerHTML = ic("globe") + "Prefiero usar solo la web"; dos.href = waModo("🌐 Modo web listo"); dos.style.display = "flex";
   } else if (T && EN_APP && modoAct === "web") {
     bloquea = true;
     $("mbi").innerHTML = ic("globe"); $("mbt").textContent = "Estás en modo web";
     $("mbp").textContent = "Elegiste usar Star IA solo en Chrome, así que la burbuja se cierra sola. Si prefieres la burbuja, pásate a ese modo.";
-    uno.innerHTML = ic("bubble") + "Pasar a modo burbuja"; uno.href = waModo("🫧 APK listo");
+    uno.innerHTML = ic("bubble") + "Pasar a modo burbuja"; uno.href = waModo("🔁 Cambiar a APK");
     dos.style.display = "none";
   }
   $("mb").classList.toggle("on", bloquea);
@@ -946,7 +946,7 @@ $("bapp").onclick = () => {
   if (!T) return;
   snd("toque");
   // Va directo al chat del bot con el mensaje ya escrito: no se abre la APK ni se muestra el círculo.
-  location.href = waModo("🫧 APK listo");
+  location.href = waModo("🔁 Cambiar a APK");
 };
 $("cmx").onclick = () => { clearTimeout(cmT); $("cm").classList.remove("on"); };
 
