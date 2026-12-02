@@ -912,7 +912,7 @@ function aplicarModo() {
     bloquea = true;
     $("mbi").innerHTML = ic("bubble"); $("mbt").textContent = "Estás en modo burbuja";
     $("mbp").textContent = "Star IA funciona dentro de la burbuja, sobre tu chat. Ábrela desde la app; en el navegador esta página queda desactivada.";
-    uno.innerHTML = ic("bubble") + "Abrir mi burbuja"; uno.href = "staria://abrir?t=" + encodeURIComponent(T);
+    uno.innerHTML = ic("bubble") + "Abrir mi burbuja"; uno.href = waModo("🫧 APK listo");
     dos.innerHTML = ic("globe") + "Prefiero usar solo la web"; dos.href = waModo("🌐 Modo web listo"); dos.style.display = "flex";
   } else if (T && EN_APP && modoAct === "web") {
     bloquea = true;
