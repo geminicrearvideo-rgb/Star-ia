@@ -37,6 +37,7 @@ header .der{display:flex;align-items:center;gap:12px}
 .btn:disabled{opacity:.4;box-shadow:none}
 .btn.busy::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:#ffffff30;transition:width .2s}
 .btn.sq{width:50px;padding:0;flex:none}
+#bapp{padding:8px 12px;font-size:12.5px;border-radius:14px;gap:6px}
 
 .aviso{background:#2b0f26;border:1px solid #5a1f4a;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
 .aviso svg{color:var(--bad);margin-top:1px}
@@ -174,6 +175,19 @@ input[type=range]:disabled{opacity:.35}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 86px);transform:translateX(-50%) translateY(20px);background:#1a1033;border:1px solid var(--line);color:#fff;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10;display:flex;gap:8px;align-items:center;max-width:92vw;box-shadow:0 8px 24px #000a}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .toast svg.ok{color:var(--ok)}.toast svg.err{color:var(--bad)}
+
+/* cambio de modo web → app: pantalla con el círculo que gira (🌐 ⇄ 🫧) */
+.cm{position:fixed;inset:0;z-index:13;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:#120826f5}
+.cm.on{display:flex}
+.cm b{font-size:16px;max-width:300px;line-height:1.4}
+.cm .btn{width:auto;min-width:130px}
+#cmc{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px #6a4bff66;animation:gira 1.4s linear infinite}
+#cmc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
+#cma{animation:icoA 1.4s linear infinite}
+#cmb{opacity:0;transform:scaleX(-1);animation:icoB 1.4s linear infinite}
+@keyframes gira{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes icoA{0%,24.9%{opacity:1}25%,74.9%{opacity:0}75%,100%{opacity:1}}
+@keyframes icoB{0%,24.9%{opacity:0}25%,74.9%{opacity:1}75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -208,7 +222,10 @@ input[type=range]:disabled{opacity:.35}
 
 <header>
   <div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div>
-  <div class="der"><button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span></div>
+  <div class="der">
+    <button class="btn pri" id="bapp" hidden><svg class="i"><use href="#i-bubble"/></svg>Pasar a la app</button>
+    <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
+  </div>
 </header>
 <div id="aviso" class="aviso" hidden></div>
 <div id="bot" class="bot" hidden></div>
@@ -344,6 +361,12 @@ input[type=range]:disabled{opacity:.35}
   <a class="btn pri" id="pkok" href="#">Guardar pack</a>
   <a class="btn" id="pkno" href="#">Cancelar</a>
 </div></div>
+<!-- cambiando de modo (web → app): círculo que gira entre 🌐 y 🫧 -->
+<div class="cm" id="cm">
+  <div id="cmc"><span id="cma">🌐</span><span id="cmb">🫧</span></div>
+  <b id="cmt">Cambiando a modo APK…</b>
+  <button class="btn" id="cmx" hidden>Cerrar</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -351,6 +374,7 @@ input[type=range]:disabled{opacity:.35}
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";   // la misma URL que pusiste en web_pedidos.py
 const WA_NUM = "51952102023";   // número del bot
+const APP_PKG = "com.example.staria";   // paquete de la app (para abrirla desde Chrome)
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
 const MARCA = "Creado por Star IA";   // misma marca de agua que ponía el bot
 const TOPE_WEBP = 980000;             // WhatsApp rechaza stickers de más de 1 MB
@@ -363,6 +387,7 @@ const T = new URLSearchParams(location.search).get("t");
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const EN_APP = /StarIA/i.test(navigator.userAgent);
+const ANDROID = /Android/i.test(navigator.userAgent);
 if (EN_APP) document.body.classList.add("app");
 $("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG; $("ms2").textContent = MAX_SEG;
 
@@ -899,7 +924,36 @@ function aplicarModo() {
   $("mb").classList.toggle("on", bloquea);
   if (modoAct) $("mw").classList.remove("on");                                   // ya eligió: no hace falta el aviso de primera vez
   else if (T && !EN_APP && !ls.get("modoweb")) $("mw").classList.add("on");
+  // botón «Pasar a la app»: solo en Chrome (Android) y mientras la web esté activa (no en modo burbuja)
+  $("bapp").hidden = !(T && !EN_APP && ANDROID && modoAct !== "apk");
+  // si el cambio a APK ya se confirmó mientras se veía el círculo, se avisa
+  if (modoAct === "apk" && $("cm").classList.contains("on")) cambioListo();
 }
+
+/* ---------- web → app: círculo animado, la app le pide el cambio al bot y abre la burbuja ---------- */
+let cmT = null;
+function cambioListo() {
+  clearTimeout(cmT);
+  $("cmt").textContent = "¡Listo! Ya estás en modo APK. Puedes cerrar esta pestaña.";
+  $("cmx").hidden = false; snd("listo");
+  try { window.close(); } catch (e) {}                                          // Chrome casi siempre lo ignora: por eso queda el botón «Cerrar»
+}
+$("bapp").onclick = () => {
+  if (!T) return;
+  snd("toque");
+  $("cmt").textContent = "Cambiando a modo APK…"; $("cmx").hidden = true; $("cm").classList.add("on");
+  clearTimeout(cmT);
+  cmT = setTimeout(() => {          // un instante para que se vea el círculo (y el toque siga valiendo para abrir la app)
+    location.href = "intent://abrir?t=" + encodeURIComponent(T) + "&cambio=apk#Intent;scheme=staria;package=" + APP_PKG + ";end";
+    cmT = setTimeout(() => {
+      if ($("cm").classList.contains("on") && $("cmx").hidden) {
+        $("cmt").textContent = "Si la app se abrió, ya puedes cerrar esta pestaña. Si no, revisa que Star IA esté instalada.";
+        $("cmx").hidden = false;
+      }
+    }, 3500);
+  }, 900);
+};
+$("cmx").onclick = () => { clearTimeout(cmT); $("cm").classList.remove("on"); };
 
 /* cada 5 s mira el modo y los avisos del bot (en el navegador: pulso, sonido y globito; dentro de la app lo hace la burbuja) */
 let evUlt = null, evBase = false;
