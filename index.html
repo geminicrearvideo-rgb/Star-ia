@@ -223,7 +223,7 @@ input[type=range]:disabled{opacity:.35}
 <header>
   <div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div>
   <div class="der">
-    <button class="btn pri" id="bapp" hidden><svg class="i"><use href="#i-bubble"/></svg>Pasar a la app</button>
+    <button class="btn pri" id="bapp" hidden><svg class="i"><use href="#i-bubble"/></svg>Cambiar de web a APK</button>
     <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
   </div>
 </header>
@@ -924,34 +924,25 @@ function aplicarModo() {
   $("mb").classList.toggle("on", bloquea);
   if (modoAct) $("mw").classList.remove("on");                                   // ya eligió: no hace falta el aviso de primera vez
   else if (T && !EN_APP && !ls.get("modoweb")) $("mw").classList.add("on");
-  // botón «Pasar a la app»: solo en Chrome (Android) y mientras la web esté activa (no en modo burbuja)
+  // botón «Cambiar de web a APK»: solo en Chrome (Android) y mientras la web esté activa (no en modo burbuja)
   $("bapp").hidden = !(T && !EN_APP && ANDROID && modoAct !== "apk");
   // si el cambio a APK ya se confirmó mientras se veía el círculo, se avisa
   if (modoAct === "apk" && $("cm").classList.contains("on")) cambioListo();
 }
 
-/* ---------- web → app: círculo animado, la app le pide el cambio al bot y abre la burbuja ---------- */
+/* ---------- web → APK: abre WhatsApp del bot con «🫧 APK listo»; el bot responde y enciende la burbuja (sin abrir la APK) ---------- */
 let cmT = null;
 function cambioListo() {
   clearTimeout(cmT);
-  $("cmt").textContent = "¡Listo! Ya estás en modo APK. Puedes cerrar esta pestaña.";
+  $("cmt").textContent = "¡Listo! Ya estás en modo burbuja. Puedes cerrar esta pestaña.";
   $("cmx").hidden = false; snd("listo");
   try { window.close(); } catch (e) {}                                          // Chrome casi siempre lo ignora: por eso queda el botón «Cerrar»
 }
 $("bapp").onclick = () => {
   if (!T) return;
   snd("toque");
-  $("cmt").textContent = "Cambiando a modo APK…"; $("cmx").hidden = true; $("cm").classList.add("on");
-  clearTimeout(cmT);
-  cmT = setTimeout(() => {          // un instante para que se vea el círculo (y el toque siga valiendo para abrir la app)
-    location.href = "intent://abrir?t=" + encodeURIComponent(T) + "&cambio=apk#Intent;scheme=staria;package=" + APP_PKG + ";end";
-    cmT = setTimeout(() => {
-      if ($("cm").classList.contains("on") && $("cmx").hidden) {
-        $("cmt").textContent = "Si la app se abrió, ya puedes cerrar esta pestaña. Si no, revisa que Star IA esté instalada.";
-        $("cmx").hidden = false;
-      }
-    }, 3500);
-  }, 900);
+  // Va directo al chat del bot con el mensaje ya escrito: no se abre la APK ni se muestra el círculo.
+  location.href = waModo("🫧 APK listo");
 };
 $("cmx").onclick = () => { clearTimeout(cmT); $("cm").classList.remove("on"); };
 
