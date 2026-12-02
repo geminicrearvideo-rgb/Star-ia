@@ -384,6 +384,10 @@ const LOGO = "";   // opcional: solo se usa como icono de pestaña (favicon)
 const $ = id => document.getElementById(id);
 const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
 const T = new URLSearchParams(location.search).get("t");
+/* link manual de la burbuja (&b=1): no se muestra el editor, se abre solo la burbuja en la app */
+if (T && new URLSearchParams(location.search).get("b") === "1" && !/StarIA/i.test(navigator.userAgent)) {
+  location.replace("intent://abrir?t=" + encodeURIComponent(T) + "#Intent;scheme=staria;package=" + APP_PKG + ";end");
+}
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const EN_APP = /StarIA/i.test(navigator.userAgent);
