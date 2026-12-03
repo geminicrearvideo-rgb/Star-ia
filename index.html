@@ -4,24 +4,18 @@
 <meta name="theme-color" content="#07030f">
 <title>Star IA · Stickers</title>
 <style>
-:root{
-  --bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;
-  --acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#8d80b6;--bad:#ff5c8a;--ok:#3ddc97;
-  --nav:calc(64px + env(safe-area-inset-bottom,0px));
-  --PAD:18px;--bt:78px;
-}
+:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#8d80b6;--bad:#ff5c8a;--ok:#3ddc97;--nav:calc(64px + env(safe-area-inset-bottom,0px));--PAD:18px;--bt:78px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px}
 body{margin:0;background:radial-gradient(900px 420px at 85% -140px,#4a1d9433,transparent),radial-gradient(700px 400px at -10% 110%,#2a0f5a33,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px calc(150px + env(safe-area-inset-bottom,0px));min-height:100vh;-webkit-user-select:none;user-select:none}
-/* dentro de la app (burbuja): el panel nativo ya trae su cabecera morada; aquí se ve el chat de fondo */
 body.app{background:transparent;padding-top:10px;--bt:8px}
 body.app header{display:none}
 body.app nav{background:#0a0515e6}
+body.edit{padding:0;overflow:hidden}
+body.edit header{display:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 svg.i{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-
-/* encabezado (solo en el navegador) */
 header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 12px;background:#07030feb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
 header h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.05;background:linear-gradient(100deg,#fff 20%,#c9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
@@ -29,34 +23,24 @@ header .der{display:flex;align-items:center;gap:12px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.3s}
 .dot.pulso{animation:pl .9s ease-out;background:var(--ok)}
 @keyframes pl{0%{box-shadow:0 0 0 0 #3ddc97aa}100%{box-shadow:0 0 0 16px #3ddc9700}}
-
-/* botones */
 .btn{border:0;border-radius:15px;padding:13px 16px;font-size:14px;font-weight:700;background:var(--card2);color:var(--txt);transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;text-decoration:none}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 22px #6a4bff44}
 .btn:disabled{opacity:.4;box-shadow:none}
 .btn.busy::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:#ffffff30;transition:width .2s}
-.btn.sq{width:50px;padding:0;flex:none}
 #bapp{padding:8px 12px;font-size:12.5px;border-radius:14px;gap:6px}
-
 .aviso{background:#2b0f26;border:1px solid #5a1f4a;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
 .aviso svg{color:var(--bad);margin-top:1px}
-
-/* globito del bot (texto + botones) */
-.bot{position:sticky;top:calc(var(--bt) + env(safe-area-inset-top,0px));z-index:8;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:#231046f5;border:1.5px solid var(--acc);box-shadow:0 10px 30px #000a;animation:ent .25s}
+.bot{position:sticky;top:calc(var(--bt) + env(safe-area-inset-top,0px));z-index:20;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:#231046f5;border:1.5px solid var(--acc);box-shadow:0 10px 30px #000a;animation:ent .25s}
 .bot.ok{border-color:var(--ok)}.bot.err{border-color:var(--bad)}.bot.ask{border-color:#ffc857}
 .bot p{margin:0 0 8px;font-size:14px}
 .bot div{display:flex;flex-wrap:wrap;gap:6px}
 .bot button{border:0;border-radius:13px;padding:8px 12px;background:#4b27a8;color:#fff;font-weight:700;font-size:12.5px}
 @keyframes ent{from{opacity:0;transform:translateY(-8px)}}
-
-/* chips */
 .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:13px;font-weight:600;background:var(--bg2);color:var(--mut);transition:.15s}
 .chips button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
-
-/* cuadrícula */
 #g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .s{position:relative;background:var(--card);border-radius:18px;padding:5px;border:2px solid transparent;transition:.15s;cursor:pointer}
 .s:active{transform:scale(.97)}
@@ -70,8 +54,6 @@ header .der{display:flex;align-items:center;gap:12px}
 .sk{aspect-ratio:1;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,#22123f 50%,var(--card) 70%);background-size:200% 100%;animation:br 1.2s linear infinite}
 @keyframes br{to{background-position:-200% 0}}
 .vacio{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
-
-/* historial y packs */
 .fila{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid #1d1138;border-radius:18px;padding:10px 12px;margin-bottom:10px}
 .fila .tx{flex:1;font-size:13.5px;min-width:0}
 .fila .tx small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
@@ -79,74 +61,77 @@ header .der{display:flex;align-items:center;gap:12px}
 .fila .ico2{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--card2);color:var(--hot);flex:none}
 .mp{display:flex;gap:4px;flex:none}
 .mp img{width:42px;height:42px;object-fit:contain;background:var(--deep);border-radius:10px}
-.inp{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:15px;font-family:inherit;user-select:text;-webkit-user-select:text}
-
-/* barras fijas */
+.inp{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:15px;font-family:inherit;user-select:text;-webkit-user-select:text}
 .barra{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #000a}
 .barra span{flex:1;font-size:13px;color:var(--mut)}
 .barra .btn{padding:11px 15px}
-
-/* navegación inferior */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:7;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;transition:.2s;position:relative}
 nav button svg{width:24px;height:24px}
 nav button.on{color:#fff}
 nav button.on::before{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--acc),var(--hot))}
 nav button.on svg{color:var(--hot)}
-
-/* crear: carga */
-.box{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;border:1px solid #1d1138}
-.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #3a2270;border-radius:22px;padding:42px 16px;text-align:center;cursor:pointer;color:var(--mut);font-size:14px;transition:.2s;background:radial-gradient(300px 140px at 50% 0,#6a4bff1f,transparent)}
-.drop:active{border-color:var(--acc)}
-.drop .big{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:30px;box-shadow:0 10px 28px #6a4bff55;margin-bottom:6px}
-.drop b{color:var(--txt);font-size:17px}
-.drop input{display:none}
 .mut{color:var(--mut);font-size:13px}
 
-/* editor */
-.stage{position:relative;background:#050209;border-radius:22px;padding:14px;margin-bottom:12px;border:1px solid #1d1138}
-canvas{width:100%;max-width:330px;aspect-ratio:1;background:repeating-conic-gradient(#1a0f33 0 25%,#140a28 0 50%) 0 0/18px 18px;border-radius:14px;display:block;margin:0 auto;touch-action:none;cursor:grab}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:#0a0515b8;backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 0 0 2px #ffffff30;transition:.2s}
-.play:active{transform:translate(-50%,-50%) scale(.94)}
-.play.on{opacity:.45;top:auto;bottom:22px;transform:translate(-50%,0);width:48px;height:48px;font-size:20px}
-.play:disabled{opacity:.3}
-.chipt{position:absolute;left:22px;top:22px;background:#000b;border-radius:10px;padding:4px 9px;font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center}
-.hint{text-align:center;margin:10px 0 0;font-size:12px;color:var(--mut)}
+/* ===== CREAR: pantalla de carga ===== */
+.pick{display:grid;gap:12px;margin-top:6px}
+.drop{display:flex;align-items:center;gap:14px;border:2px dashed #3a2270;border-radius:22px;padding:22px 18px;cursor:pointer;color:var(--mut);font-size:13px;background:radial-gradient(300px 140px at 50% 0,#6a4bff1f,transparent)}
+.drop:active{border-color:var(--acc)}
+.drop .big{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:28px;box-shadow:0 10px 28px #6a4bff55;flex:none}
+.drop.alt .big{background:linear-gradient(135deg,#ff5cb8,var(--hot))}
+.drop b{display:block;color:var(--txt);font-size:16px;margin-bottom:3px}
+.drop input{display:none}
 
-.tool{background:var(--card);border:1px solid #1d1138;border-radius:20px;padding:14px;margin-bottom:12px}
-.th2{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:10px}
-.th2 svg{color:var(--hot)}
-.th2 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}
-.rowt{display:flex;align-items:center;gap:12px}
-.rowt .ico{color:var(--mut);font-size:20px}
-.mini{border:0;width:36px;height:36px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--mut)}
-
-/* línea de tiempo */
-.tlw{overflow-x:auto;overflow-y:hidden;border-radius:14px;background:var(--deep);scrollbar-width:none;touch-action:pan-x;border:1px solid #1d1138}
+/* ===== CREAR: editor a pantalla completa ===== */
+#ed{position:fixed;left:0;right:0;top:0;bottom:var(--nav);z-index:4;display:flex;flex-direction:column;background:#07030f}
+body.app #ed{background:#0a0515}
+.top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
+.mini{border:0;width:40px;height:40px;border-radius:13px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--txt)}
+.chipt{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--mut);display:flex;gap:6px;align-items:center;justify-content:center}
+#gen{padding:11px 16px;font-size:14px}
+.stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:4px 10px}
+canvas{background:repeating-conic-gradient(#1a0f33 0 25%,#140a28 0 50%) 0 0/18px 18px;border-radius:14px;display:block;touch-action:none;cursor:grab;box-shadow:0 0 0 1px #261748}
+.ctl{display:flex;align-items:center;gap:12px;padding:6px 12px}
+.pvb{border:0;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #6a4bff55;flex:none}
+.pvb:disabled{opacity:.35}
+.trt{flex:1;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.trt b{color:var(--txt)}
+.tlw{margin:0 10px;overflow-x:auto;overflow-y:hidden;border-radius:14px;background:var(--deep);scrollbar-width:none;touch-action:pan-x;border:1px solid #1d1138}
 .tlw::-webkit-scrollbar{display:none}
-.tli{position:relative;height:84px}
-.ths{position:absolute;left:var(--PAD);top:14px;height:56px;display:flex;border-radius:9px;overflow:hidden;background:#1a1033}
+.tli{position:relative;height:72px}
+.ths{position:absolute;left:var(--PAD);top:12px;height:48px;display:flex;border-radius:9px;overflow:hidden;background:#1a1033}
 .ths div{height:100%;background-size:cover;background-position:center;flex:none}
-.win{position:absolute;top:8px;height:68px;border:3px solid var(--hot);border-radius:12px;box-shadow:0 0 0 100vmax #06020dba;cursor:grab;touch-action:none;z-index:2}
+.win{position:absolute;top:6px;height:60px;border:3px solid var(--hot);border-radius:12px;box-shadow:0 0 0 100vmax #06020dba;cursor:grab;touch-action:none;z-index:2}
 .hd{position:absolute;top:-3px;bottom:-3px;width:16px;background:var(--hot);display:grid;place-items:center}
-.hd::before{content:"";width:3px;height:22px;border-radius:2px;background:#fff9}
+.hd::before{content:"";width:3px;height:20px;border-radius:2px;background:#fff9}
 .hd::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-14px;right:-14px}
 .hd.l{left:-3px;border-radius:10px 0 0 10px}
 .hd.r{right:-3px;border-radius:0 10px 10px 0}
-.ph{position:absolute;top:2px;height:80px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;display:none;z-index:3;pointer-events:none}
-.trt{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.trt b{color:var(--txt)}
-
-/* controles */
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+.ph{position:absolute;top:2px;height:68px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;display:none;z-index:3;pointer-events:none}
+/* menú horizontal de herramientas */
+.tools{display:flex;gap:6px;overflow-x:auto;padding:10px 10px 4px;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{flex:1 0 62px;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:6px 4px;border-radius:14px;transition:.15s}
+.tools button svg{width:23px;height:23px}
+.tools button.on{background:var(--card2);color:#fff}
+.tools button.on svg{color:var(--hot)}
+.pn{height:104px;overflow-y:auto;padding:6px 14px 8px;border-top:1px solid #1d1138;background:var(--bg2)}
+.pp{display:flex;flex-direction:column;gap:9px;justify-content:center;min-height:100%}
+.rowt{display:flex;align-items:center;gap:10px}
+.rowt .ico{color:var(--mut);font-size:19px}
+.rowt>span.l{font-size:12.5px;font-weight:700;color:var(--mut);min-width:54px}
+.pp .btn{padding:9px 12px;font-size:12.5px;border-radius:12px;flex:1}
+.pp .btns{display:flex;gap:7px}
+.hint{font-size:12px;color:var(--mut);text-align:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--hot) var(--v,50%),#2a1a50 var(--v,50%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8.5px;box-shadow:0 2px 8px #000a}
 input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#2a1a50}
 input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--hot))}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
 input[type=range]:disabled{opacity:.35}
-.val{min-width:46px;text-align:right;font-size:12.5px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
-.sw{position:relative;width:46px;height:27px;flex:none;margin-left:auto}
+.val{min-width:46px;text-align:right;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.sw{position:relative;width:46px;height:27px;flex:none}
 .sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;z-index:2;cursor:pointer}
 .sw i{position:absolute;inset:0;border-radius:20px;background:#2a1a50;transition:.2s}
 .sw i::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
@@ -157,13 +142,10 @@ input[type=range]:disabled{opacity:.35}
 .seg button{border:0;border-radius:11px;padding:9px 4px;background:transparent;color:var(--mut);font-size:13px;font-weight:700;line-height:1.25;transition:.2s}
 .seg button small{display:block;font-weight:500;font-size:11px;opacity:.8}
 .seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 4px 14px #6a4bff55}
-#est{margin:2px 4px 0;text-align:center}
-
-#bar2{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:9px;display:flex;gap:8px;box-shadow:0 10px 30px #000a}
-#bar2 .pri{flex:1;font-size:15px}
-
-/* modales */
-.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.cols{display:flex;gap:9px;flex:1;justify-content:flex-end}
+.cols button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff44;padding:0}
+.cols button.on{border-color:#fff;box-shadow:0 0 0 3px #a35cff88}
+.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
 .modal.on{display:flex}
 .modal>div{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 20px 20px;width:100%;max-width:340px;text-align:center}
 .modal h2{margin:12px 0 4px;font-size:19px;letter-spacing:-.2px}
@@ -172,26 +154,12 @@ input[type=range]:disabled{opacity:.35}
 .mic.acc{background:#a35cff22;color:var(--hot)}
 .modal img{width:150px;height:150px;object-fit:contain;background:var(--deep);border-radius:14px;margin:8px auto 4px;display:none}
 .modal .btn{display:flex;margin-top:10px;width:100%}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 86px);transform:translateX(-50%) translateY(20px);background:#1a1033;border:1px solid var(--line);color:#fff;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10;display:flex;gap:8px;align-items:center;max-width:92vw;box-shadow:0 8px 24px #000a}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 86px);transform:translateX(-50%) translateY(20px);background:#1a1033;border:1px solid var(--line);color:#fff;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;display:flex;gap:8px;align-items:center;max-width:92vw;box-shadow:0 8px 24px #000a}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .toast svg.ok{color:var(--ok)}.toast svg.err{color:var(--bad)}
-
-/* cambio de modo web → app: pantalla con el círculo que gira (🌐 ⇄ 🫧) */
-.cm{position:fixed;inset:0;z-index:13;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:#120826f5}
-.cm.on{display:flex}
-.cm b{font-size:16px;max-width:300px;line-height:1.4}
-.cm .btn{width:auto;min-width:130px}
-#cmc{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px #6a4bff66;animation:gira 1.4s linear infinite}
-#cmc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
-#cma{animation:icoA 1.4s linear infinite}
-#cmb{opacity:0;transform:scaleX(-1);animation:icoB 1.4s linear infinite}
-@keyframes gira{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-@keyframes icoA{0%,24.9%{opacity:1}25%,74.9%{opacity:0}75%,100%{opacity:1}}
-@keyframes icoB{0%,24.9%{opacity:0}25%,74.9%{opacity:1}75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
-<!-- iconos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.4v.01"/></symbol>
@@ -202,7 +170,6 @@ input[type=range]:disabled{opacity:.35}
 <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.6 9a4 4 0 010 6M18.2 6.4a8 8 0 010 11.2"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
 <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
 <symbol id="i-magic" viewBox="0 0 24 24"><path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></symbol>
@@ -217,7 +184,10 @@ input[type=range]:disabled{opacity:.35}
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.2 8-4.2M12 11.4V21"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5V20M9 20h6"/></symbol>
 <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18M8 8l-5 4 5 4zM16 8l5 4-5 4z"/></symbol>
+<symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
 </defs></svg>
 
 <header>
@@ -241,71 +211,77 @@ input[type=range]:disabled{opacity:.35}
 </section>
 
 <section id="p2" hidden>
-  <label class="drop" id="up"><span class="big"><svg class="i"><use href="#i-film"/></svg></span><b>Elige un video</b>
-    <span>Desde tu galería · máx. <span id="mx"></span> min<br>El sticker dura hasta <span id="ms"></span> s</span>
-    <input type="file" id="f" accept="video/*"></label>
+  <div class="pick" id="up">
+    <label class="drop"><span class="big"><svg class="i"><use href="#i-film"/></svg></span>
+      <span><b>Video</b>Desde tu galería · máx. <span id="mx"></span> min · el sticker dura hasta <span id="ms"></span> s</span>
+      <input type="file" id="f" accept="video/*"></label>
+    <label class="drop alt"><span class="big"><svg class="i"><use href="#i-image"/></svg></span>
+      <span><b>Imagen con sonido</b>Elige una foto y ponle el audio que quieras</span>
+      <input type="file" id="fi" accept="image/*"></label>
+  </div>
 
   <div id="ed" hidden>
-    <div class="stage">
-      <canvas id="cv" width="512" height="512"></canvas>
-      <button class="play" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
+    <div class="top">
+      <button class="mini" id="atras" aria-label="Cambiar archivo"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
-      <p class="hint">Arrastra para mover el encuadre</p>
-    </div>
-
-    <div class="tool">
-      <div class="th2"><svg class="i"><use href="#i-cut"/></svg>Recortar tramo<em>máx. <span id="ms2"></span> s</em></div>
-      <div class="tlw" id="tlw"><div class="tli" id="tli">
-        <div class="ths" id="ths"></div>
-        <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
-        <div class="ph" id="ph"></div>
-      </div></div>
-      <div class="trt"><span id="tr"></span><span id="trd"></span></div>
-      <input type="hidden" id="a" value="0"><input type="hidden" id="b" value="1">
-    </div>
-
-    <div class="tool">
-      <div class="th2"><svg class="i"><use href="#i-crop"/></svg>Encuadre</div>
-      <div class="rowt"><svg class="i ico"><use href="#i-zoom"/></svg>
-        <input type="range" id="zm" min="1" max="4" step="0.05" value="1">
-        <button class="mini" id="zr" aria-label="Restablecer"><svg class="i"><use href="#i-reset"/></svg></button></div>
-    </div>
-
-    <div class="tool">
-      <div class="th2"><svg class="i"><use href="#i-text"/></svg>Texto sobre el sticker</div>
-      <input class="inp" id="txt" maxlength="40" placeholder="Escribe algo (opcional)" style="margin-top:0">
-    </div>
-
-    <div class="tool">
-      <div class="th2"><svg class="i"><use href="#i-speed"/></svg>Velocidad</div>
-      <div class="seg c4" id="vel">
-        <button data-v="0.5">0.5×</button>
-        <button data-v="1" class="on">1×</button>
-        <button data-v="1.5">1.5×</button>
-        <button data-v="2">2×</button>
-      </div>
-    </div>
-
-    <div class="tool">
-      <div class="th2"><svg class="i"><use href="#i-vol"/></svg>Audio
-        <label class="sw"><input type="checkbox" id="snd" checked><i></i></label></div>
-      <div class="rowt"><svg class="i ico" id="vi"><use href="#i-vol"/></svg>
-        <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
-    </div>
-
-    <div class="tool">
-      <div class="th2"><svg class="i"><use href="#i-sliders"/></svg>Calidad</div>
-      <div class="seg" id="q">
-        <button data-q="alta">Alta<small>~900 KB</small></button>
-        <button data-q="media" class="on">Media<small>~450 KB</small></button>
-        <button data-q="baja">Baja<small>~250 KB</small></button>
-      </div>
-    </div>
-    <p class="mut" id="est">El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.</p>
-
-    <div id="bar2">
-      <button class="btn sq" id="cambiar" aria-label="Cambiar video"><svg class="i"><use href="#i-film"/></svg></button>
       <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
+    </div>
+    <div class="stage" id="stg"><canvas id="cv" width="512" height="512"></canvas></div>
+    <div class="ctl">
+      <button class="pvb" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
+      <div class="trt"><span id="tr"></span><span id="trd"></span></div>
+    </div>
+    <div class="tlw" id="tlw"><div class="tli" id="tli">
+      <div class="ths" id="ths"></div>
+      <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
+      <div class="ph" id="ph"></div>
+    </div></div>
+    <input type="hidden" id="a" value="0"><input type="hidden" id="b" value="1">
+
+    <div class="tools" id="tools">
+      <button data-t="enc" class="on"><svg class="i"><use href="#i-crop"/></svg>Encuadre</button>
+      <button data-t="txt"><svg class="i"><use href="#i-text"/></svg>Texto</button>
+      <button data-t="aud"><svg class="i"><use href="#i-vol"/></svg>Audio</button>
+      <button data-t="vel"><svg class="i"><use href="#i-speed"/></svg>Velocidad</button>
+      <button data-t="cal"><svg class="i"><use href="#i-sliders"/></svg>Calidad</button>
+    </div>
+    <div class="pn">
+      <div class="pp" data-t="enc">
+        <div class="rowt"><svg class="i ico"><use href="#i-zoom"/></svg><input type="range" id="zm" min="0.5" max="4" step="0.05" value="1"></div>
+        <div class="btns">
+          <button class="btn" id="zr"><svg class="i"><use href="#i-reset"/></svg>Encajar</button>
+          <button class="btn" id="zl"><svg class="i"><use href="#i-crop"/></svg>Llenar</button>
+          <button class="btn" id="zf"><svg class="i"><use href="#i-flip"/></svg>Voltear</button>
+          <button class="btn" id="zg"><svg class="i"><use href="#i-rot"/></svg>Girar</button>
+        </div>
+      </div>
+      <div class="pp" data-t="txt" hidden>
+        <input class="inp" id="txt" maxlength="40" placeholder="Escribe el texto del sticker">
+        <div class="rowt"><span class="l">Tamaño</span><input type="range" id="tsz" min="0.5" max="2.5" step="0.05" value="1"><div class="cols" id="cols"></div></div>
+        <div class="hint">Arrastra el texto sobre el video para ubicarlo</div>
+      </div>
+      <div class="pp" data-t="aud" hidden>
+        <div class="rowt"><label class="sw"><input type="checkbox" id="snd" checked><i></i></label>
+          <svg class="i ico" id="vi"><use href="#i-vol"/></svg>
+          <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
+        <div class="btns">
+          <label class="btn" style="flex:2"><svg class="i"><use href="#i-note"/></svg><span id="anm">Sonido original</span><input type="file" id="fa" accept="audio/*,video/*" hidden></label>
+          <button class="btn" id="aq" style="flex:1">Quitar</button>
+        </div>
+      </div>
+      <div class="pp" data-t="vel" hidden>
+        <div class="seg c4" id="vel">
+          <button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button>
+        </div>
+        <div class="hint">Con 2× caben hasta el doble de segundos de video</div>
+      </div>
+      <div class="pp" data-t="cal" hidden>
+        <div class="seg" id="q">
+          <button data-q="alta">Alta<small>~900 KB</small></button>
+          <button data-q="media" class="on">Media<small>~450 KB</small></button>
+          <button data-q="baja">Baja<small>~250 KB</small></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -335,8 +311,6 @@ input[type=range]:disabled{opacity:.35}
   <a class="btn pri" id="wa"><svg class="i"><use href="#i-bubble"/></svg>Abrir WhatsApp</a>
   <a class="btn" href="#" id="mc">Seguir aquí</a>
 </div></div>
-
-<!-- aviso de primera vez en la web: le dice al bot que este usuario usará el modo web -->
 <div class="modal" id="mw"><div>
   <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
   <h2>Modo web</h2>
@@ -344,47 +318,38 @@ input[type=range]:disabled{opacity:.35}
   <a class="btn pri" id="mwgo" href="#"><svg class="i"><use href="#i-globe"/></svg>Iniciar modo web</a>
   <a class="btn" id="mwno" href="#">Ya lo avisé, seguir</a>
 </div></div>
-<!-- bloqueo de modo: cada usuario usa UNA sola forma (burbuja o web), sin mezclar -->
-<div class="modal" id="mb" style="z-index:12;background:#07030ff5"><div>
+<div class="modal" id="mb" style="z-index:45;background:#07030ff5"><div>
   <div class="mic acc" id="mbi"></div>
   <h2 id="mbt"></h2>
   <p class="mut" id="mbp"></p>
   <a class="btn pri" id="mb1" href="#"></a>
   <a class="btn" id="mb2" href="#"></a>
 </div></div>
-<!-- nuevo pack -->
 <div class="modal" id="mpk"><div>
   <div class="mic acc"><svg class="i"><use href="#i-box"/></svg></div>
   <h2>Nuevo pack</h2>
   <p class="mut" id="pkc"></p>
-  <input class="inp" id="pkn" maxlength="24" placeholder="Nombre del pack">
+  <input class="inp" id="pkn" maxlength="24" placeholder="Nombre del pack" style="margin-top:10px">
   <a class="btn pri" id="pkok" href="#">Guardar pack</a>
   <a class="btn" id="pkno" href="#">Cancelar</a>
 </div></div>
-<!-- cambiando de modo (web → app): círculo que gira entre 🌐 y 🫧 -->
-<div class="cm" id="cm">
-  <div id="cmc"><span id="cma">🌐</span><span id="cmb">🫧</span></div>
-  <b id="cmt">Cambiando a modo APK…</b>
-  <button class="btn" id="cmx" hidden>Cerrar</button>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ======== CONFIGURA ESTO ======== */
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
-const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";   // la misma URL que pusiste en web_pedidos.py
-let WA_NUM = "51952102023";   // número del bot (respaldo; el bueno lo publica el bot en config/numero)
-const APP_PKG = "com.example.staria";   // paquete de la app (para abrirla desde Chrome)
+const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
+let WA_NUM = "51952102023";
+const APP_PKG = "com.example.staria";
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
-const MARCA = "Creado por Star IA";   // misma marca de agua que ponía el bot
-const TOPE_WEBP = 980000;             // WhatsApp rechaza stickers de más de 1 MB
-const LOGO = "";   // opcional: solo se usa como icono de pestaña (favicon)
+const MARCA = "Creado por Star IA";
+const TOPE_WEBP = 980000;
+const LOGO = "";
 /* ================================ */
 
 const $ = id => document.getElementById(id);
 const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
 const T = new URLSearchParams(location.search).get("t");
-/* link manual de la burbuja (&b=1): no se muestra el editor, se abre solo la burbuja en la app */
 if (T && new URLSearchParams(location.search).get("b") === "1" && !/StarIA/i.test(navigator.userAgent)) {
   location.replace("intent://abrir?t=" + encodeURIComponent(T) + "#Intent;scheme=staria;package=" + APP_PKG + ";end");
 }
@@ -393,9 +358,9 @@ const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { ret
 const EN_APP = /StarIA/i.test(navigator.userAgent);
 const ANDROID = /Android/i.test(navigator.userAgent);
 if (EN_APP) document.body.classList.add("app");
-$("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG; $("ms2").textContent = MAX_SEG;
+$("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
 
-/* ---------- sonidos (se fabrican aquí mismo: no dependen de internet ni de archivos) ---------- */
+/* ---------- sonidos de la interfaz ---------- */
 let SON = ls.get("snd") !== "0", uiAc = null;
 const NOTAS = { toque: [[880, .045]], rec: [[740, .06]], listo: [[659, .08], [880, .08], [1319, .17]],
   error: [[330, .14], [220, .23]], mensaje: [[988, .07], [1319, .12]], conectado: [[523, .09], [784, .14]] };
@@ -415,7 +380,7 @@ function snd(n) {
 }
 function pintarSnd() { $("bs").innerHTML = ic(SON ? "vol" : "mute"); }
 $("bs").onclick = () => { SON = !SON; ls.set("snd", SON ? "1" : "0"); pintarSnd(); if (SON) snd("toque"); };
-window.setSonido = on => { SON = !!on; pintarSnd(); };      // la app (burbuja) lo llama al cambiar su interruptor
+window.setSonido = on => { SON = !!on; pintarSnd(); };
 pintarSnd();
 
 function aviso(t) { const a = $("aviso"); a.hidden = false; a.innerHTML = ic("warn"); const s = document.createElement("span"); s.textContent = t; a.appendChild(s); }
@@ -425,12 +390,14 @@ function toast(t, k) { if (k === "ok") snd("listo"); else if (k === "err") snd("
   e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2400); }
 function tab(n) { parar(); n = +n || 1;
   for (let i = 1; i <= 4; i++) { $("p" + i).hidden = n != i; $("t" + i).classList.toggle("on", n == i); }
+  document.body.classList.toggle("edit", n == 2 && !$("ed").hidden);
+  if (n == 2 && !$("ed").hidden) requestAnimationFrame(() => { fit(); montarTL(); marcar(); });
   if (n == 3) pintarHist(); if (n == 4) pintarPacks(); scrollTo(0, 0); }
 for (let i = 1; i <= 4; i++) $("t" + i).onclick = () => { snd("toque"); tab(i); };
-window.irTab = n => tab(n);                                   // la app (menú ≡ de la burbuja) lo llama
+window.irTab = n => tab(n);
 const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
 
-/* ---------- Firebase (REST, sin conexión abierta: no gasta cuota de conexiones) ---------- */
+/* ---------- Firebase (REST) ---------- */
 let tok = null, tokExp = 0;
 async function auth() {
   if (tok && Date.now() < tokExp - 300000) return tok;
@@ -453,9 +420,8 @@ async function fb(met, ruta, datos) {
 }
 
 /* ---------- confirmación y paso a WhatsApp ---------- */
-/* OJO: los textos que van a WhatsApp conservan sus emojis, porque el bot los lee para saber qué hacer. */
 let cuenta3 = null, COD = "";
-const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD + (EN_APP ? " 🫧" : ""));   // el 🫧 le dice al bot que la burbuja está abierta
+const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD + (EN_APP ? " 🫧" : ""));
 function modal(ok, titulo, texto, ir, vista) {
   clearTimeout(cuenta3);
   const mi = $("mi"); mi.className = "mic" + (ok ? "" : " bad"); mi.innerHTML = ic(ok ? "check" : "warn");
@@ -469,13 +435,11 @@ $("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").class
 function listo(txt) { toast(txt, "ok"); setTimeout(() => { location.href = WA(); }, 700); }
 const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
 
-/* ---------- primera vez en modo web: avisa al bot con «Modo web listo» ---------- */
-/* La app (APK) añade «StarIA» al identificador de su WebView: ahí este aviso no sale. */
-$("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");   // el aviso se muestra en aplicarModo()
+$("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
 $("mwgo").onclick = () => { ls.set("modoweb", "1"); setTimeout(() => $("mw").classList.remove("on"), 400); };
 $("mwno").onclick = e => { e.preventDefault(); ls.set("modoweb", "1"); $("mw").classList.remove("on"); };
 
-/* ---------- botones al bot (sin escribir nada en WhatsApp) y globito del bot ---------- */
+/* ---------- botones al bot y globito del bot ---------- */
 async function cmd(c) {
   if (!T || !EST) return toast("Falta tu link", "err");
   try { await fb("POST", "pedidos/" + T, { accion: "cmd", cmd: c, t: Date.now() }); toast("Listo, el bot te lo manda al chat", "ok"); }
@@ -484,7 +448,7 @@ async function cmd(c) {
 const ETQ = { otro_igual: "🔁 Otro igual", con_sonido: "🔊 Con sonido", sorpresa: "🎲 Sorpresa", reenviar: "📤 Reenviar",
   crear: "✂️ Crear otro", corte_si: "✂️ Cortar a 10 s", corte_no: "✖ No", abrir: "📂 Abrir aquí" };
 let bt = null;
-window.botMsg = m => {                 // la app la llama cuando el bot escribe y el panel está abierto
+window.botMsg = m => {
   const e = $("bot"); e.className = "bot " + (m.k || "info"); e.innerHTML = "";
   const p = document.createElement("p"); p.textContent = m.tx; e.appendChild(p);
   const f = document.createElement("div");
@@ -496,7 +460,7 @@ window.botMsg = m => {                 // la app la llama cuando el bot escribe 
   e.appendChild(f); e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 12000);
 };
 
-/* ---------- historial y packs (se guardan en este dispositivo) ---------- */
+/* ---------- historial y packs ---------- */
 const jget = (k, d) => { try { return JSON.parse(ls.get(k) || "") || d; } catch (e) { return d; } };
 const hist = (k, d) => { const h = jget("hist", []); h.unshift({ t: Date.now(), k, ...d }); ls.set("hist", JSON.stringify(h.slice(0, 30))); };
 const hace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "ahora" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + Math.round(m / 1440) + " d"; };
@@ -531,14 +495,14 @@ $("pkok").onclick = e => { e.preventDefault(); const p = jget("packs", []);
   p.unshift({ n: $("pkn").value.trim() || "Pack " + (p.length + 1), ids: [...SEL] }); ls.set("packs", JSON.stringify(p.slice(0, 30)));
   $("mpk").classList.remove("on"); SEL.clear(); pintar(); toast("Pack guardado", "ok"); tab(4); };
 
-/* ---------- audio de las tarjetas: suena una vez; primer toque = oír, segundo = silenciar ---------- */
+/* ---------- audio de las tarjetas ---------- */
 let audioAct = null, btnAct = null;
 function parar() {
   if (audioAct) { audioAct.onended = audioAct.onerror = null; audioAct.pause(); audioAct = null; }
   if (btnAct) { btnAct.innerHTML = ic("vol"); btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
 }
 function sonar(url, btn) {
-  if (btnAct === btn) return parar();          // segundo toque = silenciar
+  if (btnAct === btn) return parar();
   parar();
   const au = new Audio(url); au.loop = false;
   audioAct = au; btnAct = btn;
@@ -566,7 +530,7 @@ async function cargar() {
       WA_NUM = n;
       $("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
     }
-  } catch (e) {}                       // sin red: se queda el número de respaldo
+  } catch (e) {}
   chips();
   if (!T) { aviso("Abre esta página desde el link que te manda el bot, para que sepa quién eres."); return pintar(); }
   esqueleto();
@@ -616,52 +580,79 @@ $("enviar").onclick = async () => {
 };
 
 /* ======================= EDITOR: arma el sticker FINAL en el navegador ======================= */
-/* Cuadros WebP (canvas) -> WebP animado (se ensambla a mano) + audio. El bot ya no convierte nada. */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
 vid.playsInline = true; vid.preload = "auto";
-let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
+let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gv = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
 let calidad = "media", volumen = 1, foco = "a", pps = 30, tkn = 0, VEL = 1, TXT = "";
-const PAD = 18, maxT = () => MAX_SEG * VEL;       // con velocidad 2× caben 20 s de video en un sticker de 10 s
+let MODE = "v", IMG = null, DUR = 0, AB = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc";
+const PAD = 18, maxT = () => MAX_SEG * VEL;
+const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH = () => MODE == "v" ? vid.videoHeight : IMG ? IMG.naturalHeight : 0;
 
-/* niveles de más a menos pesado: [lado px, cuadros/s, calidad WebP]. Se elige el primero que cabe en el peso objetivo. */
 const PRESETS = [[512, 15, .72], [512, 15, .58], [512, 15, .45], [448, 15, .45], [384, 15, .42], [384, 12, .38], [320, 12, .36], [256, 10, .32]];
 const OBJETIVO = { alta: 900e3, media: 450e3, baja: 250e3 };
 
-function setPv(on) { const p = $("pv"); p.innerHTML = ic(on ? "stop" : "play"); p.classList.toggle("on", !!on); }
+function setPv(on) { const p = $("pv"); p.innerHTML = ic(on ? "stop" : "play"); }
+/* el lienzo se ajusta al espacio libre: así el editor cabe en una sola pantalla */
+function fit() { const s = $("stg"), S = Math.max(80, Math.min(s.clientWidth - 20, s.clientHeight - 8)); cv.style.width = cv.style.height = S + "px"; }
+addEventListener("resize", () => { if (!$("ed").hidden) { fit(); montarTL(); marcar(); } });
+const seek = t => { if (MODE == "v") vid.currentTime = t; else dibujar(); };
 
+/* ---------- menú horizontal de herramientas ---------- */
+function herr(n) { HE = n; [...$("tools").children].forEach(b => b.classList.toggle("on", b.dataset.t == n));
+  document.querySelectorAll(".pp").forEach(p => p.hidden = p.dataset.t != n); cv.style.cursor = n == "txt" ? "move" : "grab"; }
+$("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("toque"); herr(b.dataset.t); } };
+
+/* ---------- abrir video o imagen ---------- */
+function abrir(d) {
+  DUR = d; AB = null; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
+  $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0; $("zm").value = 1; rango($("zm"));
+  $("up").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); montarTL(); marcar(); seek(0); dibujar();
+  if (MODE == "i") herr("aud");
+}
 $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
   if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(f); vid.src = url;
+  url = URL.createObjectURL(f); MODE = "v"; vid.src = url;
 };
-$("cambiar").onclick = () => { if (!ocupado) $("f").click(); };
 vid.onloadedmetadata = () => {
+  if (MODE != "v") return;
   if (!isFinite(vid.duration) || vid.duration > MAX_VIDEO_MIN * 60) {
-    $("ed").hidden = true; $("up").hidden = false; return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
+    $("ed").hidden = true; $("up").hidden = false; document.body.classList.remove("edit"); return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
   }
-  const d = vid.duration; $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a";
-  zoom = 1; ox = oy = 0; $("zm").value = 1; rango($("zm"));
-  $("up").hidden = true; $("ed").hidden = false; montarTL(); marcar(); vid.currentTime = 0;
+  abrir(vid.duration);
 };
 vid.onseeked = () => dibujar();
+$("fi").onchange = e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const im = new Image();
+  im.onload = () => { IMG = im; MODE = "i"; vid.removeAttribute("src"); abrir(3); toast("Ahora elige el sonido en Audio"); };
+  im.onerror = () => modal(false, "Imagen no válida", "Elige otra imagen (JPG, PNG o WebP).");
+  im.src = URL.createObjectURL(f);
+};
+$("atras").onclick = () => { if (ocupado) return; $("ed").hidden = true; $("up").hidden = false; document.body.classList.remove("edit"); };
 
 /* ---------- línea de tiempo con miniaturas ---------- */
 function montarTL() {
-  const d = vid.duration, cw = $("tlw").clientWidth - PAD * 2 || 300;
+  if (!DUR) return;
+  const d = DUR, cw = $("tlw").clientWidth - PAD * 2 || 300;
   pps = Math.max(28, Math.min(90, cw / d));
   const ancho = d * pps, n = Math.max(1, Math.min(80, Math.ceil(ancho / 64)));
   $("tli").style.width = (ancho + PAD * 2) + "px";
   const ths = $("ths"); ths.innerHTML = ""; ths.style.width = ancho + "px"; $("tlw").scrollLeft = 0;
   const tw = ancho / n, celdas = [];
   for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.style.width = tw + "px"; ths.appendChild(c); celdas.push(c); }
-  miniaturas(celdas, tw, ++tkn);
+  if (MODE == "i") {
+    const c = document.createElement("canvas"); c.width = 64; c.height = 48; const g = c.getContext("2d"),
+      k = Math.max(64 / IMG.naturalWidth, 48 / IMG.naturalHeight), w = IMG.naturalWidth * k, h = IMG.naturalHeight * k;
+    g.drawImage(IMG, (64 - w) / 2, (48 - h) / 2, w, h); const u = `url(${c.toDataURL("image/jpeg", .6)})`; celdas.forEach(x => x.style.backgroundImage = u);
+  } else miniaturas(celdas, tw, ++tkn);
 }
 async function miniaturas(celdas, tw, id) {
   const tv = document.createElement("video"); tv.muted = true; tv.playsInline = true; tv.preload = "auto"; tv.src = url;
   try {
     await new Promise((ok, no) => { tv.onloadeddata = ok; tv.onerror = no; });
-    const c = document.createElement("canvas"), W = Math.max(8, Math.ceil(tw)), H = 56; c.width = W; c.height = H; const g = c.getContext("2d"), d = tv.duration;
+    const c = document.createElement("canvas"), W = Math.max(8, Math.ceil(tw)), H = 48; c.width = W; c.height = H; const g = c.getContext("2d"), d = tv.duration;
     for (let i = 0; i < celdas.length; i++) {
       if (id !== tkn) return;
       await new Promise(r => { tv.onseeked = r; tv.currentTime = Math.min(d - 0.05, (i + 0.5) * d / celdas.length); });
@@ -673,14 +664,14 @@ async function miniaturas(celdas, tw, id) {
   tv.removeAttribute("src"); tv.load();
 }
 function marcar() {
-  const d = vid.duration || 0;
+  const d = DUR || 0;
   let a = +$("a").value, b = +$("b").value;
   if (b - a > maxT()) { if (foco === "a") b = a + maxT(); else a = b - maxT(); }
   if (b - a < 0.5) { if (foco === "a") a = b - 0.5; else b = a + 0.5; }
   a = Math.max(0, a); b = Math.min(d, b); $("a").value = a; $("b").value = b;
   $("tr").innerHTML = `<b>${a.toFixed(1)} s</b> → <b>${b.toFixed(1)} s</b>`;
-  $("trd").textContent = `${((b - a) / VEL).toFixed(1)} s de ${MAX_SEG} máx.`;
-  $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s";
+  $("trd").textContent = `dura ${((b - a) / VEL).toFixed(1)} s`;
+  $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s de " + MAX_SEG;
   const w = $("win"); w.style.left = (PAD + a * pps) + "px"; w.style.width = ((b - a) * pps) + "px";
   return [a, b];
 }
@@ -690,40 +681,67 @@ function marcar() {
     m = { modo: e.target.classList.contains("l") ? "l" : e.target.classList.contains("r") ? "r" : "m", x: e.clientX, a: +$("a").value, b: +$("b").value };
     w.setPointerCapture(e.pointerId); w.style.cursor = "grabbing"; e.preventDefault(); };
   w.onpointermove = e => { if (!m) return;
-    const d = vid.duration, dt = (e.clientX - m.x) / pps; let a = m.a, b = m.b;
+    const d = DUR, dt = (e.clientX - m.x) / pps; let a = m.a, b = m.b;
     if (m.modo === "l") { foco = "a"; a = Math.max(0, Math.min(m.a + dt, m.b - 0.5)); }
     else if (m.modo === "r") { foco = "b"; b = Math.min(d, Math.max(m.b + dt, m.a + 0.5)); }
     else { foco = "m"; const len = m.b - m.a; a = Math.max(0, Math.min(m.a + dt, d - len)); b = a + len; }
     $("a").value = a; $("b").value = b; const [x, y] = marcar();
-    if (!ocupado) vid.currentTime = m.modo === "r" ? Math.max(x, y - 0.05) : x; };
+    if (!ocupado) seek(m.modo === "r" ? Math.max(x, y - 0.05) : x); };
   w.onpointerup = w.onpointercancel = () => { m = null; w.style.cursor = "grab"; };
   $("tli").onpointerdown = e => { if (ocupado || e.target.closest("#win")) return;
-    const r = $("tli").getBoundingClientRect(); vid.currentTime = Math.max(0, Math.min(vid.duration, (e.clientX - r.left - PAD) / pps)); };
+    const r = $("tli").getBoundingClientRect(); seek(Math.max(0, Math.min(DUR, (e.clientX - r.left - PAD) / pps))); };
 })();
+
+/* ---------- herramientas ---------- */
 $("zm").oninput = e => { zoom = +e.target.value; rango(e.target); dibujar(); };
 $("zr").onclick = () => { zoom = 1; ox = oy = 0; $("zm").value = 1; rango($("zm")); dibujar(); };
+$("zl").onclick = () => { const w = SW(), h = SH(); if (!w) return; const r = rot % 180 ? [h, w] : [w, h];
+  zoom = Math.min(4, Math.max(r[0], r[1]) / Math.min(r[0], r[1])); ox = oy = 0; $("zm").value = zoom; rango($("zm")); dibujar(); };
+$("zf").onclick = () => { flip = !flip; dibujar(); };
+$("zg").onclick = () => { rot = (rot + 90) % 360; dibujar(); };
+$("txt").oninput = e => { TXT = e.target.value.trim(); dibujar(); };
+$("tsz").oninput = e => { tsz = +e.target.value; rango(e.target); dibujar(); };
+for (const c of ["#ffffff", "#ffe14d", "#ff5cb8", "#4dd8ff", "#7dff6a", "#000000"]) {
+  const b = document.createElement("button"); b.style.background = c; b.setAttribute("aria-label", "Color " + c); if (c == tcol) b.className = "on";
+  b.onclick = () => { tcol = c; [...$("cols").children].forEach(x => x.classList.toggle("on", x === b)); dibujar(); }; $("cols").appendChild(b);
+}
 $("vol").oninput = e => { volumen = +e.target.value / 100; rango(e.target); $("vv").textContent = e.target.value + " %"; if (gan) gan.gain.value = volumen;
   $("vi").innerHTML = `<use href="#i-${volumen == 0 ? "mute" : "vol"}"/>`; };
 $("snd").onchange = () => { $("vol").disabled = !$("snd").checked; $("vi").innerHTML = `<use href="#i-${$("snd").checked && volumen > 0 ? "vol" : "mute"}"/>`; };
+/* sonido nuevo: reemplaza el original del video, o es el sonido de la imagen */
+$("fa").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    await audioListo(); AB = await ac.decodeAudioData(await f.arrayBuffer());
+    $("anm").textContent = f.name.slice(0, 20) + " · " + AB.duration.toFixed(1) + " s";
+    $("snd").checked = true; $("snd").onchange();
+    if (MODE == "i") { DUR = Math.min(AB.duration, MAX_VIDEO_MIN * 60); $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
+    toast("Sonido cargado", "ok");
+  } catch (x) { AB = null; toast("No pude leer ese audio", "err"); }
+};
+$("aq").onclick = () => { if (!AB) return; AB = null; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
+  if (MODE == "i") { DUR = 3; $("a").value = 0; $("b").value = 3; montarTL(); marcar(); } toast("Sonido quitado"); };
 $("q").onclick = e => { const b = e.target.closest("button"); if (!b) return; calidad = b.dataset.q; [...$("q").children].forEach(x => x.classList.toggle("on", x === b)); };
 $("vel").onclick = e => { const b = e.target.closest("button"); if (!b || ocupado) return; VEL = +b.dataset.v;
-  [...$("vel").children].forEach(x => x.classList.toggle("on", x === b)); if (vid.duration) marcar(); };
-$("txt").oninput = e => { TXT = e.target.value.trim(); dibujar(); };
-rango($("vol")); rango($("zm")); setPv(false);
+  [...$("vel").children].forEach(x => x.classList.toggle("on", x === b)); if (DUR) marcar(); };
+rango($("vol")); rango($("zm")); rango($("tsz")); setPv(false);
 
-/* dibuja el video (con zoom y desplazamiento) en un lienzo de lado S, más el texto y la marca de agua */
+/* dibuja el contenido (zoom, giro, texto y marca de agua) en un lienzo de lado S */
 function pintarEn(c, S) {
   c.clearRect(0, 0, S, S);
-  if (vid.videoWidth) {
-    const k = S / Math.max(vid.videoWidth, vid.videoHeight) * zoom, w = vid.videoWidth * k, h = vid.videoHeight * k, f = S / 512;
-    c.drawImage(vid, (S - w) / 2 + ox * f, (S - h) / 2 + oy * f, w, h);
+  const sw = SW(), sh = SH();
+  if (sw) {
+    const r = rot % 180 ? [sh, sw] : [sw, sh], k = S / Math.max(r[0], r[1]) * zoom, f = S / 512, w = sw * k, h = sh * k;
+    c.save(); c.translate(S / 2 + ox * f, S / 2 + oy * f); c.rotate(rot * Math.PI / 180); if (flip) c.scale(-1, 1);
+    c.drawImage(MODE == "v" ? vid : IMG, -w / 2, -h / 2, w, h); c.restore();
   }
   if (TXT) {
-    let fs = Math.floor(S / 8); c.font = `bold ${fs}px Arial, sans-serif`;
-    const w = c.measureText(TXT).width, mw = S * 0.92; if (w > mw) { fs = Math.floor(fs * mw / w); c.font = `bold ${fs}px Arial, sans-serif`; }
-    c.textAlign = "center"; c.textBaseline = "top"; c.lineJoin = "round";
-    c.lineWidth = Math.max(3, S / 60); c.strokeStyle = "rgba(0,0,0,.85)"; c.fillStyle = "#fff";
-    c.strokeText(TXT, S / 2, S * 0.04); c.fillText(TXT, S / 2, S * 0.04);
+    let fs = Math.floor(S / 8 * tsz); c.font = `bold ${fs}px Arial, sans-serif`;
+    const w = c.measureText(TXT).width, mw = S * 0.96; if (w > mw) { fs = Math.floor(fs * mw / w); c.font = `bold ${fs}px Arial, sans-serif`; }
+    c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+    c.lineWidth = Math.max(3, fs / 7); c.strokeStyle = tcol == "#000000" ? "rgba(255,255,255,.9)" : "rgba(0,0,0,.85)"; c.fillStyle = tcol;
+    const X = Math.max(w / 2 * (fs / Math.floor(S / 8 * tsz)) , Math.min(S - w / 2, tx * S)), Y = ty * S;
+    c.strokeText(TXT, tx * S, Y); c.fillText(TXT, tx * S, Y);
   }
   c.font = `bold ${Math.max(10, Math.floor(S / 28))}px Arial, sans-serif`;
   c.textAlign = "right"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
@@ -733,43 +751,69 @@ function pintarEn(c, S) {
 }
 function dibujar() { pintarEn(cx, 512); }
 let arr = null;
-cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
-cv.onpointermove = e => { if (!arr) return; const r = 512 / cv.getBoundingClientRect().width;
-  ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; dibujar(); };
-cv.onpointerup = () => { arr = null; cv.style.cursor = "grab"; };
+cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy, tx, ty]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
+cv.onpointermove = e => { if (!arr) return; const w = cv.getBoundingClientRect().width, r = 512 / w;
+  if (HE == "txt" && TXT) { tx = Math.max(0, Math.min(1, arr[4] + (e.clientX - arr[0]) / w)); ty = Math.max(0, Math.min(1, arr[5] + (e.clientY - arr[1]) / w)); }
+  else { ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; }
+  dibujar(); };
+cv.onpointerup = () => { arr = null; cv.style.cursor = HE == "txt" ? "move" : "grab"; };
 
 /* audio: el video suena solo por el "grafo" (no por el altavoz) salvo en la vista previa */
 function audioListo() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     nodo = ac.createMediaElementSource(vid);
-    gan = ac.createGain(); gan.gain.value = volumen; nodo.connect(gan);       // el volumen elegido se graba en el sticker
+    gv = ac.createGain(); gan = ac.createGain(); gan.gain.value = volumen; nodo.connect(gv); gv.connect(gan);   // gv = sonido original del video
     dest = ac.createMediaStreamDestination(); gan.connect(dest);
     analiza = ac.createAnalyser(); analiza.fftSize = 2048; gan.connect(analiza);
   }
   return ac.resume();
 }
-const buscar = t => new Promise(r => { vid.addEventListener("seeked", r, { once: true }); vid.currentTime = t; });
+const buscar = t => MODE == "i" ? Promise.resolve() : new Promise(r => { vid.addEventListener("seeked", r, { once: true }); vid.currentTime = t; });
 const aBlob = (c, q) => new Promise(r => c.toBlob(r, "image/webp", q));
 const lienzos = {};
 function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas"); c.width = c.height = S; lienzos[S] = c; } return lienzos[S]; }
 
-/* vista previa: reproducir / detener */
+/* reproduce el tramo (video o imagen + sonido nuevo) y avisa cada cuadro con el tiempo t */
+async function correr(a, b, yo, fn) {
+  await audioListo();
+  const con = $("snd").checked; let src = null;
+  gv.gain.value = (AB || MODE == "i") ? 0 : 1;                   // con sonido nuevo, el original se silencia
+  if (AB && con) { src = ac.createBufferSource(); src.buffer = AB; src.playbackRate.value = VEL; src.connect(gan); }
+  if (MODE == "v") { await buscar(a); vid.playbackRate = VEL; await vid.play(); }
+  const t0 = performance.now();
+  if (src) src.start(0, MODE == "i" ? a : 0);
+  await new Promise(res => {
+    const lim = setTimeout(res, ((b - a) / VEL + 4) * 1000);
+    const al = (_, meta) => {
+      const t = MODE == "i" ? a + (performance.now() - t0) / 1000 * VEL : (meta ? meta.mediaTime : vid.currentTime);
+      if (t >= b || (MODE == "v" && vid.ended) || corte != yo) { clearTimeout(lim); return res(); }
+      fn(t); sig();
+    };
+    const sig = () => MODE == "v" && vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
+    sig();
+  });
+  if (MODE == "v") { vid.pause(); vid.playbackRate = 1; }
+  try { src && src.stop(); } catch (e) {}
+}
+
+/* vista previa */
 $("pv").onclick = async () => {
   if (ocupado) { if ($("pv").dataset.on) corte++; return; }
+  if (MODE == "i" && !AB) return toast("Primero elige un sonido en Audio", "err");
   ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1"; $("gen").disabled = true;
   const ph = $("ph");
   try {
     await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
-    await buscar(a); vid.playbackRate = VEL; await vid.play(); ph.style.display = "block";
-    await new Promise(res => { const paso = () => { dibujar(); ph.style.left = (PAD + vid.currentTime * pps) + "px"; if (corte != yo || vid.currentTime >= b || vid.ended) res(); else requestAnimationFrame(paso); }; paso(); });
+    ph.style.display = "block";
+    await correr(a, b, yo, t => { dibujar(); ph.style.left = (PAD + t * pps) + "px"; });
   } finally {
-    vid.pause(); vid.playbackRate = 1; try { gan.disconnect(ac.destination); } catch (e) {} ph.style.display = "none";
-    ocupado = false; delete $("pv").dataset.on; setPv(false); $("gen").disabled = false; vid.currentTime = a;
+    try { gan.disconnect(ac.destination); } catch (e) {} ph.style.display = "none";
+    ocupado = false; delete $("pv").dataset.on; setPv(false); $("gen").disabled = false; seek(a);
   }
 };
 
-/* ---------- ensamblado de WebP animado (RIFF: VP8X + ANIM + un ANMF por cuadro) ---------- */
+/* ---------- ensamblado de WebP animado ---------- */
 const ascii = (u, i) => String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]);
 function chunk(cc, data) {
   const o = new Uint8Array(8 + data.length + (data.length & 1));
@@ -787,14 +831,14 @@ function partesFrame(u) {
   }
   if (!out.length) throw new Error("cuadro WebP sin imagen"); return out;
 }
-function ensamblar(frames, lado) {            // frames: [{u: Uint8Array, ms}]
-  const vp8x = new Uint8Array(10); vp8x[0] = 0x12; vp8x.set(u24(lado - 1), 4); vp8x.set(u24(lado - 1), 7);   // animación + transparencia
-  const trozos = [chunk("VP8X", vp8x), chunk("ANIM", new Uint8Array(6))];                                      // fondo transparente, bucle infinito
+function ensamblar(frames, lado) {
+  const vp8x = new Uint8Array(10); vp8x[0] = 0x12; vp8x.set(u24(lado - 1), 4); vp8x.set(u24(lado - 1), 7);
+  const trozos = [chunk("VP8X", vp8x), chunk("ANIM", new Uint8Array(6))];
   for (const fr of frames) {
     const ps = partesFrame(fr.u); let tam = 0; for (const p of ps) tam += p.length;
     const h = new Uint8Array(16 + tam);
     h.set(u24(0), 0); h.set(u24(0), 3); h.set(u24(lado - 1), 6); h.set(u24(lado - 1), 9);
-    h.set(u24(Math.max(8, Math.min(16777215, Math.round(fr.ms)))), 12); h[15] = 0x02;      // 0x02 = sin mezclar: cada cuadro reemplaza al anterior
+    h.set(u24(Math.max(8, Math.min(16777215, Math.round(fr.ms)))), 12); h[15] = 0x02;
     let o = 16; for (const p of ps) { h.set(p, o); o += p.length; }
     trozos.push(chunk("ANMF", h));
   }
@@ -804,7 +848,7 @@ function ensamblar(frames, lado) {            // frames: [{u: Uint8Array, ms}]
   return r;
 }
 
-/* ---------- elegir nivel: mide unos cuadros de prueba y estima el peso de cada nivel ---------- */
+/* ---------- elegir nivel de peso ---------- */
 async function estimar(a, b) {
   const pos = [0.1, 0.35, 0.6, 0.85].map(p => a + (b - a) * p), suma = PRESETS.map(() => 0);
   for (const t of pos) {
@@ -812,104 +856,88 @@ async function estimar(a, b) {
     const bl = await Promise.all(PRESETS.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
     bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Tu navegador no crea WebP. Abre este link en Chrome."); suma[i] += x.size; });
   }
-  return PRESETS.map(([, fps], i) => suma[i] / pos.length * Math.max(1, (b - a) * fps / VEL) * 1.12);
+  return PRESETS.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
 }
 
-/* ---------- grabar: reproduce el tramo, toma cuadros y (si hay) el audio ---------- */
+/* ---------- grabar: toma cuadros y (si hay) el audio ---------- */
 const MIME_AUDIO = () => ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm", "audio/mp4"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
 async function grabar(a, b, [S, fps, q], conAudio, avance) {
   await audioListo();
-  await buscar(a);
-  const c = lienzo(S), c2 = c.getContext("2d"), paso = VEL / fps, muestras = [], pend = [], buf = new Uint8Array(analiza.fftSize);
+  const c = lienzo(S), c2 = c.getContext("2d"), paso = MODE == "i" ? (b - a) / 2 : VEL / fps, muestras = [], pend = [], buf = new Uint8Array(analiza.fftSize);
   let rec = null, partes = [], pico = 0, ultimo = -1;
   if (conAudio) {
     const mime = MIME_AUDIO();
     if (mime) { rec = new MediaRecorder(dest.stream, { mimeType: mime, audioBitsPerSecond: 64000 }); rec.ondataavailable = e => e.data.size && partes.push(e.data); rec.start(250); }
   }
   const yo = ++corte;
-  vid.playbackRate = VEL;
-  await vid.play();
-  await new Promise(res => {
-    const limite = setTimeout(res, ((b - a) / VEL + 4) * 1000);
-    const al = (_, meta) => {
-      const t = meta ? meta.mediaTime : vid.currentTime;
-      if (t >= b || vid.ended || corte != yo) { clearTimeout(limite); return res(); }
-      if (ultimo < 0 || t - ultimo >= paso - 0.004) {
-        pintarEn(c2, S); ultimo = t;
-        pend.push(aBlob(c, q)); muestras.push(t);
-        if (rec) { analiza.getByteTimeDomainData(buf); for (let i = 0; i < buf.length; i++) pico = Math.max(pico, Math.abs(buf[i] - 128)); }
-        avance && avance(Math.min(1, (t - a) / (b - a)));
-        if (muestras.length % 3 == 0) dibujar();
-      }
-      sig();
-    };
-    const sig = () => vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
-    sig();
+  await correr(a, b, yo, t => {
+    if (ultimo < 0 || t - ultimo >= paso - 0.004) {
+      pintarEn(c2, S); ultimo = t;
+      pend.push(aBlob(c, q)); muestras.push(t);
+      if (rec) { analiza.getByteTimeDomainData(buf); for (let i = 0; i < buf.length; i++) pico = Math.max(pico, Math.abs(buf[i] - 128)); }
+      avance && avance(Math.min(1, (t - a) / (b - a)));
+      if (muestras.length % 3 == 0) dibujar();
+    }
   });
-  vid.pause(); vid.playbackRate = 1;
   let audio = null;
   if (rec) { const fin = new Promise(r => rec.onstop = r); rec.stop(); await fin; if (pico >= 3 && partes.length) audio = new Blob(partes, { type: rec.mimeType }); }
   if (corte != yo) throw new Error("cancelado");
   const blobs = await Promise.all(pend);
-  if (blobs.length < 2) throw new Error("no pude tomar suficientes cuadros del video");
+  if (blobs.length < 2) throw new Error("no pude tomar suficientes cuadros");
   if (blobs.some(x => !x || x.type !== "image/webp")) throw new Error("Tu navegador no crea WebP. Abre este link en Chrome.");
   const frames = [];
   for (let i = 0; i < blobs.length; i++) {
     const fin = i + 1 < muestras.length ? muestras[i + 1] : Math.min(b, muestras[i] + paso);
-    frames.push({ u: new Uint8Array(await blobs[i].arrayBuffer()), ms: (fin - muestras[i]) * 1000 / VEL });   // a 2× cada cuadro dura la mitad
+    frames.push({ u: new Uint8Array(await blobs[i].arrayBuffer()), ms: (fin - muestras[i]) * 1000 / VEL });
   }
   return { webp: new Blob([ensamblar(frames, S)], { type: "image/webp" }), audio, cuadros: frames.length };
 }
 
-/* ---------- paquete que sube a la nube: "STK2" + largo webp + largo audio + datos ---------- */
 function empacar(webp, audio) {
   const h = new Uint8Array(12), dv = new DataView(h.buffer); h.set([0x53, 0x54, 0x4b, 0x32]);
   dv.setUint32(4, webp.size); dv.setUint32(8, audio ? audio.size : 0);
-  return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });   // el tipo no importa: el bot lee los bytes
+  return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });
 }
 
-/* el progreso se ve dentro del propio botón «Crear sticker» */
-function prog(p, txt) { const g = $("gen"); g.classList.add("busy"); g.style.setProperty("--p", Math.round(p * 100) + "%");
-  $("gl").textContent = p >= 1 ? "Listo" : "Creando… " + Math.round(p * 100) + " %"; if (txt) $("est").textContent = txt; }
+function prog(p) { const g = $("gen"); g.classList.add("busy"); g.style.setProperty("--p", Math.round(p * 100) + "%");
+  $("gl").textContent = p >= 1 ? "Listo" : Math.round(p * 100) + " %"; }
 
 $("gen").onclick = async () => {
   if (ocupado) return;
   if (!EST) return modal(false, "Falta tu link", VENCIDO);
   if (!window.MediaRecorder) return modal(false, "Navegador no compatible", "Abre este link en Chrome para poder crear stickers.");
+  if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
   snd("rec");
-  ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("cambiar").disabled = true;
+  ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
   const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
   try {
-    prog(0.02, "Preparando… midiendo el peso del sticker");
+    prog(0.02);
     const est = await estimar(a, b);
     let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = PRESETS.length - 1;
     let res = null;
     for (let intento = 0; intento < 3; intento++) {
-      const [S, fps] = PRESETS[idx];
-      res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75, `Grabando tu sticker… ${Math.round(p * 100)} %`));
+      res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75));
       if (res.webp.size <= TOPE_WEBP || idx >= PRESETS.length - 1) break;
-      idx = Math.min(PRESETS.length - 1, idx + 2);                      // se pasó del tope: otra vez con menos peso
-      prog(0.05, "Quedó muy pesado, lo hago más liviano…");
+      idx = Math.min(PRESETS.length - 1, idx + 2);
+      toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
     }
     if (res.webp.size > 1000000) throw new Error("el sticker sigue pesando más de 1 MB; baja la calidad o acorta el tramo");
-    prog(0.85, "Subiendo…");
+    prog(0.85);
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
     const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
     await fb("POST", "pedidos/" + T, { accion: "crear", t, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio });
-    prog(1, "");
+    prog(1);
     const kb = Math.round(res.webp.size / 1024);
     hist("crear", { kb, son: !!res.audio });
     listo("Sticker listo (" + kb + " KB" + (res.audio ? " · con sonido" : "") + ") · toca ENVIAR en WhatsApp");
-    $("est").textContent = "El sticker se arma aquí mismo y el bot solo lo guarda y te lo envía.";
   } catch (e) {
     const m = String(e.message || e);
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir el sticker", `El almacén rechazó la subida (código ${m.slice(7)}). Avísale al administrador.`);
     else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? VENCIDO : "Inténtalo de nuevo. (" + m + ")");
-    $("est").textContent = "";
-  } finally { ocupado = false; $("gen").disabled = false; $("pv").disabled = false; $("cambiar").disabled = false;
-    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; vid.currentTime = a; }
+  } finally { ocupado = false; $("gen").disabled = false; $("pv").disabled = false; $("atras").disabled = false;
+    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; seek(a); }
 };
 
 if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
@@ -933,31 +961,13 @@ function aplicarModo() {
     dos.style.display = "none";
   }
   $("mb").classList.toggle("on", bloquea);
-  if (modoAct) $("mw").classList.remove("on");                                   // ya eligió: no hace falta el aviso de primera vez
+  if (modoAct) $("mw").classList.remove("on");
   else if (T && !EN_APP && !ls.get("modoweb")) $("mw").classList.add("on");
-  // botón «Cambiar de web a APK»: solo en Chrome (Android) y mientras la web esté activa (no en modo burbuja)
   $("bapp").hidden = !(T && !EN_APP && ANDROID && modoAct !== "apk");
-  // si el cambio a APK ya se confirmó mientras se veía el círculo, se avisa
-  if (modoAct === "apk" && $("cm").classList.contains("on")) cambioListo();
 }
+$("bapp").onclick = () => { if (!T) return; snd("toque"); location.href = waModo("🔁 Cambiar a APK"); };
 
-/* ---------- web → APK: abre WhatsApp del bot con «🫧 APK listo»; el bot responde y enciende la burbuja (sin abrir la APK) ---------- */
-let cmT = null;
-function cambioListo() {
-  clearTimeout(cmT);
-  $("cmt").textContent = "¡Listo! Ya estás en modo burbuja. Puedes cerrar esta pestaña.";
-  $("cmx").hidden = false; snd("listo");
-  try { window.close(); } catch (e) {}                                          // Chrome casi siempre lo ignora: por eso queda el botón «Cerrar»
-}
-$("bapp").onclick = () => {
-  if (!T) return;
-  snd("toque");
-  // Va directo al chat del bot con el mensaje ya escrito: no se abre la APK ni se muestra el círculo.
-  location.href = waModo("🔁 Cambiar a APK");
-};
-$("cmx").onclick = () => { clearTimeout(cmT); $("cm").classList.remove("on"); };
-
-/* cada 5 s mira el modo y los avisos del bot (en el navegador: pulso, sonido y globito; dentro de la app lo hace la burbuja) */
+/* cada 5 s mira el modo y los avisos del bot */
 let evUlt = null, evBase = false;
 async function sondeo() {
   if (!T || !EST || document.hidden) return;
@@ -979,7 +989,7 @@ async function sondeo() {
 }
 setInterval(sondeo, 5000);
 
-/* latido de la web: el bot sabe que tienes el editor abierto en Chrome y no te manda el link de más */
+/* latido de la web */
 async function latidoWeb() {
   if (!T || !EST || EN_APP || document.hidden || modoAct === "apk") return;
   try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: Date.now() }); } catch (e) {}
