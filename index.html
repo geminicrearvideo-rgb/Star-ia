@@ -168,6 +168,12 @@ body.job .toast{bottom:calc(var(--nav) + var(--jh,0px) + 80px)}
 .alm h2{margin:4px 0 4px;font-size:18px;letter-spacing:-.2px}
 .alm h2 span{font-size:13px;font-weight:600;color:var(--hot)}
 .alm p{margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+#jb{box-shadow:0 10px 30px #000a,0 0 26px #a35cff33}
+#jb .t{font-size:14.5px}
+#jb .bar{height:11px}
+#jb .bar i{background:linear-gradient(90deg,var(--acc2),var(--hot),var(--acc2));background-size:200% 100%;animation:sh 1.6s linear infinite;transition:width .3s}
+@keyframes sh{to{background-position:-200% 0}}
+#jb.ok .t{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -211,12 +217,12 @@ body.job .toast{bottom:calc(var(--nav) + var(--jh,0px) + 80px)}
 <div id="bot" class="bot" hidden></div>
 
 <section id="p1">
-  <div class="alm"><h2>☁️ Almacén de stickers <span id="tot"></span></h2>
-  <p>Estos stickers están guardados en la nube del bot (no son los que tú creaste). Elige los que quieras y el bot te los envía a tu WhatsApp.</p></div>
+  <div class="alm"><h2>☁️ Almacén <span id="tot"></span></h2>
+  <p>Stickers listos en la nube ☁️ Toca los que te gusten y Star IA te los manda a tu WhatsApp.</p></div>
   <div class="chips" id="chips"></div>
   <div id="g"></div>
   <p class="vacio" id="vacio" hidden>No hay stickers para mostrar.</p>
-  <div class="barra"><span id="cuenta">Toca los stickers que quieras recibir en tu WhatsApp.</span>
+  <div class="barra"><span id="cuenta">Toca los stickers que quieras 👆</span>
     <button class="btn" id="limpiar" hidden>Limpiar</button>
     <button class="btn" id="mkpack" hidden>Pack</button>
     <button class="btn pri" id="enviar" disabled>Enviar a mi WhatsApp</button></div>
@@ -519,7 +525,7 @@ async function cargar() {
     CAT = (d.s || []).map(s => ({ id: s.i, tipo: s.t, img: (b[s.a] || "") + "/" + ruta(s.k), audio: s.u ? (b[s.a] || "") + "/" + ruta(s.u) : "" }));
   } catch (e) { aviso("No pude cargar los stickers. Intenta de nuevo en un momento."); }
   chips(); pintar();
-  $("tot").textContent = CAT.length ? "· " + CAT.length + " en total" : "";
+  $("tot").textContent = CAT.length ? "· " + CAT.length + " stickers" : "";
   if (!EN_APP && CAT.length) snd("conectado");
 }
 function pintar() {
@@ -531,14 +537,14 @@ function pintar() {
     d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">${ic("check")}</span>` + (s.audio ? `<span class="tag">${ic("vol")}</span>` : "");
     if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.innerHTML = ic("vol"); b.setAttribute("aria-label", "Oír");
       b.onclick = e => { e.stopPropagation(); sonar(s.audio, b); }; d.appendChild(b); }
-    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Máximo ${MAX_SEL} a la vez`);
+    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Puedes elegir hasta ${MAX_SEL} a la vez`);
       snd("toque"); d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
     $("g").appendChild(d);
   }
   cuenta();
 }
-function cuenta() { const n = SEL.size; $("enviar").disabled = !n || !EST || !!JOB; $("limpiar").hidden = !n; $("mkpack").hidden = n < 2;
-  $("cuenta").textContent = n ? `${n} seleccionado(s) (máx. ${MAX_SEL})` : "Toca los stickers que quieras recibir en tu WhatsApp (máx. " + MAX_SEL + " por vez)."; }
+function cuenta() { const n = SEL.size; document.querySelector(".barra").hidden = !!JOB; $("enviar").disabled = !n || !EST || !!JOB; $("limpiar").hidden = !n; $("mkpack").hidden = n < 2;
+  $("cuenta").textContent = n ? `✨ ${n} de ${MAX_SEL} elegidos` : `Elige hasta ${MAX_SEL} stickers 👆`; }
 $("limpiar").onclick = () => { SEL.clear(); pintar(); };
 async function enviarIds(ids) {
   if (!T || !EST) { modal(false, "Entra primero", VENCIDO); return false; }
@@ -546,17 +552,18 @@ async function enviarIds(ids) {
   const rec = jget("recien", []).filter(x => Date.now() - x[0] < 60000);
   if (rec.reduce((a, x) => a + x[1], 0) + ids.length > LIM_MIN) {
     const w = rec.length ? Math.max(1, Math.ceil((rec[0][0] + 60000 - Date.now()) / 1000)) : 60;
-    modal(false, "Límite por minuto", `Solo puedes pedir ${LIM_MIN} stickers por minuto, para no saturar a los demás. Espera ${w} s e inténtalo otra vez.`); return false;
+    modal(false, "Un momento ⏳", `Puedes pedir hasta ${LIM_MIN} stickers por minuto, así todos reciben los suyos rápido. Vuelve a intentar en ${w} s.`); return false;
   }
+  const tp = Date.now();
+  jobIniciar({ tipo: "cat", t: tp, n: ids.length, fase: "nav" });
+  jobPct(4); await new Promise(r => setTimeout(r, 700));
   try {
-    const tp = Date.now();
     await fb("POST", "pedidos/" + T, { accion: "enviar", t: tp, ids: ids.join(",") });
     rec.push([tp, ids.length]); ls.set("recien", JSON.stringify(rec));
-    jobIniciar({ tipo: "cat", t: tp, n: ids.length });
+    jobFase("bot");
     hist("enviar", { ids });
-    listo("Pedido enviado · te llegan a tu WhatsApp");
     return true;
-  } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); return false; }
+  } catch (e) { jobCerrar(); modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); return false; }
 }
 $("enviar").onclick = async () => {
   $("enviar").disabled = true; snd("toque");
@@ -883,8 +890,8 @@ function empacar(webp, audio) {
   return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });
 }
 
-function prog(p) { jobPct(p * 55); const g = $("gen"); g.classList.add("busy"); g.style.setProperty("--p", Math.round(p * 100) + "%");
-  $("gl").textContent = p >= 1 ? "Listo" : Math.round(p * 100) + " %"; }
+function prog(p) { jobPct(p * 55); 
+  $("gl").textContent = "Creando…"; }
 
 $("gen").onclick = async () => {
   if (ocupado) return;
@@ -895,6 +902,7 @@ $("gen").onclick = async () => {
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
+  await new Promise(r => setTimeout(r, 500));
   const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
   try {
     prog(0.02);
@@ -916,7 +924,7 @@ $("gen").onclick = async () => {
     prog(1); jobFase("bot");
     const kb = Math.round(res.webp.size / 1024);
     hist("crear", { kb, son: !!res.audio });
-    listo("Sticker enviado (" + kb + " KB" + (res.audio ? " · con sonido" : "") + ") · el bot lo publica en el grupo");
+    
   } catch (e) {
     jobCerrar();
     const m = String(e.message || e);
@@ -927,44 +935,45 @@ $("gen").onclick = async () => {
 };
 
 /* ---------- barra de progreso de envíos (almacén y crear) ---------- */
-let GRUPO_LINK = "";
+let GRUPO_LINK = "", ULT_FIN = 0;
 const jb = $("jb");
 function jobAjustar() { document.body.classList.toggle("job", !jb.hidden); document.body.style.setProperty("--jh", jb.hidden ? "0px" : (jb.offsetHeight + 16) + "px"); }
 function jobIniciar(o) {
   if (JOB) clearInterval(JOB.iv);
-  JOB = { ...o, t0: Date.now(), ult: Date.now(), pct: 0, sub: "", fase: o.fase || "bot" };
-  JOB.iv = setInterval(jobPintar, 1000);
+  JOB = { ...o, t0: Date.now(), ult: Date.now(), pct: 0, vis: 0, sub: "", fase: o.fase || "bot" };
+  JOB.iv = setInterval(jobPintar, 250);
   jb.className = ""; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div><div class="bar"><i></i></div><div class="f"><span></span><span></span></div>';
   $("gen").disabled = true; cuenta(); jobPintar();
 }
 function jobPintar() {
   if (!JOB) return;
-  const s = Math.round((Date.now() - JOB.t0) / 1000), pct = Math.min(100, Math.round(JOB.pct));
+  JOB.vis += (JOB.pct - JOB.vis) * 0.3; if (JOB.pct - JOB.vis < 0.5) JOB.vis = JOB.pct;
+  const s = Math.round((Date.now() - JOB.t0) / 1000), pct = Math.min(100, Math.round(JOB.vis));
   const rest = pct >= 8 && pct < 100 ? Math.max(1, Math.round(s * (100 - pct) / pct)) : 0;
-  jb.querySelector(".t").textContent = JOB.tipo === "cat" ? `Enviando ${JOB.n} sticker(s) a tu WhatsApp` : JOB.fase === "nav" ? "Creando y subiendo tu sticker" : "El bot está publicando tu sticker";
-  jb.querySelector(".s").textContent = JOB.sub || (JOB.fase === "nav" ? "No cierres la página hasta que termine." : "Esperando el turno del bot…");
+  jb.querySelector(".t").textContent = JOB.tipo === "cat" ? (JOB.fase === "nav" ? "Enviando tu pedido…" : `Mandándote ${JOB.n} sticker${JOB.n > 1 ? "s" : ""} a WhatsApp ✨`) : JOB.fase === "nav" ? "Creando tu sticker ✨" : "Publicando tu sticker en el grupo";
+  jb.querySelector(".s").textContent = JOB.sub || ("Paso " + (JOB.fase === "nav" ? "1" : "2") + " de 2 · " + (JOB.fase === "nav" ? (JOB.tipo === "cat" ? "avisando a Star IA" : "no cierres la página") : "esperando el turno de Star IA"));
   jb.querySelector(".bar i").style.width = pct + "%";
   const f = jb.querySelectorAll(".f span"); f[0].textContent = pct + " %"; f[1].textContent = s + " s" + (rest ? " · faltan ~" + rest + " s" : "");
   jobAjustar();
 }
 function jobPct(p) { if (JOB && JOB.fase === "nav") { JOB.pct = Math.max(JOB.pct, p); jobPintar(); } }
-function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, 55); jobPintar(); }
+function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, JOB.tipo === "cat" ? 6 : 55); jobPintar(); }
 function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); cuenta(); }
 function jobFin(k, p) {
   if (!JOB) return;
-  clearInterval(JOB.iv); const j = JOB; JOB = null;
+  clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now();
   $("gen").disabled = !!ocupado; cuenta();
   const s = Math.round((Date.now() - j.t0) / 1000);
   jb.className = k === "ok" ? "ok" : "err"; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div>';
-  jb.querySelector(".t").textContent = k === "ok" ? (j.tipo === "cat" ? "¡Listo! Tus stickers ya están en tu chat con el bot." : "¡Listo! Tu sticker ya salió al grupo.")
-    : k === "tarde" ? "El bot está tardando más de lo normal. Tu pedido puede seguir en cola."
+  jb.querySelector(".t").textContent = k === "ok" ? (j.tipo === "cat" ? "¡Listo! Tus stickers ya están en tu WhatsApp ✨" : "¡Listo! Tu sticker ya está en el grupo ✨")
+    : k === "tarde" ? "Star IA está muy ocupada ahora. Tu pedido sigue en la fila 🕒"
     : ((p && p.tx) || "Algo falló, inténtalo otra vez.");
-  jb.querySelector(".s").textContent = "Tardó " + s + " s · toca aquí para cerrar";
+  jb.querySelector(".s").textContent = "Listo en " + s + " s · toca para cerrar";
   const link = j.tipo === "cat" ? "https://wa.me/" + WA_NUM : GRUPO_LINK;
   if (link && k !== "err") { const a = document.createElement("a"); a.className = "btn pri"; a.href = link; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = j.tipo === "cat" ? "Ver mis stickers en WhatsApp" : "Esperar tu sticker en el grupo"; jb.appendChild(a); }
+    a.textContent = k === "tarde" ? "Ir a WhatsApp a esperar" : j.tipo === "cat" ? "Abrir mi WhatsApp" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
   snd(k === "ok" ? "listo" : "error"); jobAjustar();
   const marca = jb.dataset.f = String(Date.now());
   setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 20000);
@@ -984,7 +993,7 @@ async function jobPoll() {
     } else if (Date.now() - JOB.ult > 150000) jobFin("tarde");
   } catch (e) {}
 }
-setInterval(jobPoll, 1500);
+setInterval(jobPoll, 700);
 
 if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
 
@@ -998,10 +1007,11 @@ async function sondeo() {
     if (v && v !== evUlt) {
       evUlt = v; const k = String(v).split("-")[0], dt = $("dot");
       dt.classList.remove("pulso"); void dt.offsetWidth; dt.classList.add("pulso");
+      if (JOB || Date.now() - ULT_FIN < 8000) return;   // la barra ya lo cuenta
       let msg = null;
       try { const mm = await fb("GET", "estado/" + T + "/msg"); if (mm && String(mm.id) === String(v).split("-")[1]) msg = mm; } catch (e) {}
       if (msg && msg.tx) { botMsg(msg); snd(k === "ok" ? "listo" : k === "err" ? "error" : "mensaje"); }
-      else if (k === "ok") toast("¡Listo! Ya está en el grupo", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("El bot recibió tu pedido");
+      else if (k === "ok") toast("¡Listo! Ya está en el grupo", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("Star IA recibió tu pedido");
     }
   } catch (e) {}
 }
