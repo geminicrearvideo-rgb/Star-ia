@@ -174,6 +174,13 @@ body.job .toast{bottom:calc(var(--nav) + var(--jh,0px) + 80px)}
 #jb .bar i{background:linear-gradient(90deg,var(--acc2),var(--hot),var(--acc2));background-size:200% 100%;animation:sh 1.6s linear infinite;transition:width .3s}
 @keyframes sh{to{background-position:-200% 0}}
 #jb.ok .t{color:var(--ok)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh}
+button,input,label,a{touch-action:manipulation}
+header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
+.modal .btn.sec{background:transparent;color:var(--mut);box-shadow:none}
+.chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--mut);margin-top:12px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -341,6 +348,21 @@ body.job .toast{bottom:calc(var(--nav) + var(--jh,0px) + 80px)}
   <h2>Entra a Star IA</h2>
   <p class="mut" id="lp">1️⃣ Toca el botón · 2️⃣ Se abre WhatsApp con tu código ya escrito · 3️⃣ Presiona <b>Enviar</b> sin cambiar nada.</p>
   <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Entrar con WhatsApp</button>
+</div></div>
+<div class="modal" id="mb" style="z-index:70"><div>
+  <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
+  <h2>Ábrelo en tu navegador 🌐</h2>
+  <p class="mut" id="mbp"></p>
+  <a class="btn pri" href="#" id="mbcp">Copiar link</a>
+  <a class="btn" href="#" id="mbch" hidden>Abrir en Chrome</a>
+  <a class="btn sec" href="#" id="mbx">Seguir aquí (puede fallar)</a>
+</div></div>
+<div class="modal" id="mq" style="z-index:70"><div>
+  <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
+  <h2>Tu sticker será público 🌍</h2>
+  <p class="mut">Se publica en el grupo de Star IA y todos podrán verlo. También se guarda en el almacén para que otros lo usen.</p>
+  <a class="btn pri" href="#" id="mqok">Sí, publicar</a>
+  <a class="btn sec" href="#" id="mqno">Ahora no</a>
 </div></div>
 <div id="jb" hidden></div>
 <div class="toast" id="toast"></div>
@@ -897,17 +919,20 @@ $("gen").onclick = async () => {
   if (ocupado) return;
   if (!EST) return modal(false, "Entra primero", VENCIDO);
   if (JOB) return toast("Espera a que termine el envío actual", "err");
-  if (!window.MediaRecorder) return modal(false, "Navegador no compatible", "Abre este link en Chrome para poder crear stickers.");
+  if (!window.MediaRecorder || SIN_WEBP) return modal(false, "Aquí no se pueden crear stickers", "Este navegador no sabe crearlos. Abre el link en Chrome (puedes copiarlo desde el aviso). Elegir stickers del almacén sí funciona aquí.");
   if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
+  if (!await confirmarPublico()) return;
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
+  try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
   await new Promise(r => setTimeout(r, 500));
   const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
   try {
     prog(0.02);
     const est = await estimar(a, b);
     let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = PRESETS.length - 1;
+    if (LENTO) idx = Math.max(idx, 3);
     let res = null;
     for (let intento = 0; intento < 3; intento++) {
       res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75));
@@ -931,7 +956,8 @@ $("gen").onclick = async () => {
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir el sticker", `El almacén rechazó la subida (código ${m.slice(7)}). Avísale al administrador.`);
     else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? VENCIDO : "Inténtalo de nuevo. (" + m + ")");
   } finally { ocupado = false; $("gen").disabled = !!JOB; $("pv").disabled = false; $("atras").disabled = false;
-    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; seek(a); }
+    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; seek(a);
+    try { if (WL) WL.release(); } catch (e) {} WL = null; }
 };
 
 /* ---------- barra de progreso de envíos (almacén y crear) ---------- */
@@ -1050,5 +1076,33 @@ $("lb").onclick = async () => {
   } catch (e) { $("lb").disabled = false; $("lp").textContent = "No pude preparar el código. Revisa tu conexión e inténtalo otra vez."; }
 };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && loginTxt && $("ml").classList.contains("on")) revisarLogin(); });
+/* ---------- compatibilidad: navegadores dentro de apps, WebP, celulares lentos ---------- */
+let WL = null;
+const UA = navigator.userAgent, ES_ANDROID = /Android/i.test(UA), ES_IOS = /iPhone|iPad|iPod/i.test(UA);
+const EN_OTRA_APP = !EN_APP && /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\/|Twitter|Messenger|; wv\)/i.test(UA);
+const SIN_WEBP = (() => { try { return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") !== 0; } catch (e) { return true; } })();
+const LENTO = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+if (EN_OTRA_APP) {
+  $("mbp").textContent = ES_IOS
+    ? "Estás dentro de otra app. Para que todo funcione sin errores, toca ⋯ o el ícono de compartir y elige «Abrir en el navegador»."
+    : "Estás dentro de otra app. Para que todo funcione sin errores, ábrelo en Chrome. Si no lo tienes, copia el link y pégalo en cualquier otro navegador.";
+  if (ES_ANDROID) { const h = $("mbch"); h.hidden = false;
+    h.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end"; }
+  $("mbcp").onclick = async e => { e.preventDefault(); const b = $("mbcp");
+    try { await navigator.clipboard.writeText(location.href); }
+    catch (x) { const t = document.createElement("textarea"); t.value = location.href; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (y) {} t.remove(); }
+    b.textContent = "¡Copiado! Pégalo en tu navegador ✅"; };
+  $("mbx").onclick = e => { e.preventDefault(); $("mb").classList.remove("on"); };
+  $("mb").classList.add("on");
+}
+function confirmarPublico() {
+  return new Promise(res => {
+    $("mq").classList.add("on");
+    const fin = ok => { $("mq").classList.remove("on"); res(ok); };
+    $("mqok").onclick = e => { e.preventDefault(); fin(true); };
+    $("mqno").onclick = e => { e.preventDefault(); fin(false); };
+  });
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ocupado && !$("pv").dataset.on) toast("Mantén esta pantalla abierta mientras se crea el sticker", "err"); });
 cargar();
 </script></body></html>
