@@ -182,6 +182,32 @@ header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
 .chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--mut);margin-top:12px}
 .chk input{width:18px;height:18px;accent-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- logo + brillo + login ---- */
+.lgo{position:relative;display:grid;place-items:center;overflow:hidden;flex:none}
+.lgo img{display:block;object-fit:cover}
+.lgo svg{display:none;color:var(--hot)}
+.lgo.nolg{background:#a35cff22}.lgo.nolg img{display:none}.lgo.nolg svg{display:block}
+.lgo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-130%);animation:lgbr 5s ease-in-out infinite}
+.lgo.sm{width:42px;height:42px;border-radius:13px;box-shadow:0 0 0 1px #a35cff55,0 4px 16px #a35cff44}
+.lgo.sm img{width:42px;height:42px}.lgo.sm svg{width:22px;height:22px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a4ff 60%,#e9d8ff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tbr 6s ease-in-out infinite}
+@keyframes tbr{0%{background-position:100% 0}35%,100%{background-position:-100% 0}}
+@keyframes lgbr{0%,55%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}
+@keyframes lgfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lgpl{0%,100%{box-shadow:0 0 0 1px #a35cff66,0 8px 30px #a35cff55}50%{box-shadow:0 0 0 1px #d35cffaa,0 8px 46px #d35cff99}}
+#ml>div{max-width:330px;padding:30px 22px 22px;background:radial-gradient(260px 160px at 50% 0,#6a4bff33,transparent),var(--card)}
+#ml .lgo.big{width:92px;height:92px;border-radius:28px;margin:0 auto 4px;animation:lgfl 4s ease-in-out infinite,lgpl 3s ease-in-out infinite}
+#ml .lgo.big img{width:92px;height:92px;margin:0;background:none;border-radius:0}
+#ml .lgo.big svg{width:44px;height:44px}
+#ml.espera .lgo.big{animation:lgpl 1.4s ease-in-out infinite}
+#ml h2{margin:14px 0 6px;font-size:22px;font-weight:800}
+#ml p{margin:0 0 6px;line-height:1.45}
+#ml .btn{padding:15px 16px;font-size:15px;margin-top:14px}
+#ml .lgs{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
+#ml.espera .lgs{display:none}
+@media (prefers-reduced-motion:reduce){.lgo::after,header h1,#ml .lgo.big{animation:none!important}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -215,7 +241,7 @@ header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
 </defs></svg>
 
 <header>
-  <div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div>
+  <div class="brand"><span class="lgo sm"><img src="img/logo.png" alt="" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span><div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div></div>
   <div class="der">
     <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
   </div>
@@ -344,10 +370,11 @@ header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
   <a class="btn" id="pkno" href="#">Cancelar</a>
 </div></div>
 <div class="modal" id="ml" style="z-index:60;background:#07030ff5"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-bubble"/></svg></div>
-  <h2>Entra a Star IA</h2>
-  <p class="mut" id="lp">1️⃣ Toca el botón · 2️⃣ Se abre WhatsApp con tu código ya escrito · 3️⃣ Presiona <b>Enviar</b> sin cambiar nada.</p>
-  <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Entrar con WhatsApp</button>
+  <div class="lgo big"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></div>
+  <h2>Inicia sesión</h2>
+  <p class="mut" id="lp">Vincula tu WhatsApp para crear y recibir tus stickers.</p>
+  <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Iniciar sesión con WhatsApp</button>
+  <small class="lgs">🔒 Sin contraseña · toma unos segundos</small>
 </div></div>
 <div class="modal" id="mb" style="z-index:70"><div>
   <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
@@ -375,7 +402,7 @@ let WA_NUM = "51952102023";
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 5, LIM_MIN = 5;   // MAX_SEL y LIM_MIN = stickers del almacén por minuto (igual que PRIV_MAX_STICKERS en web_pedidos.py)
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
-const LOGO = "";
+const LOGO = "img/logo.png";
 /* ================================ */
 
 const $ = id => document.getElementById(id);
@@ -1069,7 +1096,7 @@ $("lb").onclick = async () => {
     await auth();
     await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
     loginTxt = "⭐ *ᴇɴᴛʀᴀʀ ᴀ ꜱᴛᴀʀ ɪᴀ* ⭐\n━━━━━━━━━━━━━━\n🔑 *ᴛᴜ ᴄᴏᴅɪɢᴏ ᴅᴇ ᴀᴄᴄᴇꜱᴏ*\n```STAR-" + cod + "```\n━━━━━━━━━━━━━━\n✅ ᴘʀᴇꜱɪᴏɴᴀ *ᴇɴᴠɪᴀʀ* ꜱɪɴ ᴄᴀᴍʙɪᴀʀ ɴᴀᴅᴀ";
-    $("lp").textContent = "Ahora presiona ENVIAR en WhatsApp (el mensaje con tu código ya está escrito). Cuando el bot te responda, vuelve aquí: te estoy esperando…";
+    $("lp").textContent = "Se abrió WhatsApp con tu código listo ✨ Solo toca Enviar y vuelve aquí. Te estoy esperando…"; $("ml").classList.add("espera");
     $("lb").textContent = "Abrir WhatsApp otra vez"; $("lb").disabled = false;
     clearInterval(loginTimer); loginTimer = setInterval(revisarLogin, 2000);
     abrirWA();
