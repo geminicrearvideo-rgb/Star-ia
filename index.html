@@ -28,14 +28,11 @@ header .der{display:flex;align-items:center;gap:12px}
 .btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 22px #6a4bff44}
 .btn:disabled{opacity:.4;box-shadow:none}
 .btn.busy::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:#ffffff30;transition:width .2s}
-#bapp{padding:8px 12px;font-size:12.5px;border-radius:14px;gap:6px}
 .aviso{background:#2b0f26;border:1px solid #5a1f4a;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
 .aviso svg{color:var(--bad);margin-top:1px}
 .bot{position:sticky;top:calc(var(--bt) + env(safe-area-inset-top,0px));z-index:20;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:#231046f5;border:1.5px solid var(--acc);box-shadow:0 10px 30px #000a;animation:ent .25s}
 .bot.ok{border-color:var(--ok)}.bot.err{border-color:var(--bad)}.bot.ask{border-color:#ffc857}
-.bot p{margin:0 0 8px;font-size:14px}
-.bot div{display:flex;flex-wrap:wrap;gap:6px}
-.bot button{border:0;border-radius:13px;padding:8px 12px;background:#4b27a8;color:#fff;font-weight:700;font-size:12.5px}
+.bot p{margin:0;font-size:14px}
 @keyframes ent{from{opacity:0;transform:translateY(-8px)}}
 .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -108,7 +105,6 @@ canvas{background:repeating-conic-gradient(#1a0f33 0 25%,#140a28 0 50%) 0 0/18px
 .hd.l{left:-3px;border-radius:10px 0 0 10px}
 .hd.r{right:-3px;border-radius:0 10px 10px 0}
 .ph{position:absolute;top:2px;height:68px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;display:none;z-index:3;pointer-events:none}
-/* menú horizontal de herramientas */
 .tools{display:flex;gap:6px;overflow-x:auto;padding:10px 10px 4px;scrollbar-width:none}
 .tools::-webkit-scrollbar{display:none}
 .tools button{flex:1 0 62px;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:6px 4px;border-radius:14px;transition:.15s}
@@ -193,7 +189,6 @@ input[type=range]:disabled{opacity:.35}
 <header>
   <div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div>
   <div class="der">
-    <button class="btn pri" id="bapp" hidden><svg class="i"><use href="#i-bubble"/></svg>Cambiar de web a APK</button>
     <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
   </div>
 </header>
@@ -204,10 +199,10 @@ input[type=range]:disabled{opacity:.35}
   <div class="chips" id="chips"></div>
   <div id="g"></div>
   <p class="vacio" id="vacio" hidden>No hay stickers para mostrar.</p>
-  <div class="barra"><span id="cuenta">Toca los stickers que quieras recibir.</span>
+  <div class="barra"><span id="cuenta">Toca los stickers que quieras enviar al grupo.</span>
     <button class="btn" id="limpiar" hidden>Limpiar</button>
     <button class="btn" id="mkpack" hidden>Pack</button>
-    <button class="btn pri" id="enviar" disabled>Enviar al chat</button></div>
+    <button class="btn pri" id="enviar" disabled>Enviar al grupo</button></div>
 </section>
 
 <section id="p2" hidden>
@@ -308,22 +303,7 @@ input[type=range]:disabled{opacity:.35}
   <h2 id="mt"></h2>
   <img id="mimg" alt="">
   <p class="mut" id="mp"></p>
-  <a class="btn pri" id="wa"><svg class="i"><use href="#i-bubble"/></svg>Abrir WhatsApp</a>
-  <a class="btn" href="#" id="mc">Seguir aquí</a>
-</div></div>
-<div class="modal" id="mw"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
-  <h2>Modo web</h2>
-  <p class="mut">No se pudo iniciar en la app (APK), así que usarás Star IA solo desde la web. Toca el botón y envía el mensaje en WhatsApp para que el bot lo sepa.</p>
-  <a class="btn pri" id="mwgo" href="#"><svg class="i"><use href="#i-globe"/></svg>Iniciar modo web</a>
-  <a class="btn" id="mwno" href="#">Ya lo avisé, seguir</a>
-</div></div>
-<div class="modal" id="mb" style="z-index:45;background:#07030ff5"><div>
-  <div class="mic acc" id="mbi"></div>
-  <h2 id="mbt"></h2>
-  <p class="mut" id="mbp"></p>
-  <a class="btn pri" id="mb1" href="#"></a>
-  <a class="btn" id="mb2" href="#"></a>
+  <a class="btn" href="#" id="mc">Entendido</a>
 </div></div>
 <div class="modal" id="mpk"><div>
   <div class="mic acc"><svg class="i"><use href="#i-box"/></svg></div>
@@ -333,6 +313,12 @@ input[type=range]:disabled{opacity:.35}
   <a class="btn pri" id="pkok" href="#">Guardar pack</a>
   <a class="btn" id="pkno" href="#">Cancelar</a>
 </div></div>
+<div class="modal" id="ml" style="z-index:60;background:#07030ff5"><div>
+  <div class="mic acc"><svg class="i"><use href="#i-bubble"/></svg></div>
+  <h2>Entra a Star IA</h2>
+  <p class="mut" id="lp">Toca el botón: se abre WhatsApp con tu código y solo tienes que enviarlo.</p>
+  <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Entrar con WhatsApp</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -340,7 +326,6 @@ input[type=range]:disabled{opacity:.35}
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 let WA_NUM = "51952102023";
-const APP_PKG = "com.example.staria";
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 30;
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
@@ -349,14 +334,10 @@ const LOGO = "";
 
 const $ = id => document.getElementById(id);
 const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
-const T = new URLSearchParams(location.search).get("t");
-if (T && new URLSearchParams(location.search).get("b") === "1" && !/StarIA/i.test(navigator.userAgent)) {
-  location.replace("intent://abrir?t=" + encodeURIComponent(T) + "#Intent;scheme=staria;package=" + APP_PKG + ";end");
-}
+let T = null;   // id del usuario (se llena al entrar con WhatsApp)
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const EN_APP = /StarIA/i.test(navigator.userAgent);
-const ANDROID = /Android/i.test(navigator.userAgent);
 if (EN_APP) document.body.classList.add("app");
 $("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
 
@@ -398,7 +379,7 @@ window.irTab = n => tab(n);
 const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
 
 /* ---------- Firebase (REST) ---------- */
-let tok = null, tokExp = 0;
+let tok = null, tokExp = 0, UID = null;
 async function auth() {
   if (tok && Date.now() < tokExp - 300000) return tok;
   const rt = ls.get("rt");
@@ -406,11 +387,11 @@ async function auth() {
     const r = await (await fetch("https://securetoken.googleapis.com/v1/token?key=" + FB_KEY, { method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(rt) })).json();
-    if (r.id_token) { tok = r.id_token; tokExp = Date.now() + r.expires_in * 1000; ls.set("rt", r.refresh_token); return tok; }
+    if (r.id_token) { tok = r.id_token; UID = r.user_id; tokExp = Date.now() + r.expires_in * 1000; ls.set("rt", r.refresh_token); return tok; }
   }
   const r = await (await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FB_KEY, { method: "POST",
     headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' })).json();
-  tok = r.idToken; tokExp = Date.now() + r.expiresIn * 1000; ls.set("rt", r.refreshToken);
+  tok = r.idToken; UID = r.localId; tokExp = Date.now() + r.expiresIn * 1000; ls.set("rt", r.refreshToken);
   return tok;
 }
 async function fb(met, ruta, datos) {
@@ -419,45 +400,23 @@ async function fb(met, ruta, datos) {
   return r.json();
 }
 
-/* ---------- confirmación y paso a WhatsApp ---------- */
-let cuenta3 = null, COD = "";
-const WA = () => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("📥 Mi pedido #" + COD + (EN_APP ? " 🫧" : ""));
-function modal(ok, titulo, texto, ir, vista) {
-  clearTimeout(cuenta3);
+/* ---------- avisos ---------- */
+function modal(ok, titulo, texto, vista) {
   const mi = $("mi"); mi.className = "mic" + (ok ? "" : " bad"); mi.innerHTML = ic(ok ? "check" : "warn");
   $("mt").textContent = titulo; $("mp").textContent = texto;
   const im = $("mimg"); if (vista) { im.src = vista; im.style.display = "block"; } else { im.style.display = "none"; }
-  $("wa").hidden = !ok; $("wa").href = WA(); $("m").classList.add("on");
-  if (ok && ir) { let n = 3; const paso = () => { if (!$("m").classList.contains("on")) return;
-    if (n == 0) { location.href = WA(); return; } $("mp").textContent = texto + ` Abriendo WhatsApp en ${n}…`; n--; cuenta3 = setTimeout(paso, 1000); }; paso(); }
+  $("m").classList.add("on");
 }
-$("mc").onclick = e => { e.preventDefault(); clearTimeout(cuenta3); $("m").classList.remove("on"); };
-function listo(txt) { toast(txt, "ok"); setTimeout(() => { location.href = WA(); }, 700); }
-const VENCIDO = "Tu link venció o no es válido. Escríbele «mis stickers» al bot y te manda uno nuevo.";
+$("mc").onclick = e => { e.preventDefault(); $("m").classList.remove("on"); };
+function listo(txt) { toast(txt, "ok"); }
+const VENCIDO = "Tu sesión no es válida. Entra otra vez con WhatsApp.";
 
-$("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
-$("mwgo").onclick = () => { ls.set("modoweb", "1"); setTimeout(() => $("mw").classList.remove("on"), 400); };
-$("mwno").onclick = e => { e.preventDefault(); ls.set("modoweb", "1"); $("mw").classList.remove("on"); };
-
-/* ---------- botones al bot y globito del bot ---------- */
-async function cmd(c) {
-  if (!T || !EST) return toast("Falta tu link", "err");
-  try { await fb("POST", "pedidos/" + T, { accion: "cmd", cmd: c, t: Date.now() }); toast("Listo, el bot te lo manda al chat", "ok"); }
-  catch (e) { toast("No pude avisarle al bot", "err"); }
-}
-const ETQ = { otro_igual: "🔁 Otro igual", con_sonido: "🔊 Con sonido", sorpresa: "🎲 Sorpresa", reenviar: "📤 Reenviar",
-  crear: "✂️ Crear otro", corte_si: "✂️ Cortar a 10 s", corte_no: "✖ No", abrir: "📂 Abrir aquí" };
+/* globito del bot (lo que te avisa cuando tu sticker ya está en el grupo) */
 let bt = null;
 window.botMsg = m => {
   const e = $("bot"); e.className = "bot " + (m.k || "info"); e.innerHTML = "";
   const p = document.createElement("p"); p.textContent = m.tx; e.appendChild(p);
-  const f = document.createElement("div");
-  for (const a of (m.ac && m.ac.length ? m.ac : ["abrir"])) {
-    const b = document.createElement("button"); b.textContent = ETQ[a] || a;
-    b.onclick = () => { snd("toque"); e.hidden = true; if (a === "crear") tab(2); else if (a !== "abrir") cmd(a); };
-    f.appendChild(b);
-  }
-  e.appendChild(f); e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 12000);
+  e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 8000);
 };
 
 /* ---------- historial y packs ---------- */
@@ -474,9 +433,9 @@ function fila(icono, texto, sub, btns) {
 }
 function pintarHist() {
   const h = jget("hist", []), c = $("hl"); c.innerHTML = ""; $("hv").hidden = h.length > 0;
-  h.forEach((x, i) => {
+  h.forEach(x => {
     if (x.k === "enviar") c.appendChild(fila("inbox", `Enviaste ${x.ids.length} sticker(s)`, hace(x.t), [["Repetir", () => enviarIds(x.ids), true]]));
-    else c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), i === 0 ? [["Reenviar", () => cmd("reenviar"), true]] : []));
+    else c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), []));
   });
 }
 function pintarPacks() {
@@ -526,18 +485,15 @@ function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
 async function cargar() {
   try {
     const n = await fb("GET", "config/numero");
-    if (typeof n === "string" && /^\d{8,15}$/.test(n)) {
-      WA_NUM = n;
-      $("mwgo").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("🌐 Modo web listo");
-    }
+    if (typeof n === "string" && /^\d{8,15}$/.test(n)) WA_NUM = n;
   } catch (e) {}
   chips();
-  if (!T) { aviso("Abre esta página desde el link que te manda el bot, para que sepa quién eres."); return pintar(); }
   esqueleto();
   try {
+    await auth(); T = UID;
     EST = await fb("GET", "estado/" + T);
-    if (!EST) { aviso(VENCIDO); return pintar(); }
-    modoAct = EST.modo || null; aplicarModo();
+    if (!EST) { mostrarLogin(); return pintar(); }
+    ocultarLogin();
     let c = null; try { c = JSON.parse(ls.get("cat") || "null"); } catch (e) {}
     if (!c || Date.now() - c.t > 600000) { c = { t: Date.now(), d: await fb("GET", "catalogo") }; ls.set("cat", JSON.stringify(c)); }
     const d = c.d || {}, b = d.bases || {};
@@ -562,15 +518,14 @@ function pintar() {
   cuenta();
 }
 function cuenta() { const n = SEL.size; $("enviar").disabled = !n || !EST; $("limpiar").hidden = !n; $("mkpack").hidden = n < 2;
-  $("cuenta").textContent = n ? `${n} seleccionado(s) (máx. ${MAX_SEL})` : "Toca los stickers que quieras recibir."; }
+  $("cuenta").textContent = n ? `${n} seleccionado(s) (máx. ${MAX_SEL})` : "Toca los stickers que quieras enviar al grupo."; }
 $("limpiar").onclick = () => { SEL.clear(); pintar(); };
 async function enviarIds(ids) {
-  if (!T || !EST) { modal(false, "Falta tu link", VENCIDO); return false; }
+  if (!T || !EST) { modal(false, "Entra primero", VENCIDO); return false; }
   try {
-    const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
-    await fb("POST", "pedidos/" + T, { accion: "enviar", t, ids: ids.join(",") });
+    await fb("POST", "pedidos/" + T, { accion: "enviar", t: Date.now(), ids: ids.join(",") });
     hist("enviar", { ids });
-    listo("Pedido listo · toca ENVIAR en WhatsApp");
+    listo("Pedido enviado · el bot lo publica en el grupo");
     return true;
   } catch (e) { modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); return false; }
 }
@@ -740,7 +695,7 @@ function pintarEn(c, S) {
     const w = c.measureText(TXT).width, mw = S * 0.96; if (w > mw) { fs = Math.floor(fs * mw / w); c.font = `bold ${fs}px Arial, sans-serif`; }
     c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
     c.lineWidth = Math.max(3, fs / 7); c.strokeStyle = tcol == "#000000" ? "rgba(255,255,255,.9)" : "rgba(0,0,0,.85)"; c.fillStyle = tcol;
-    const X = Math.max(w / 2 * (fs / Math.floor(S / 8 * tsz)) , Math.min(S - w / 2, tx * S)), Y = ty * S;
+    const Y = ty * S;
     c.strokeText(TXT, tx * S, Y); c.fillText(TXT, tx * S, Y);
   }
   c.font = `bold ${Math.max(10, Math.floor(S / 28))}px Arial, sans-serif`;
@@ -904,7 +859,7 @@ function prog(p) { const g = $("gen"); g.classList.add("busy"); g.style.setPrope
 
 $("gen").onclick = async () => {
   if (ocupado) return;
-  if (!EST) return modal(false, "Falta tu link", VENCIDO);
+  if (!EST) return modal(false, "Entra primero", VENCIDO);
   if (!window.MediaRecorder) return modal(false, "Navegador no compatible", "Abre este link en Chrome para poder crear stickers.");
   if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
   snd("rec");
@@ -926,12 +881,11 @@ $("gen").onclick = async () => {
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
-    const t = Date.now(); COD = String(t % 10000).padStart(4, "0");
-    await fb("POST", "pedidos/" + T, { accion: "crear", t, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio });
+    await fb("POST", "pedidos/" + T, { accion: "crear", t: Date.now(), slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio });
     prog(1);
     const kb = Math.round(res.webp.size / 1024);
     hist("crear", { kb, son: !!res.audio });
-    listo("Sticker listo (" + kb + " KB" + (res.audio ? " · con sonido" : "") + ") · toca ENVIAR en WhatsApp");
+    listo("Sticker enviado (" + kb + " KB" + (res.audio ? " · con sonido" : "") + ") · el bot lo publica en el grupo");
   } catch (e) {
     const m = String(e.message || e);
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir el sticker", `El almacén rechazó la subida (código ${m.slice(7)}). Avísale al administrador.`);
@@ -941,40 +895,12 @@ $("gen").onclick = async () => {
 };
 
 if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
-/* ---------- un solo modo a la vez: burbuja (APK) o web en Chrome ---------- */
-let modoAct = null;
-const waModo = txt => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(txt);
-function aplicarModo() {
-  const uno = $("mb1"), dos = $("mb2");
-  let bloquea = false;
-  if (T && !EN_APP && modoAct === "apk") {
-    bloquea = true;
-    $("mbi").innerHTML = ic("bubble"); $("mbt").textContent = "Estás en modo burbuja";
-    $("mbp").textContent = "Star IA funciona dentro de la burbuja, sobre tu chat. Ábrela desde la app; en el navegador esta página queda desactivada.";
-    uno.innerHTML = ic("bubble") + "Abrir mi burbuja"; uno.href = waModo("🔁 Cambiar a APK");
-    dos.innerHTML = ic("globe") + "Prefiero usar solo la web"; dos.href = waModo("🌐 Modo web listo"); dos.style.display = "flex";
-  } else if (T && EN_APP && modoAct === "web") {
-    bloquea = true;
-    $("mbi").innerHTML = ic("globe"); $("mbt").textContent = "Estás en modo web";
-    $("mbp").textContent = "Elegiste usar Star IA solo en Chrome, así que la burbuja se cierra sola. Si prefieres la burbuja, pásate a ese modo.";
-    uno.innerHTML = ic("bubble") + "Pasar a modo burbuja"; uno.href = waModo("🔁 Cambiar a APK");
-    dos.style.display = "none";
-  }
-  $("mb").classList.toggle("on", bloquea);
-  if (modoAct) $("mw").classList.remove("on");
-  else if (T && !EN_APP && !ls.get("modoweb")) $("mw").classList.add("on");
-  $("bapp").hidden = !(T && !EN_APP && ANDROID && modoAct !== "apk");
-}
-$("bapp").onclick = () => { if (!T) return; snd("toque"); location.href = waModo("🔁 Cambiar a APK"); };
 
-/* cada 5 s mira el modo y los avisos del bot */
+/* cada 5 s mira los avisos del bot (por ejemplo: «tu sticker ya está en el grupo») */
 let evUlt = null, evBase = false;
 async function sondeo() {
   if (!T || !EST || document.hidden) return;
   try {
-    const m = (await fb("GET", "estado/" + T + "/modo")) || null;
-    if (m !== modoAct) { modoAct = m; aplicarModo(); }
-    if (EN_APP) return;
     const v = await fb("GET", "estado/" + T + "/ev");
     if (!evBase) { evBase = true; evUlt = v; return; }
     if (v && v !== evUlt) {
@@ -983,18 +909,44 @@ async function sondeo() {
       let msg = null;
       try { const mm = await fb("GET", "estado/" + T + "/msg"); if (mm && String(mm.id) === String(v).split("-")[1]) msg = mm; } catch (e) {}
       if (msg && msg.tx) { botMsg(msg); snd(k === "ok" ? "listo" : k === "err" ? "error" : "mensaje"); }
-      else if (k === "ok") toast("¡Listo! Ya te lo mandé", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("El bot recibió tu pedido");
+      else if (k === "ok") toast("¡Listo! Ya está en el grupo", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("El bot recibió tu pedido");
     }
   } catch (e) {}
 }
-setInterval(sondeo, 5000);
+setInterval(sondeo, 3000);
 
 /* latido de la web */
 async function latidoWeb() {
-  if (!T || !EST || EN_APP || document.hidden || modoAct === "apk") return;
+  if (!T || !EST || document.hidden) return;
   try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: Date.now() }); } catch (e) {}
 }
 setInterval(latidoWeb, 30000);
 setTimeout(latidoWeb, 3000);
+
+/* ---------- login con WhatsApp: código largo de un solo uso ---------- */
+const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+function nuevoCodigo() { const b = new Uint8Array(28); crypto.getRandomValues(b); return Array.from(b, x => ABC[x % ABC.length]).join(""); }
+let loginTimer = null, loginTxt = "";
+const abrirWA = () => { location.href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(loginTxt); };
+function mostrarLogin() { $("ml").classList.add("on"); document.body.classList.remove("edit"); }
+function ocultarLogin() { $("ml").classList.remove("on"); clearInterval(loginTimer); }
+async function revisarLogin() {
+  try { const e = await fb("GET", "estado/" + UID); if (e) { clearInterval(loginTimer); snd("listo"); location.reload(); } } catch (x) {}
+}
+$("lb").onclick = async () => {
+  if (loginTxt) return abrirWA();
+  snd("toque"); $("lb").disabled = true; $("lp").textContent = "Preparando tu código…";
+  try {
+    const cod = nuevoCodigo();
+    await auth();
+    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
+    loginTxt = "🔑 Entrar a Star IA: STAR-" + cod;
+    $("lp").textContent = "Envía el mensaje en WhatsApp. Cuando el bot te responda, vuelve aquí: te estoy esperando…";
+    $("lb").textContent = "Abrir WhatsApp otra vez"; $("lb").disabled = false;
+    clearInterval(loginTimer); loginTimer = setInterval(revisarLogin, 2000);
+    abrirWA();
+  } catch (e) { $("lb").disabled = false; $("lp").textContent = "No pude preparar el código. Revisa tu conexión e inténtalo otra vez."; }
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden && loginTxt && $("ml").classList.contains("on")) revisarLogin(); });
 cargar();
 </script></body></html>
