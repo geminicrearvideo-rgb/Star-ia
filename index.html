@@ -62,7 +62,7 @@ header .der{display:flex;align-items:center;gap:12px}
 .barra{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #000a}
 .barra span{flex:1;font-size:13px;color:var(--mut)}
 .barra .btn{padding:11px 15px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr)}
 nav button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;transition:.2s;position:relative}
 nav button svg{width:24px;height:24px}
 nav button.on{color:#fff}
@@ -183,6 +183,18 @@ header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
 .chk input{width:18px;height:18px;accent-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* ---- tokens ---- */
+.tkc{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1d1040,#150b2b);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin:2px 0 12px}
+.tkc.cero{border-color:#ffc857}
+.tkt{font-size:26px;flex:none}
+.tkm{flex:1;min-width:0}
+.tkm b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tkm small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.tkc .btn{padding:10px 12px;font-size:13px;flex:none}
+.tkp{flex:none;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:14px;background:var(--card2);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tkp.cero{background:#3a2a10;color:#ffc857}
+.tkp[hidden]{display:none}
+
 /* ---- logo + brillo + login ---- */
 .lgo{position:relative;display:grid;place-items:center;overflow:hidden;flex:none}
 .lgo img{display:block;object-fit:cover}
@@ -243,25 +255,18 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 <header>
   <div class="brand"><span class="lgo sm"><img src="img/logo.png" alt="" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span><div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div></div>
   <div class="der">
-    <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
+    <span class="tkp" id="tkh" hidden></span><button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
   </div>
 </header>
 <div id="aviso" class="aviso" hidden></div>
 <div id="bot" class="bot" hidden></div>
 
-<section id="p1">
-  <div class="alm"><h2>☁️ Almacén <span id="tot"></span></h2>
-  <p>Stickers listos en la nube ☁️ Toca los que te gusten y Star IA te los manda a tu WhatsApp.</p></div>
-  <div class="chips" id="chips"></div>
-  <div id="g"></div>
-  <p class="vacio" id="vacio" hidden>No hay stickers para mostrar.</p>
-  <div class="barra"><span id="cuenta">Toca los stickers que quieras 👆</span>
-    <button class="btn" id="limpiar" hidden>Limpiar</button>
-    <button class="btn" id="mkpack" hidden>Pack</button>
-    <button class="btn pri" id="enviar" disabled>Enviar a mi WhatsApp</button></div>
-</section>
-
-<section id="p2" hidden>
+<section id="p2">
+  <div class="tkc" id="tkc" hidden>
+    <div class="tkt">🎟️</div>
+    <div class="tkm"><b id="tkn">–</b><small id="tks"></small></div>
+    <a class="btn" id="tkg" href="#" target="_blank" rel="noopener" hidden>📲 Grupo</a>
+  </div>
   <div class="pick" id="up">
     <label class="drop"><span class="big"><svg class="i"><use href="#i-film"/></svg></span>
       <span><b>Video</b>Desde tu galería · máx. <span id="mx"></span> min · el sticker dura hasta <span id="ms"></span> s</span>
@@ -275,6 +280,7 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
     <div class="top">
       <button class="mini" id="atras" aria-label="Cambiar archivo"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
+      <span class="tkp" id="tkp" hidden></span>
       <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
     </div>
     <div class="stage" id="stg"><canvas id="cv" width="512" height="512"></canvas></div>
@@ -342,16 +348,9 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
   <p class="vacio" id="hv" hidden>Aquí verás lo que vayas creando y enviando.</p>
 </section>
 
-<section id="p4" hidden>
-  <div id="pk"></div>
-  <p class="vacio" id="pkv" hidden>Aún no tienes packs. En «Almacén» elige 2 o más y toca <b>Pack</b>.</p>
-</section>
-
 <nav>
-  <button id="t1" class="on"><svg class="i"><use href="#i-grid"/></svg>Almacén</button>
-  <button id="t2"><svg class="i"><use href="#i-cut"/></svg>Crear</button>
+  <button id="t2" class="on"><svg class="i"><use href="#i-cut"/></svg>Crear</button>
   <button id="t3"><svg class="i"><use href="#i-clock"/></svg>Historial</button>
-  <button id="t4"><svg class="i"><use href="#i-box"/></svg>Packs</button>
 </nav>
 
 <div class="modal" id="m"><div>
@@ -361,20 +360,18 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
   <p class="mut" id="mp"></p>
   <a class="btn" href="#" id="mc">Entendido</a>
 </div></div>
-<div class="modal" id="mpk"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-box"/></svg></div>
-  <h2>Nuevo pack</h2>
-  <p class="mut" id="pkc"></p>
-  <input class="inp" id="pkn" maxlength="24" placeholder="Nombre del pack" style="margin-top:10px">
-  <a class="btn pri" id="pkok" href="#">Guardar pack</a>
-  <a class="btn" id="pkno" href="#">Cancelar</a>
-</div></div>
 <div class="modal" id="ml" style="z-index:60;background:#07030ff5"><div>
   <div class="lgo big"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></div>
-  <h2>Inicia sesión</h2>
-  <p class="mut" id="lp">Vincula tu WhatsApp para crear y recibir tus stickers.</p>
-  <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Iniciar sesión con WhatsApp</button>
-  <small class="lgs">🔒 Sin contraseña · toma unos segundos</small>
+  <h2>Star IA</h2>
+  <p class="mut" id="lp">Conectando con Star IA…</p>
+  <button class="btn pri" id="lb" hidden>Reintentar</button>
+</div></div>
+<div class="modal" id="mg" style="z-index:65"><div>
+  <div class="mic acc"><svg class="i"><use href="#i-bubble"/></svg></div>
+  <h2>¡Bienvenido a Star IA! ✨</h2>
+  <p class="mut" id="mgt" style="white-space:pre-line;text-align:left"></p>
+  <a class="btn pri" id="mgg" href="#" target="_blank" rel="noopener" hidden>📲 Unirme al grupo</a>
+  <a class="btn" id="mgok" href="#">Empezar</a>
 </div></div>
 <div class="modal" id="mb" style="z-index:70"><div>
   <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
@@ -387,7 +384,7 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 <div class="modal" id="mq" style="z-index:70"><div>
   <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
   <h2>Tu sticker será público 🌍</h2>
-  <p class="mut">Se publica en el grupo de Star IA y todos podrán verlo. También se guarda en el almacén para que otros lo usen.</p>
+  <p class="mut">Se publica en el grupo de Star IA y todos los que estén en el grupo podrán verlo y guardarlo. Si subes algo inapropiado, tu acceso se suspende.</p>
   <a class="btn pri" href="#" id="mqok">Sí, publicar</a>
   <a class="btn sec" href="#" id="mqno">Ahora no</a>
 </div></div>
@@ -398,8 +395,7 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 /* ======== CONFIGURA ESTO ======== */
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
-let WA_NUM = "51952102023";
-const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 5, LIM_MIN = 5;   // MAX_SEL y LIM_MIN = stickers del almacén por minuto (igual que PRIV_MAX_STICKERS en web_pedidos.py)
+const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200;
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
@@ -407,7 +403,7 @@ const LOGO = "img/logo.png";
 
 const $ = id => document.getElementById(id);
 const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
-let T = null;   // id del usuario (se llena al entrar con WhatsApp)
+let T = null;   // id anónimo del usuario (Firebase)
 let JOB = null; // envío en curso (barra de progreso)
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -443,12 +439,12 @@ let tt = null;
 function toast(t, k) { if (k === "ok") snd("listo"); else if (k === "err") snd("error");
   const e = $("toast"); e.innerHTML = k ? ic(k === "err" ? "warn" : "check", k) : ""; const s = document.createElement("span"); s.textContent = t; e.appendChild(s);
   e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2400); }
-function tab(n) { parar(); n = +n || 1;
-  for (let i = 1; i <= 4; i++) { $("p" + i).hidden = n != i; $("t" + i).classList.toggle("on", n == i); }
+function tab(n) { n = +n == 3 ? 3 : 2;
+  for (const i of [2, 3]) { $("p" + i).hidden = n != i; $("t" + i).classList.toggle("on", n == i); }
   document.body.classList.toggle("edit", n == 2 && !$("ed").hidden);
   if (n == 2 && !$("ed").hidden) requestAnimationFrame(() => { fit(); montarTL(); marcar(); });
-  if (n == 3) pintarHist(); if (n == 4) pintarPacks(); scrollTo(0, 0); }
-for (let i = 1; i <= 4; i++) $("t" + i).onclick = () => { snd("toque"); tab(i); };
+  if (n == 3) pintarHist(); scrollTo(0, 0); }
+for (const i of [2, 3]) $("t" + i).onclick = () => { snd("toque"); tab(i); };
 window.irTab = n => tab(n);
 const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
 
@@ -483,7 +479,7 @@ function modal(ok, titulo, texto, vista) {
 }
 $("mc").onclick = e => { e.preventDefault(); $("m").classList.remove("on"); };
 function listo(txt) { toast(txt, "ok"); }
-const VENCIDO = "Tu sesión no es válida. Entra otra vez con WhatsApp.";
+const VENCIDO = "Tu sesión no es válida. Recarga la página para entrar de nuevo.";
 
 /* globito del bot (lo que te avisa cuando tu sticker ya está en el grupo) */
 let bt = null;
@@ -493,7 +489,7 @@ window.botMsg = m => {
   e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 8000);
 };
 
-/* ---------- historial y packs ---------- */
+/* ---------- historial ---------- */
 const jget = (k, d) => { try { return JSON.parse(ls.get(k) || "") || d; } catch (e) { return d; } };
 const hist = (k, d) => { const h = jget("hist", []); h.unshift({ t: Date.now(), k, ...d }); ls.set("hist", JSON.stringify(h.slice(0, 30))); };
 const hace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "ahora" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + Math.round(m / 1440) + " d"; };
@@ -506,118 +502,80 @@ function fila(icono, texto, sub, btns) {
   return d;
 }
 function pintarHist() {
-  const h = jget("hist", []), c = $("hl"); c.innerHTML = ""; $("hv").hidden = h.length > 0;
-  h.forEach(x => {
-    if (x.k === "enviar") c.appendChild(fila("inbox", `Pediste ${x.ids.length} sticker(s) a tu WhatsApp`, hace(x.t), [["Repetir", () => enviarIds(x.ids), true]]));
-    else c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), []));
-  });
-}
-function pintarPacks() {
-  const p = jget("packs", []), c = $("pk"); c.innerHTML = ""; $("pkv").hidden = p.length > 0;
-  p.forEach((x, i) => {
-    const d = fila("box", x.n, x.ids.length + " sticker(s)", [["Enviar", () => enviarIds(x.ids.slice(0, MAX_SEL)), true], ["✕", () => { p.splice(i, 1); ls.set("packs", JSON.stringify(p)); pintarPacks(); }]]);
-    const mp = document.createElement("div"); mp.className = "mp";
-    for (const id of x.ids.slice(0, 2)) { const s = CAT.find(z => z.id === id); if (s) { const im = document.createElement("img"); im.src = s.img; im.loading = "lazy"; mp.appendChild(im); } }
-    if (mp.children.length) d.insertBefore(mp, d.children[1]);
-    c.appendChild(d);
-  });
-}
-$("mkpack").onclick = () => { snd("toque"); $("pkc").textContent = SEL.size + " stickers en este pack"; $("pkn").value = ""; $("mpk").classList.add("on"); };
-$("pkno").onclick = e => { e.preventDefault(); $("mpk").classList.remove("on"); };
-$("pkok").onclick = e => { e.preventDefault(); const p = jget("packs", []);
-  p.unshift({ n: $("pkn").value.trim() || "Pack " + (p.length + 1), ids: [...SEL] }); ls.set("packs", JSON.stringify(p.slice(0, 30)));
-  $("mpk").classList.remove("on"); SEL.clear(); pintar(); toast("Pack guardado", "ok"); tab(4); };
-
-/* ---------- audio de las tarjetas ---------- */
-let audioAct = null, btnAct = null;
-function parar() {
-  if (audioAct) { audioAct.onended = audioAct.onerror = null; audioAct.pause(); audioAct = null; }
-  if (btnAct) { btnAct.innerHTML = ic("vol"); btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
-}
-function sonar(url, btn) {
-  if (btnAct === btn) return parar();
-  parar();
-  const au = new Audio(url); au.loop = false;
-  audioAct = au; btnAct = btn;
-  btn.innerHTML = ic("mute"); btn.classList.add("on"); btn.setAttribute("aria-label", "Silenciar");
-  au.onended = au.onerror = () => { if (audioAct === au) parar(); };
-  au.play().catch(() => { if (audioAct === au) parar(); });
+  const h = jget("hist", []).filter(x => x.k === "crear"), c = $("hl"); c.innerHTML = ""; $("hv").hidden = h.length > 0;
+  h.forEach(x => c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), [])));
 }
 
-/* ---------- catálogo ---------- */
-let CAT = [], EST = null, filtro = "todos"; const SEL = new Set();
-const TIPOS = { todos: "Todos", sonido: ic("vol") + "Con sonido", animado: ic("anim") + "Animados", estatico: ic("image") + "Imágenes" };
-const coincide = (s, k) => k == "todos" || s.tipo.startsWith(k);
-function chips() {
-  $("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) =>
-    `<button data-k="${k}" class="${k == filtro ? "on" : ""}">${v}${CAT.length ? " · " + CAT.filter(s => coincide(s, k)).length : ""}</button>`).join("");
+/* ---------- tokens: cuántos stickers puedes crear seguidos (los controla el bot; aquí solo se muestran) ---------- */
+let EST = null, TK = null;   // TK = { n, max, rec, ref }: lo publica el bot en estado/<uid>/tok
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtSeg = s => s < 60 ? Math.max(1, Math.ceil(s)) + " s" : Math.ceil(s / 60) + " min";
+function tokAhora() {
+  if (!TK) return null;
+  const ms = TK.rec * 1000, el = Math.max(0, Date.now() - TK.ref);
+  if (TK.n >= TK.max) return { n: TK.max, max: TK.max, sig: 0 };
+  const n = Math.min(TK.max, TK.n + Math.floor(el / ms));
+  return n >= TK.max ? { n, max: TK.max, sig: 0 } : { n, max: TK.max, sig: Math.max(1, Math.ceil((ms - el % ms) / 1000)) };
 }
-$("chips").onclick = e => { const b = e.target.closest("button"); const k = b && b.dataset.k; if (!k) return; snd("toque"); filtro = k; chips(); pintar(); };
-const ruta = k => k.split("/").map(encodeURIComponent).join("/");
+function pintarTok() {
+  const a = tokAhora();
+  for (const id of ["tkh", "tkp"]) { const e = $(id); e.hidden = !a; if (a) { e.textContent = "🎟️ " + a.n + "/" + a.max; e.classList.toggle("cero", a.n < 1); } }
+  $("tkc").hidden = !a;
+  if (!a) return;
+  $("tkn").textContent = a.n + " / " + a.max;
+  $("tks").textContent = a.n >= a.max ? "Tokens llenos: puedes crear " + a.max + " stickers seguidos"
+    : a.n < 1 ? "Sin tokens · el próximo llega en " + fmtSeg(a.sig) : "Te quedan " + a.n + " · el próximo llega en " + fmtSeg(a.sig);
+  $("tkc").classList.toggle("cero", a.n < 1);
+}
+async function leerTok() {
+  if (!T || !EST) return;
+  try { const t = await fb("GET", "estado/" + T + "/tok");
+    if (t && typeof t.n === "number") { TK = { n: t.n, max: +t.max || 5, rec: +t.rec || 60, ref: +t.ref || Date.now() }; pintarTok(); } } catch (e) {}
+}
+function gastarTokLocal() {   // al instante; el bot confirma (o devuelve el token si falla) y leerTok lo corrige
+  const a = tokAhora(); if (!a) return;
+  const ms = TK.rec * 1000, ref = a.n >= TK.max ? Date.now() : TK.ref + Math.floor(Math.max(0, Date.now() - TK.ref) / ms) * ms;
+  TK = { n: Math.max(0, a.n - 1), max: TK.max, rec: TK.rec, ref }; pintarTok();
+  setTimeout(leerTok, 2500); setTimeout(leerTok, 9000);
+}
+setInterval(pintarTok, 1000); setInterval(leerTok, 20000);
 
-function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
+/* ---------- conexión: ID anónimo + registro en el bot (sin login) ---------- */
+function conexion(txt, reintentar) {
+  $("lp").textContent = txt; $("lb").hidden = !reintentar; $("ml").classList.toggle("espera", !reintentar); $("ml").classList.add("on");
+  document.body.classList.remove("edit");
+}
+$("lb").onclick = () => location.reload();
+async function registrarme() {
+  try { await fb("PUT", "registro/" + T, { t: Date.now() }); } catch (e) {}   // si ya estaba registrado, igual esperamos
+  for (let i = 0; i < 25; i++) { await sleep(2000); const e = await fb("GET", "estado/" + T); if (e) return e; }
+  return null;
+}
+async function leerGrupo() {
+  try { const g = await fb("GET", "config/grupo_link"); if (typeof g === "string" && /^https:\/\/chat\.whatsapp\.com\//.test(g)) GRUPO_LINK = g; } catch (e) {}
+  $("tkg").hidden = !GRUPO_LINK; $("tkg").href = GRUPO_LINK || "#";
+}
+function bienvenida() {
+  if (ls.get("bv2")) return;
+  const a = tokAhora();
+  $("mgt").textContent = "1️⃣ Crea tu sticker aquí.\n2️⃣ Entra al grupo: ahí el bot publica tu sticker y puedes guardar los de los demás.\n3️⃣ 🎟️ Tienes " + (a ? a.max : 5) + " tokens: cada sticker gasta 1 y recuperas 1 cada " + fmtSeg(TK ? TK.rec : 60) + ".";
+  $("mgg").hidden = !GRUPO_LINK; $("mgg").href = GRUPO_LINK || "#";
+  $("mg").classList.add("on");
+}
+$("mgg").onclick = () => { ls.set("bv2", "1"); $("mg").classList.remove("on"); };
+$("mgok").onclick = e => { e.preventDefault(); ls.set("bv2", "1"); $("mg").classList.remove("on"); };
 async function cargar() {
-  try {
-    const n = await fb("GET", "config/numero");
-    if (typeof n === "string" && /^\d{8,15}$/.test(n)) WA_NUM = n;
-  } catch (e) {}
-  chips();
-  esqueleto();
+  conexion("Conectando con Star IA…", false);
   try {
     await auth(); T = UID;
     EST = await fb("GET", "estado/" + T);
-    if (!EST) { mostrarLogin(); return pintar(); }
-    ocultarLogin();
-    let c = null; try { c = JSON.parse(ls.get("cat") || "null"); } catch (e) {}
-    if (!c || Date.now() - c.t > 600000) { c = { t: Date.now(), d: await fb("GET", "catalogo") }; ls.set("cat", JSON.stringify(c)); }
-    const d = c.d || {}, b = d.bases || {};
-    CAT = (d.s || []).map(s => ({ id: s.i, tipo: s.t, img: (b[s.a] || "") + "/" + ruta(s.k), audio: s.u ? (b[s.a] || "") + "/" + ruta(s.u) : "" }));
-  } catch (e) { aviso("No pude cargar los stickers. Intenta de nuevo en un momento."); }
-  chips(); pintar();
-  $("tot").textContent = CAT.length ? "· " + CAT.length + " stickers" : "";
-  if (!EN_APP && CAT.length) snd("conectado");
+    if (!EST) { conexion("Preparando tu cuenta…", false); EST = await registrarme(); }
+    if (!EST) return conexion("Star IA está apagada o muy ocupada ahora 😴 Inténtalo de nuevo en unos minutos.", true);
+    $("ml").classList.remove("on");
+    await Promise.all([leerGrupo(), leerTok()]);
+    bienvenida();
+  } catch (e) { conexion("No pude conectar. Revisa tu internet e inténtalo otra vez.", true); }
 }
-function pintar() {
-  parar();
-  const lista = CAT.filter(s => coincide(s, filtro));
-  $("vacio").hidden = lista.length > 0; $("g").innerHTML = "";
-  for (const s of lista) {
-    const d = document.createElement("div"); d.className = "s" + (SEL.has(s.id) ? " sel" : "");
-    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">${ic("check")}</span>` + (s.audio ? `<span class="tag">${ic("vol")}</span>` : "");
-    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.innerHTML = ic("vol"); b.setAttribute("aria-label", "Oír");
-      b.onclick = e => { e.stopPropagation(); sonar(s.audio, b); }; d.appendChild(b); }
-    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Puedes elegir hasta ${MAX_SEL} a la vez`);
-      snd("toque"); d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
-    $("g").appendChild(d);
-  }
-  cuenta();
-}
-function cuenta() { const n = SEL.size; document.querySelector(".barra").hidden = !!JOB; $("enviar").disabled = !n || !EST || !!JOB; $("limpiar").hidden = !n; $("mkpack").hidden = n < 2;
-  $("cuenta").textContent = n ? `✨ ${n} de ${MAX_SEL} elegidos` : `Elige hasta ${MAX_SEL} stickers 👆`; }
-$("limpiar").onclick = () => { SEL.clear(); pintar(); };
-async function enviarIds(ids) {
-  if (!T || !EST) { modal(false, "Entra primero", VENCIDO); return false; }
-  if (JOB) { toast("Espera a que termine el envío actual", "err"); return false; }
-  const rec = jget("recien", []).filter(x => Date.now() - x[0] < 60000);
-  if (rec.reduce((a, x) => a + x[1], 0) + ids.length > LIM_MIN) {
-    const w = rec.length ? Math.max(1, Math.ceil((rec[0][0] + 60000 - Date.now()) / 1000)) : 60;
-    modal(false, "Un momento ⏳", `Puedes pedir hasta ${LIM_MIN} stickers por minuto, así todos reciben los suyos rápido. Vuelve a intentar en ${w} s.`); return false;
-  }
-  const tp = Date.now();
-  jobIniciar({ tipo: "cat", t: tp, n: ids.length, fase: "nav" });
-  jobPct(4); await new Promise(r => setTimeout(r, 700));
-  try {
-    await fb("POST", "pedidos/" + T, { accion: "enviar", t: tp, ids: ids.join(",") });
-    rec.push([tp, ids.length]); ls.set("recien", JSON.stringify(rec));
-    jobFase("bot");
-    hist("enviar", { ids });
-    return true;
-  } catch (e) { jobCerrar(); modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); return false; }
-}
-$("enviar").onclick = async () => {
-  $("enviar").disabled = true; snd("toque");
-  if (await enviarIds([...SEL])) { SEL.clear(); pintar(); } else cuenta();
-};
 
 /* ======================= EDITOR: arma el sticker FINAL en el navegador ======================= */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
@@ -944,10 +902,12 @@ function prog(p) { jobPct(p * 55);
 
 $("gen").onclick = async () => {
   if (ocupado) return;
-  if (!EST) return modal(false, "Entra primero", VENCIDO);
+  if (!EST) return modal(false, "Un momento", "Todavía estoy conectando con Star IA. Espera unos segundos o recarga la página.");
   if (JOB) return toast("Espera a que termine el envío actual", "err");
-  if (!window.MediaRecorder || SIN_WEBP) return modal(false, "Aquí no se pueden crear stickers", "Este navegador no sabe crearlos. Abre el link en Chrome (puedes copiarlo desde el aviso). Elegir stickers del almacén sí funciona aquí.");
+  if (!window.MediaRecorder || SIN_WEBP) return modal(false, "Aquí no se pueden crear stickers", "Este navegador no sabe crearlos. Abre el link en Chrome (puedes copiarlo desde el aviso).");
   if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
+  const ta = tokAhora();
+  if (ta && ta.n < 1) return modal(false, "Sin tokens ⏳", `Se te acabaron los stickers por ahora. Tu próximo token llega en ${fmtSeg(ta.sig)}. Mientras tanto puedes seguir editando.`);
   if (!await confirmarPublico()) return;
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
@@ -973,7 +933,7 @@ $("gen").onclick = async () => {
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
     await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio });
-    prog(1); jobFase("bot");
+    prog(1); jobFase("bot"); gastarTokLocal();
     const kb = Math.round(res.webp.size / 1024);
     hist("crear", { kb, son: !!res.audio });
     
@@ -987,7 +947,7 @@ $("gen").onclick = async () => {
     try { if (WL) WL.release(); } catch (e) {} WL = null; }
 };
 
-/* ---------- barra de progreso de envíos (almacén y crear) ---------- */
+/* ---------- barra de progreso del sticker ---------- */
 let GRUPO_LINK = "", ULT_FIN = 0;
 const jb = $("jb");
 function jobAjustar() { document.body.classList.toggle("job", !jb.hidden); document.body.style.setProperty("--jh", jb.hidden ? "0px" : (jb.offsetHeight + 16) + "px"); }
@@ -997,7 +957,7 @@ function jobIniciar(o) {
   JOB.iv = setInterval(jobPintar, 250);
   jb.className = ""; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div><div class="bar"><i></i></div><div class="f"><span></span><span></span></div>';
-  $("gen").disabled = true; cuenta(); jobPintar();
+  $("gen").disabled = true; jobPintar();
 }
 function jobPintar() {
   if (!JOB) return;
@@ -1012,11 +972,11 @@ function jobPintar() {
 }
 function jobPct(p) { if (JOB && JOB.fase === "nav") { JOB.pct = Math.max(JOB.pct, p); jobPintar(); } }
 function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, JOB.tipo === "cat" ? 6 : 55); jobPintar(); }
-function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); cuenta(); }
+function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); }
 function jobFin(k, p) {
   if (!JOB) return;
-  clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now();
-  $("gen").disabled = !!ocupado; cuenta();
+  clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now(); leerTok();
+  $("gen").disabled = !!ocupado;
   const s = Math.round((Date.now() - j.t0) / 1000);
   jb.className = k === "ok" ? "ok" : "err"; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div>';
@@ -1024,9 +984,9 @@ function jobFin(k, p) {
     : k === "tarde" ? "Star IA está muy ocupada ahora. Tu pedido sigue en la fila 🕒"
     : ((p && p.tx) || "Algo falló, inténtalo otra vez.");
   jb.querySelector(".s").textContent = "Listo en " + s + " s · toca para cerrar";
-  const link = j.tipo === "cat" ? "https://wa.me/" + WA_NUM : GRUPO_LINK;
+  const link = GRUPO_LINK;
   if (link && k !== "err") { const a = document.createElement("a"); a.className = "btn pri"; a.href = link; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = k === "tarde" ? "Ir a WhatsApp a esperar" : j.tipo === "cat" ? "Abrir mi WhatsApp" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
+    a.textContent = k === "tarde" ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
   snd(k === "ok" ? "listo" : "error"); jobAjustar();
   const marca = jb.dataset.f = String(Date.now());
   setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 20000);
@@ -1043,7 +1003,7 @@ async function jobPoll() {
       if (p.k === "err") return jobFin("err", p);
       JOB.pct = Math.max(JOB.pct, p.k === "cola" ? (JOB.tipo === "crear" ? 58 : 5) : (JOB.tipo === "crear" ? 55 + p.p * .45 : p.p));
       jobPintar();
-    } else if (Date.now() - JOB.ult > 150000) jobFin("tarde");
+    } else if (Date.now() - JOB.ult > 900000) jobFin("tarde");
   } catch (e) {}
 }
 setInterval(jobPoll, 700);
@@ -1078,31 +1038,6 @@ async function latidoWeb() {
 setInterval(latidoWeb, 30000);
 setTimeout(latidoWeb, 3000);
 
-/* ---------- login con WhatsApp: código largo de un solo uso ---------- */
-const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
-function nuevoCodigo() { const b = new Uint8Array(28); crypto.getRandomValues(b); return Array.from(b, x => ABC[x % ABC.length]).join(""); }
-let loginTimer = null, loginTxt = "";
-const abrirWA = () => { location.href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(loginTxt); };
-function mostrarLogin() { $("ml").classList.add("on"); document.body.classList.remove("edit"); }
-function ocultarLogin() { $("ml").classList.remove("on"); clearInterval(loginTimer); }
-async function revisarLogin() {
-  try { const e = await fb("GET", "estado/" + UID); if (e) { clearInterval(loginTimer); snd("listo"); location.reload(); } } catch (x) {}
-}
-$("lb").onclick = async () => {
-  if (loginTxt) return abrirWA();
-  snd("toque"); $("lb").disabled = true; $("lp").textContent = "Preparando tu código…";
-  try {
-    const cod = nuevoCodigo();
-    await auth();
-    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
-    loginTxt = "⭐ *ᴇɴᴛʀᴀʀ ᴀ ꜱᴛᴀʀ ɪᴀ* ⭐\n━━━━━━━━━━━━━━\n🔑 *ᴛᴜ ᴄᴏᴅɪɢᴏ ᴅᴇ ᴀᴄᴄᴇꜱᴏ*\n```STAR-" + cod + "```\n━━━━━━━━━━━━━━\n✅ ᴘʀᴇꜱɪᴏɴᴀ *ᴇɴᴠɪᴀʀ* ꜱɪɴ ᴄᴀᴍʙɪᴀʀ ɴᴀᴅᴀ";
-    $("lp").textContent = "Se abrió WhatsApp con tu código listo ✨ Solo toca Enviar y vuelve aquí. Te estoy esperando…"; $("ml").classList.add("espera");
-    $("lb").textContent = "Abrir WhatsApp otra vez"; $("lb").disabled = false;
-    clearInterval(loginTimer); loginTimer = setInterval(revisarLogin, 2000);
-    abrirWA();
-  } catch (e) { $("lb").disabled = false; $("lp").textContent = "No pude preparar el código. Revisa tu conexión e inténtalo otra vez."; }
-};
-document.addEventListener("visibilitychange", () => { if (!document.hidden && loginTxt && $("ml").classList.contains("on")) revisarLogin(); });
 /* ---------- compatibilidad: navegadores dentro de apps, WebP, celulares lentos ---------- */
 let WL = null;
 const UA = navigator.userAgent, ES_ANDROID = /Android/i.test(UA), ES_IOS = /iPhone|iPad|iPod/i.test(UA);
