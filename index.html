@@ -62,7 +62,7 @@ header .der{display:flex;align-items:center;gap:12px}
 .barra{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #000a}
 .barra span{flex:1;font-size:13px;color:var(--mut)}
 .barra .btn{padding:11px 15px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;transition:.2s;position:relative}
 nav button svg{width:24px;height:24px}
 nav button.on{color:#fff}
@@ -183,18 +183,6 @@ header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
 .chk input{width:18px;height:18px;accent-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---- tokens ---- */
-.tkc{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1d1040,#150b2b);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin:2px 0 12px}
-.tkc.cero{border-color:#ffc857}
-.tkt{font-size:26px;flex:none}
-.tkm{flex:1;min-width:0}
-.tkm b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.tkm small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
-.tkc .btn{padding:10px 12px;font-size:13px;flex:none}
-.tkp{flex:none;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:14px;background:var(--card2);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tkp.cero{background:#3a2a10;color:#ffc857}
-.tkp[hidden]{display:none}
-
 /* ---- logo + brillo + login ---- */
 .lgo{position:relative;display:grid;place-items:center;overflow:hidden;flex:none}
 .lgo img{display:block;object-fit:cover}
@@ -220,7 +208,17 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 #ml .lgs{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 #ml.espera .lgs{display:none}
 @media (prefers-reduced-motion:reduce){.lgo::after,header h1,#ml .lgo.big{animation:none!important}}
-</style></head><body>
+</style><style id="v4css">/* V4-PARCHE */
+:root{--nav:env(safe-area-inset-bottom,0px)}
+nav,#p1,#p3,#p4{display:none!important}
+body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.tkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:700}
+.tkbar .btn{margin-left:auto;padding:8px 12px;font-size:13px}
+.tkbar.sin{border-color:var(--bad)}
+.tkmini{font-size:12px;font-weight:800;background:var(--card2);border-radius:12px;padding:6px 9px;white-space:nowrap}
+.tkmini.sin{color:var(--bad)}
+</style>
+</head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -255,18 +253,25 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 <header>
   <div class="brand"><span class="lgo sm"><img src="img/logo.png" alt="" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span><div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div></div>
   <div class="der">
-    <span class="tkp" id="tkh" hidden></span><button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
+    <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
   </div>
 </header>
 <div id="aviso" class="aviso" hidden></div>
 <div id="bot" class="bot" hidden></div>
 
-<section id="p2">
-  <div class="tkc" id="tkc" hidden>
-    <div class="tkt">🎟️</div>
-    <div class="tkm"><b id="tkn">–</b><small id="tks"></small></div>
-    <a class="btn" id="tkg" href="#" target="_blank" rel="noopener" hidden>📲 Grupo</a>
-  </div>
+<section id="p1">
+  <div class="alm"><h2>☁️ Almacén <span id="tot"></span></h2>
+  <p>Stickers listos en la nube ☁️ Toca los que te gusten y Star IA te los manda a tu WhatsApp.</p></div>
+  <div class="chips" id="chips"></div>
+  <div id="g"></div>
+  <p class="vacio" id="vacio" hidden>No hay stickers para mostrar.</p>
+  <div class="barra"><span id="cuenta">Toca los stickers que quieras 👆</span>
+    <button class="btn" id="limpiar" hidden>Limpiar</button>
+    <button class="btn" id="mkpack" hidden>Pack</button>
+    <button class="btn pri" id="enviar" disabled>Enviar a mi WhatsApp</button></div>
+</section>
+
+<section id="p2" hidden>
   <div class="pick" id="up">
     <label class="drop"><span class="big"><svg class="i"><use href="#i-film"/></svg></span>
       <span><b>Video</b>Desde tu galería · máx. <span id="mx"></span> min · el sticker dura hasta <span id="ms"></span> s</span>
@@ -280,7 +285,6 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
     <div class="top">
       <button class="mini" id="atras" aria-label="Cambiar archivo"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
-      <span class="tkp" id="tkp" hidden></span>
       <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
     </div>
     <div class="stage" id="stg"><canvas id="cv" width="512" height="512"></canvas></div>
@@ -348,9 +352,16 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
   <p class="vacio" id="hv" hidden>Aquí verás lo que vayas creando y enviando.</p>
 </section>
 
+<section id="p4" hidden>
+  <div id="pk"></div>
+  <p class="vacio" id="pkv" hidden>Aún no tienes packs. En «Almacén» elige 2 o más y toca <b>Pack</b>.</p>
+</section>
+
 <nav>
-  <button id="t2" class="on"><svg class="i"><use href="#i-cut"/></svg>Crear</button>
+  <button id="t1" class="on"><svg class="i"><use href="#i-grid"/></svg>Almacén</button>
+  <button id="t2"><svg class="i"><use href="#i-cut"/></svg>Crear</button>
   <button id="t3"><svg class="i"><use href="#i-clock"/></svg>Historial</button>
+  <button id="t4"><svg class="i"><use href="#i-box"/></svg>Packs</button>
 </nav>
 
 <div class="modal" id="m"><div>
@@ -360,18 +371,20 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
   <p class="mut" id="mp"></p>
   <a class="btn" href="#" id="mc">Entendido</a>
 </div></div>
+<div class="modal" id="mpk"><div>
+  <div class="mic acc"><svg class="i"><use href="#i-box"/></svg></div>
+  <h2>Nuevo pack</h2>
+  <p class="mut" id="pkc"></p>
+  <input class="inp" id="pkn" maxlength="24" placeholder="Nombre del pack" style="margin-top:10px">
+  <a class="btn pri" id="pkok" href="#">Guardar pack</a>
+  <a class="btn" id="pkno" href="#">Cancelar</a>
+</div></div>
 <div class="modal" id="ml" style="z-index:60;background:#07030ff5"><div>
   <div class="lgo big"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></div>
-  <h2>Star IA</h2>
-  <p class="mut" id="lp">Conectando con Star IA…</p>
-  <button class="btn pri" id="lb" hidden>Reintentar</button>
-</div></div>
-<div class="modal" id="mg" style="z-index:65"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-bubble"/></svg></div>
-  <h2>¡Bienvenido a Star IA! ✨</h2>
-  <p class="mut" id="mgt" style="white-space:pre-line;text-align:left"></p>
-  <a class="btn pri" id="mgg" href="#" target="_blank" rel="noopener" hidden>📲 Unirme al grupo</a>
-  <a class="btn" id="mgok" href="#">Empezar</a>
+  <h2>Inicia sesión</h2>
+  <p class="mut" id="lp">Vincula tu WhatsApp para crear y recibir tus stickers.</p>
+  <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Iniciar sesión con WhatsApp</button>
+  <small class="lgs">🔒 Sin contraseña · toma unos segundos</small>
 </div></div>
 <div class="modal" id="mb" style="z-index:70"><div>
   <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
@@ -384,7 +397,7 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 <div class="modal" id="mq" style="z-index:70"><div>
   <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
   <h2>Tu sticker será público 🌍</h2>
-  <p class="mut">Se publica en el grupo de Star IA y todos los que estén en el grupo podrán verlo y guardarlo. Si subes algo inapropiado, tu acceso se suspende.</p>
+  <p class="mut">Se publica en el grupo de Star IA y todos podrán verlo. También se guarda en el almacén para que otros lo usen.</p>
   <a class="btn pri" href="#" id="mqok">Sí, publicar</a>
   <a class="btn sec" href="#" id="mqno">Ahora no</a>
 </div></div>
@@ -395,7 +408,8 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 /* ======== CONFIGURA ESTO ======== */
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
-const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200;
+let WA_NUM = "51952102023";
+const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 5, LIM_MIN = 5;   // MAX_SEL y LIM_MIN = stickers del almacén por minuto (igual que PRIV_MAX_STICKERS en web_pedidos.py)
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
@@ -403,7 +417,7 @@ const LOGO = "img/logo.png";
 
 const $ = id => document.getElementById(id);
 const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
-let T = null;   // id anónimo del usuario (Firebase)
+let T = null;   // id del usuario (se llena al entrar con WhatsApp)
 let JOB = null; // envío en curso (barra de progreso)
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -439,12 +453,12 @@ let tt = null;
 function toast(t, k) { if (k === "ok") snd("listo"); else if (k === "err") snd("error");
   const e = $("toast"); e.innerHTML = k ? ic(k === "err" ? "warn" : "check", k) : ""; const s = document.createElement("span"); s.textContent = t; e.appendChild(s);
   e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2400); }
-function tab(n) { n = +n == 3 ? 3 : 2;
-  for (const i of [2, 3]) { $("p" + i).hidden = n != i; $("t" + i).classList.toggle("on", n == i); }
+function tab(n) { parar(); n = +n || 1;
+  for (let i = 1; i <= 4; i++) { $("p" + i).hidden = n != i; $("t" + i).classList.toggle("on", n == i); }
   document.body.classList.toggle("edit", n == 2 && !$("ed").hidden);
   if (n == 2 && !$("ed").hidden) requestAnimationFrame(() => { fit(); montarTL(); marcar(); });
-  if (n == 3) pintarHist(); scrollTo(0, 0); }
-for (const i of [2, 3]) $("t" + i).onclick = () => { snd("toque"); tab(i); };
+  if (n == 3) pintarHist(); if (n == 4) pintarPacks(); scrollTo(0, 0); }
+for (let i = 1; i <= 4; i++) $("t" + i).onclick = () => { snd("toque"); tab(i); };
 window.irTab = n => tab(n);
 const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
 
@@ -479,7 +493,7 @@ function modal(ok, titulo, texto, vista) {
 }
 $("mc").onclick = e => { e.preventDefault(); $("m").classList.remove("on"); };
 function listo(txt) { toast(txt, "ok"); }
-const VENCIDO = "Tu sesión no es válida. Recarga la página para entrar de nuevo.";
+const VENCIDO = "Tu sesión no es válida. Entra otra vez con WhatsApp.";
 
 /* globito del bot (lo que te avisa cuando tu sticker ya está en el grupo) */
 let bt = null;
@@ -489,7 +503,7 @@ window.botMsg = m => {
   e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 8000);
 };
 
-/* ---------- historial ---------- */
+/* ---------- historial y packs ---------- */
 const jget = (k, d) => { try { return JSON.parse(ls.get(k) || "") || d; } catch (e) { return d; } };
 const hist = (k, d) => { const h = jget("hist", []); h.unshift({ t: Date.now(), k, ...d }); ls.set("hist", JSON.stringify(h.slice(0, 30))); };
 const hace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "ahora" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + Math.round(m / 1440) + " d"; };
@@ -502,80 +516,118 @@ function fila(icono, texto, sub, btns) {
   return d;
 }
 function pintarHist() {
-  const h = jget("hist", []).filter(x => x.k === "crear"), c = $("hl"); c.innerHTML = ""; $("hv").hidden = h.length > 0;
-  h.forEach(x => c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), [])));
+  const h = jget("hist", []), c = $("hl"); c.innerHTML = ""; $("hv").hidden = h.length > 0;
+  h.forEach(x => {
+    if (x.k === "enviar") c.appendChild(fila("inbox", `Pediste ${x.ids.length} sticker(s) a tu WhatsApp`, hace(x.t), [["Repetir", () => enviarIds(x.ids), true]]));
+    else c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), []));
+  });
+}
+function pintarPacks() {
+  const p = jget("packs", []), c = $("pk"); c.innerHTML = ""; $("pkv").hidden = p.length > 0;
+  p.forEach((x, i) => {
+    const d = fila("box", x.n, x.ids.length + " sticker(s)", [["Enviar", () => enviarIds(x.ids.slice(0, MAX_SEL)), true], ["✕", () => { p.splice(i, 1); ls.set("packs", JSON.stringify(p)); pintarPacks(); }]]);
+    const mp = document.createElement("div"); mp.className = "mp";
+    for (const id of x.ids.slice(0, 2)) { const s = CAT.find(z => z.id === id); if (s) { const im = document.createElement("img"); im.src = s.img; im.loading = "lazy"; mp.appendChild(im); } }
+    if (mp.children.length) d.insertBefore(mp, d.children[1]);
+    c.appendChild(d);
+  });
+}
+$("mkpack").onclick = () => { snd("toque"); $("pkc").textContent = SEL.size + " stickers en este pack"; $("pkn").value = ""; $("mpk").classList.add("on"); };
+$("pkno").onclick = e => { e.preventDefault(); $("mpk").classList.remove("on"); };
+$("pkok").onclick = e => { e.preventDefault(); const p = jget("packs", []);
+  p.unshift({ n: $("pkn").value.trim() || "Pack " + (p.length + 1), ids: [...SEL] }); ls.set("packs", JSON.stringify(p.slice(0, 30)));
+  $("mpk").classList.remove("on"); SEL.clear(); pintar(); toast("Pack guardado", "ok"); tab(4); };
+
+/* ---------- audio de las tarjetas ---------- */
+let audioAct = null, btnAct = null;
+function parar() {
+  if (audioAct) { audioAct.onended = audioAct.onerror = null; audioAct.pause(); audioAct = null; }
+  if (btnAct) { btnAct.innerHTML = ic("vol"); btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
+}
+function sonar(url, btn) {
+  if (btnAct === btn) return parar();
+  parar();
+  const au = new Audio(url); au.loop = false;
+  audioAct = au; btnAct = btn;
+  btn.innerHTML = ic("mute"); btn.classList.add("on"); btn.setAttribute("aria-label", "Silenciar");
+  au.onended = au.onerror = () => { if (audioAct === au) parar(); };
+  au.play().catch(() => { if (audioAct === au) parar(); });
 }
 
-/* ---------- tokens: cuántos stickers puedes crear seguidos (los controla el bot; aquí solo se muestran) ---------- */
-let EST = null, TK = null;   // TK = { n, max, rec, ref }: lo publica el bot en estado/<uid>/tok
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const fmtSeg = s => s < 60 ? Math.max(1, Math.ceil(s)) + " s" : Math.ceil(s / 60) + " min";
-function tokAhora() {
-  if (!TK) return null;
-  const ms = TK.rec * 1000, el = Math.max(0, Date.now() - TK.ref);
-  if (TK.n >= TK.max) return { n: TK.max, max: TK.max, sig: 0 };
-  const n = Math.min(TK.max, TK.n + Math.floor(el / ms));
-  return n >= TK.max ? { n, max: TK.max, sig: 0 } : { n, max: TK.max, sig: Math.max(1, Math.ceil((ms - el % ms) / 1000)) };
+/* ---------- catálogo ---------- */
+let CAT = [], EST = null, filtro = "todos"; const SEL = new Set();
+const TIPOS = { todos: "Todos", sonido: ic("vol") + "Con sonido", animado: ic("anim") + "Animados", estatico: ic("image") + "Imágenes" };
+const coincide = (s, k) => k == "todos" || s.tipo.startsWith(k);
+function chips() {
+  $("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) =>
+    `<button data-k="${k}" class="${k == filtro ? "on" : ""}">${v}${CAT.length ? " · " + CAT.filter(s => coincide(s, k)).length : ""}</button>`).join("");
 }
-function pintarTok() {
-  const a = tokAhora();
-  for (const id of ["tkh", "tkp"]) { const e = $(id); e.hidden = !a; if (a) { e.textContent = "🎟️ " + a.n + "/" + a.max; e.classList.toggle("cero", a.n < 1); } }
-  $("tkc").hidden = !a;
-  if (!a) return;
-  $("tkn").textContent = a.n + " / " + a.max;
-  $("tks").textContent = a.n >= a.max ? "Tokens llenos: puedes crear " + a.max + " stickers seguidos"
-    : a.n < 1 ? "Sin tokens · el próximo llega en " + fmtSeg(a.sig) : "Te quedan " + a.n + " · el próximo llega en " + fmtSeg(a.sig);
-  $("tkc").classList.toggle("cero", a.n < 1);
-}
-async function leerTok() {
-  if (!T || !EST) return;
-  try { const t = await fb("GET", "estado/" + T + "/tok");
-    if (t && typeof t.n === "number") { TK = { n: t.n, max: +t.max || 5, rec: +t.rec || 60, ref: +t.ref || Date.now() }; pintarTok(); } } catch (e) {}
-}
-function gastarTokLocal() {   // al instante; el bot confirma (o devuelve el token si falla) y leerTok lo corrige
-  const a = tokAhora(); if (!a) return;
-  const ms = TK.rec * 1000, ref = a.n >= TK.max ? Date.now() : TK.ref + Math.floor(Math.max(0, Date.now() - TK.ref) / ms) * ms;
-  TK = { n: Math.max(0, a.n - 1), max: TK.max, rec: TK.rec, ref }; pintarTok();
-  setTimeout(leerTok, 2500); setTimeout(leerTok, 9000);
-}
-setInterval(pintarTok, 1000); setInterval(leerTok, 20000);
+$("chips").onclick = e => { const b = e.target.closest("button"); const k = b && b.dataset.k; if (!k) return; snd("toque"); filtro = k; chips(); pintar(); };
+const ruta = k => k.split("/").map(encodeURIComponent).join("/");
 
-/* ---------- conexión: ID anónimo + registro en el bot (sin login) ---------- */
-function conexion(txt, reintentar) {
-  $("lp").textContent = txt; $("lb").hidden = !reintentar; $("ml").classList.toggle("espera", !reintentar); $("ml").classList.add("on");
-  document.body.classList.remove("edit");
-}
-$("lb").onclick = () => location.reload();
-async function registrarme() {
-  try { await fb("PUT", "registro/" + T, { t: Date.now() }); } catch (e) {}   // si ya estaba registrado, igual esperamos
-  for (let i = 0; i < 25; i++) { await sleep(2000); const e = await fb("GET", "estado/" + T); if (e) return e; }
-  return null;
-}
-async function leerGrupo() {
-  try { const g = await fb("GET", "config/grupo_link"); if (typeof g === "string" && /^https:\/\/chat\.whatsapp\.com\//.test(g)) GRUPO_LINK = g; } catch (e) {}
-  $("tkg").hidden = !GRUPO_LINK; $("tkg").href = GRUPO_LINK || "#";
-}
-function bienvenida() {
-  if (ls.get("bv2")) return;
-  const a = tokAhora();
-  $("mgt").textContent = "1️⃣ Crea tu sticker aquí.\n2️⃣ Entra al grupo: ahí el bot publica tu sticker y puedes guardar los de los demás.\n3️⃣ 🎟️ Tienes " + (a ? a.max : 5) + " tokens: cada sticker gasta 1 y recuperas 1 cada " + fmtSeg(TK ? TK.rec : 60) + ".";
-  $("mgg").hidden = !GRUPO_LINK; $("mgg").href = GRUPO_LINK || "#";
-  $("mg").classList.add("on");
-}
-$("mgg").onclick = () => { ls.set("bv2", "1"); $("mg").classList.remove("on"); };
-$("mgok").onclick = e => { e.preventDefault(); ls.set("bv2", "1"); $("mg").classList.remove("on"); };
+function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
 async function cargar() {
-  conexion("Conectando con Star IA…", false);
+  try {
+    const n = await fb("GET", "config/numero");
+    if (typeof n === "string" && /^\d{8,15}$/.test(n)) WA_NUM = n;
+  } catch (e) {}
+  chips();
+  esqueleto();
   try {
     await auth(); T = UID;
     EST = await fb("GET", "estado/" + T);
-    if (!EST) { conexion("Preparando tu cuenta…", false); EST = await registrarme(); }
-    if (!EST) return conexion("Star IA está apagada o muy ocupada ahora 😴 Inténtalo de nuevo en unos minutos.", true);
-    $("ml").classList.remove("on");
-    await Promise.all([leerGrupo(), leerTok()]);
-    bienvenida();
-  } catch (e) { conexion("No pude conectar. Revisa tu internet e inténtalo otra vez.", true); }
+    if (!EST) { mostrarLogin(); return pintar(); }
+    ocultarLogin();
+    let c = null; try { c = JSON.parse(ls.get("cat") || "null"); } catch (e) {}
+    if (!c || Date.now() - c.t > 600000) { c = { t: Date.now(), d: await fb("GET", "catalogo") }; ls.set("cat", JSON.stringify(c)); }
+    const d = c.d || {}, b = d.bases || {};
+    CAT = (d.s || []).map(s => ({ id: s.i, tipo: s.t, img: (b[s.a] || "") + "/" + ruta(s.k), audio: s.u ? (b[s.a] || "") + "/" + ruta(s.u) : "" }));
+  } catch (e) { aviso("No pude cargar los stickers. Intenta de nuevo en un momento."); }
+  chips(); pintar();
+  $("tot").textContent = CAT.length ? "· " + CAT.length + " stickers" : "";
+  if (!EN_APP && CAT.length) snd("conectado");
 }
+function pintar() {
+  parar();
+  const lista = CAT.filter(s => coincide(s, filtro));
+  $("vacio").hidden = lista.length > 0; $("g").innerHTML = "";
+  for (const s of lista) {
+    const d = document.createElement("div"); d.className = "s" + (SEL.has(s.id) ? " sel" : "");
+    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">${ic("check")}</span>` + (s.audio ? `<span class="tag">${ic("vol")}</span>` : "");
+    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.innerHTML = ic("vol"); b.setAttribute("aria-label", "Oír");
+      b.onclick = e => { e.stopPropagation(); sonar(s.audio, b); }; d.appendChild(b); }
+    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Puedes elegir hasta ${MAX_SEL} a la vez`);
+      snd("toque"); d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
+    $("g").appendChild(d);
+  }
+  cuenta();
+}
+function cuenta() { const n = SEL.size; document.querySelector(".barra").hidden = !!JOB; $("enviar").disabled = !n || !EST || !!JOB; $("limpiar").hidden = !n; $("mkpack").hidden = n < 2;
+  $("cuenta").textContent = n ? `✨ ${n} de ${MAX_SEL} elegidos` : `Elige hasta ${MAX_SEL} stickers 👆`; }
+$("limpiar").onclick = () => { SEL.clear(); pintar(); };
+async function enviarIds(ids) {
+  if (!T || !EST) { modal(false, "Entra primero", VENCIDO); return false; }
+  if (JOB) { toast("Espera a que termine el envío actual", "err"); return false; }
+  const rec = jget("recien", []).filter(x => Date.now() - x[0] < 60000);
+  if (rec.reduce((a, x) => a + x[1], 0) + ids.length > LIM_MIN) {
+    const w = rec.length ? Math.max(1, Math.ceil((rec[0][0] + 60000 - Date.now()) / 1000)) : 60;
+    modal(false, "Un momento ⏳", `Puedes pedir hasta ${LIM_MIN} stickers por minuto, así todos reciben los suyos rápido. Vuelve a intentar en ${w} s.`); return false;
+  }
+  const tp = Date.now();
+  jobIniciar({ tipo: "cat", t: tp, n: ids.length, fase: "nav" });
+  jobPct(4); await new Promise(r => setTimeout(r, 700));
+  try {
+    await fb("POST", "pedidos/" + T, { accion: "enviar", t: tp, ids: ids.join(",") });
+    rec.push([tp, ids.length]); ls.set("recien", JSON.stringify(rec));
+    jobFase("bot");
+    hist("enviar", { ids });
+    return true;
+  } catch (e) { jobCerrar(); modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); return false; }
+}
+$("enviar").onclick = async () => {
+  $("enviar").disabled = true; snd("toque");
+  if (await enviarIds([...SEL])) { SEL.clear(); pintar(); } else cuenta();
+};
 
 /* ======================= EDITOR: arma el sticker FINAL en el navegador ======================= */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
@@ -656,415 +708,4 @@ async function miniaturas(celdas, tw, id) {
       await new Promise(r => { tv.onseeked = r; tv.currentTime = Math.min(d - 0.05, (i + 0.5) * d / celdas.length); });
       const k = Math.max(W / tv.videoWidth, H / tv.videoHeight), w = tv.videoWidth * k, h = tv.videoHeight * k;
       g.drawImage(tv, (W - w) / 2, (H - h) / 2, w, h);
-      celdas[i].style.backgroundImage = `url(${c.toDataURL("image/jpeg", .55)})`;
-    }
-  } catch (e) {}
-  tv.removeAttribute("src"); tv.load();
-}
-function marcar() {
-  const d = DUR || 0;
-  let a = +$("a").value, b = +$("b").value;
-  if (b - a > maxT()) { if (foco === "a") b = a + maxT(); else a = b - maxT(); }
-  if (b - a < 0.5) { if (foco === "a") a = b - 0.5; else b = a + 0.5; }
-  a = Math.max(0, a); b = Math.min(d, b); $("a").value = a; $("b").value = b;
-  $("tr").innerHTML = `<b>${a.toFixed(1)} s</b> → <b>${b.toFixed(1)} s</b>`;
-  $("trd").textContent = `dura ${((b - a) / VEL).toFixed(1)} s`;
-  $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s de " + MAX_SEG;
-  const w = $("win"); w.style.left = (PAD + a * pps) + "px"; w.style.width = ((b - a) * pps) + "px";
-  return [a, b];
-}
-(() => {
-  const w = $("win"); let m = null;
-  w.onpointerdown = e => { if (ocupado) return;
-    m = { modo: e.target.classList.contains("l") ? "l" : e.target.classList.contains("r") ? "r" : "m", x: e.clientX, a: +$("a").value, b: +$("b").value };
-    w.setPointerCapture(e.pointerId); w.style.cursor = "grabbing"; e.preventDefault(); };
-  w.onpointermove = e => { if (!m) return;
-    const d = DUR, dt = (e.clientX - m.x) / pps; let a = m.a, b = m.b;
-    if (m.modo === "l") { foco = "a"; a = Math.max(0, Math.min(m.a + dt, m.b - 0.5)); }
-    else if (m.modo === "r") { foco = "b"; b = Math.min(d, Math.max(m.b + dt, m.a + 0.5)); }
-    else { foco = "m"; const len = m.b - m.a; a = Math.max(0, Math.min(m.a + dt, d - len)); b = a + len; }
-    $("a").value = a; $("b").value = b; const [x, y] = marcar();
-    if (!ocupado) seek(m.modo === "r" ? Math.max(x, y - 0.05) : x); };
-  w.onpointerup = w.onpointercancel = () => { m = null; w.style.cursor = "grab"; };
-  $("tli").onpointerdown = e => { if (ocupado || e.target.closest("#win")) return;
-    const r = $("tli").getBoundingClientRect(); seek(Math.max(0, Math.min(DUR, (e.clientX - r.left - PAD) / pps))); };
-})();
-
-/* ---------- herramientas ---------- */
-$("zm").oninput = e => { zoom = +e.target.value; rango(e.target); dibujar(); };
-$("zr").onclick = () => { zoom = 1; ox = oy = 0; $("zm").value = 1; rango($("zm")); dibujar(); };
-$("zl").onclick = () => { const w = SW(), h = SH(); if (!w) return; const r = rot % 180 ? [h, w] : [w, h];
-  zoom = Math.min(4, Math.max(r[0], r[1]) / Math.min(r[0], r[1])); ox = oy = 0; $("zm").value = zoom; rango($("zm")); dibujar(); };
-$("zf").onclick = () => { flip = !flip; dibujar(); };
-$("zg").onclick = () => { rot = (rot + 90) % 360; dibujar(); };
-$("txt").oninput = e => { TXT = e.target.value.trim(); dibujar(); };
-$("tsz").oninput = e => { tsz = +e.target.value; rango(e.target); dibujar(); };
-for (const c of ["#ffffff", "#ffe14d", "#ff5cb8", "#4dd8ff", "#7dff6a", "#000000"]) {
-  const b = document.createElement("button"); b.style.background = c; b.setAttribute("aria-label", "Color " + c); if (c == tcol) b.className = "on";
-  b.onclick = () => { tcol = c; [...$("cols").children].forEach(x => x.classList.toggle("on", x === b)); dibujar(); }; $("cols").appendChild(b);
-}
-$("vol").oninput = e => { volumen = +e.target.value / 100; rango(e.target); $("vv").textContent = e.target.value + " %"; if (gan) gan.gain.value = volumen;
-  $("vi").innerHTML = `<use href="#i-${volumen == 0 ? "mute" : "vol"}"/>`; };
-$("snd").onchange = () => { $("vol").disabled = !$("snd").checked; $("vi").innerHTML = `<use href="#i-${$("snd").checked && volumen > 0 ? "vol" : "mute"}"/>`; };
-/* sonido nuevo: reemplaza el original del video, o es el sonido de la imagen */
-$("fa").onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try {
-    await audioListo(); AB = await ac.decodeAudioData(await f.arrayBuffer());
-    $("anm").textContent = f.name.slice(0, 20) + " · " + AB.duration.toFixed(1) + " s";
-    $("snd").checked = true; $("snd").onchange();
-    if (MODE == "i") { DUR = Math.min(AB.duration, MAX_VIDEO_MIN * 60); $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
-    toast("Sonido cargado", "ok");
-  } catch (x) { AB = null; toast("No pude leer ese audio", "err"); }
-};
-$("aq").onclick = () => { if (!AB) return; AB = null; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
-  if (MODE == "i") { DUR = 3; $("a").value = 0; $("b").value = 3; montarTL(); marcar(); } toast("Sonido quitado"); };
-$("q").onclick = e => { const b = e.target.closest("button"); if (!b) return; calidad = b.dataset.q; [...$("q").children].forEach(x => x.classList.toggle("on", x === b)); };
-$("vel").onclick = e => { const b = e.target.closest("button"); if (!b || ocupado) return; VEL = +b.dataset.v;
-  [...$("vel").children].forEach(x => x.classList.toggle("on", x === b)); if (DUR) marcar(); };
-rango($("vol")); rango($("zm")); rango($("tsz")); setPv(false);
-
-/* dibuja el contenido (zoom, giro, texto y marca de agua) en un lienzo de lado S */
-function pintarEn(c, S) {
-  c.clearRect(0, 0, S, S);
-  const sw = SW(), sh = SH();
-  if (sw) {
-    const r = rot % 180 ? [sh, sw] : [sw, sh], k = S / Math.max(r[0], r[1]) * zoom, f = S / 512, w = sw * k, h = sh * k;
-    c.save(); c.translate(S / 2 + ox * f, S / 2 + oy * f); c.rotate(rot * Math.PI / 180); if (flip) c.scale(-1, 1);
-    c.drawImage(MODE == "v" ? vid : IMG, -w / 2, -h / 2, w, h); c.restore();
-  }
-  if (TXT) {
-    let fs = Math.floor(S / 8 * tsz); c.font = `bold ${fs}px Arial, sans-serif`;
-    const w = c.measureText(TXT).width, mw = S * 0.96; if (w > mw) { fs = Math.floor(fs * mw / w); c.font = `bold ${fs}px Arial, sans-serif`; }
-    c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
-    c.lineWidth = Math.max(3, fs / 7); c.strokeStyle = tcol == "#000000" ? "rgba(255,255,255,.9)" : "rgba(0,0,0,.85)"; c.fillStyle = tcol;
-    const Y = ty * S;
-    c.strokeText(TXT, tx * S, Y); c.fillText(TXT, tx * S, Y);
-  }
-  c.font = `bold ${Math.max(10, Math.floor(S / 28))}px Arial, sans-serif`;
-  c.textAlign = "right"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
-  c.lineWidth = Math.max(2, S / 128); c.strokeStyle = "rgba(0,0,0,.8)"; c.fillStyle = "rgba(255,255,255,.9)";
-  const x = S - Math.max(6, S / 50), y = S - Math.max(5, S / 70);
-  c.strokeText(MARCA, x, y); c.fillText(MARCA, x, y);
-}
-function dibujar() { pintarEn(cx, 512); }
-let arr = null;
-cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy, tx, ty]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
-cv.onpointermove = e => { if (!arr) return; const w = cv.getBoundingClientRect().width, r = 512 / w;
-  if (HE == "txt" && TXT) { tx = Math.max(0, Math.min(1, arr[4] + (e.clientX - arr[0]) / w)); ty = Math.max(0, Math.min(1, arr[5] + (e.clientY - arr[1]) / w)); }
-  else { ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; }
-  dibujar(); };
-cv.onpointerup = () => { arr = null; cv.style.cursor = HE == "txt" ? "move" : "grab"; };
-
-/* audio: el video suena solo por el "grafo" (no por el altavoz) salvo en la vista previa */
-function audioListo() {
-  if (!ac) {
-    ac = new (window.AudioContext || window.webkitAudioContext)();
-    nodo = ac.createMediaElementSource(vid);
-    gv = ac.createGain(); gan = ac.createGain(); gan.gain.value = volumen; nodo.connect(gv); gv.connect(gan);   // gv = sonido original del video
-    dest = ac.createMediaStreamDestination(); gan.connect(dest);
-    analiza = ac.createAnalyser(); analiza.fftSize = 2048; gan.connect(analiza);
-  }
-  return ac.resume();
-}
-const buscar = t => MODE == "i" ? Promise.resolve() : new Promise(r => { vid.addEventListener("seeked", r, { once: true }); vid.currentTime = t; });
-const aBlob = (c, q) => new Promise(r => c.toBlob(r, "image/webp", q));
-const lienzos = {};
-function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas"); c.width = c.height = S; lienzos[S] = c; } return lienzos[S]; }
-
-/* reproduce el tramo (video o imagen + sonido nuevo) y avisa cada cuadro con el tiempo t */
-async function correr(a, b, yo, fn) {
-  await audioListo();
-  const con = $("snd").checked; let src = null;
-  gv.gain.value = (AB || MODE == "i") ? 0 : 1;                   // con sonido nuevo, el original se silencia
-  if (AB && con) { src = ac.createBufferSource(); src.buffer = AB; src.playbackRate.value = VEL; src.connect(gan); }
-  if (MODE == "v") { await buscar(a); vid.playbackRate = VEL; await vid.play(); }
-  const t0 = performance.now();
-  if (src) src.start(0, MODE == "i" ? a : 0);
-  await new Promise(res => {
-    const lim = setTimeout(res, ((b - a) / VEL + 4) * 1000);
-    const al = (_, meta) => {
-      const t = MODE == "i" ? a + (performance.now() - t0) / 1000 * VEL : (meta ? meta.mediaTime : vid.currentTime);
-      if (t >= b || (MODE == "v" && vid.ended) || corte != yo) { clearTimeout(lim); return res(); }
-      fn(t); sig();
-    };
-    const sig = () => MODE == "v" && vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
-    sig();
-  });
-  if (MODE == "v") { vid.pause(); vid.playbackRate = 1; }
-  try { src && src.stop(); } catch (e) {}
-}
-
-/* vista previa */
-$("pv").onclick = async () => {
-  if (ocupado) { if ($("pv").dataset.on) corte++; return; }
-  if (MODE == "i" && !AB) return toast("Primero elige un sonido en Audio", "err");
-  ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1"; $("gen").disabled = true;
-  const ph = $("ph");
-  try {
-    await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
-    ph.style.display = "block";
-    await correr(a, b, yo, t => { dibujar(); ph.style.left = (PAD + t * pps) + "px"; });
-  } finally {
-    try { gan.disconnect(ac.destination); } catch (e) {} ph.style.display = "none";
-    ocupado = false; delete $("pv").dataset.on; setPv(false); $("gen").disabled = !!JOB; seek(a);
-  }
-};
-
-/* ---------- ensamblado de WebP animado ---------- */
-const ascii = (u, i) => String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]);
-function chunk(cc, data) {
-  const o = new Uint8Array(8 + data.length + (data.length & 1));
-  for (let i = 0; i < 4; i++) o[i] = cc.charCodeAt(i);
-  new DataView(o.buffer).setUint32(4, data.length, true); o.set(data, 8); return o;
-}
-const u24 = v => [v & 255, (v >> 8) & 255, (v >> 16) & 255];
-function partesFrame(u) {
-  if (u.length < 20 || ascii(u, 0) !== "RIFF" || ascii(u, 8) !== "WEBP") throw new Error("el navegador no creó un WebP");
-  const dv = new DataView(u.buffer, u.byteOffset, u.byteLength), out = []; let i = 12;
-  while (i + 8 <= u.length) {
-    const f = ascii(u, i), n = dv.getUint32(i + 4, true);
-    if (f === "ALPH" || f === "VP8 " || f === "VP8L") out.push(chunk(f, u.subarray(i + 8, i + 8 + n)));
-    i += 8 + n + (n & 1);
-  }
-  if (!out.length) throw new Error("cuadro WebP sin imagen"); return out;
-}
-function ensamblar(frames, lado) {
-  const vp8x = new Uint8Array(10); vp8x[0] = 0x12; vp8x.set(u24(lado - 1), 4); vp8x.set(u24(lado - 1), 7);
-  const trozos = [chunk("VP8X", vp8x), chunk("ANIM", new Uint8Array(6))];
-  for (const fr of frames) {
-    const ps = partesFrame(fr.u); let tam = 0; for (const p of ps) tam += p.length;
-    const h = new Uint8Array(16 + tam);
-    h.set(u24(0), 0); h.set(u24(0), 3); h.set(u24(lado - 1), 6); h.set(u24(lado - 1), 9);
-    h.set(u24(Math.max(8, Math.min(16777215, Math.round(fr.ms)))), 12); h[15] = 0x02;
-    let o = 16; for (const p of ps) { h.set(p, o); o += p.length; }
-    trozos.push(chunk("ANMF", h));
-  }
-  let total = 4; for (const t of trozos) total += t.length;
-  const r = new Uint8Array(8 + total); r.set([82, 73, 70, 70]); new DataView(r.buffer).setUint32(4, total, true); r.set([87, 69, 66, 80], 8);
-  let o = 12; for (const t of trozos) { r.set(t, o); o += t.length; }
-  return r;
-}
-
-/* ---------- elegir nivel de peso ---------- */
-async function estimar(a, b) {
-  const pos = [0.1, 0.35, 0.6, 0.85].map(p => a + (b - a) * p), suma = PRESETS.map(() => 0);
-  for (const t of pos) {
-    await buscar(t);
-    const bl = await Promise.all(PRESETS.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
-    bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Tu navegador no crea WebP. Abre este link en Chrome."); suma[i] += x.size; });
-  }
-  return PRESETS.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
-}
-
-/* ---------- grabar: toma cuadros y (si hay) el audio ---------- */
-const MIME_AUDIO = () => ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm", "audio/mp4"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
-async function grabar(a, b, [S, fps, q], conAudio, avance) {
-  await audioListo();
-  const c = lienzo(S), c2 = c.getContext("2d"), paso = MODE == "i" ? (b - a) / 2 : VEL / fps, muestras = [], pend = [], buf = new Uint8Array(analiza.fftSize);
-  let rec = null, partes = [], pico = 0, ultimo = -1;
-  if (conAudio) {
-    const mime = MIME_AUDIO();
-    if (mime) { rec = new MediaRecorder(dest.stream, { mimeType: mime, audioBitsPerSecond: 64000 }); rec.ondataavailable = e => e.data.size && partes.push(e.data); rec.start(250); }
-  }
-  const yo = ++corte;
-  await correr(a, b, yo, t => {
-    if (ultimo < 0 || t - ultimo >= paso - 0.004) {
-      pintarEn(c2, S); ultimo = t;
-      pend.push(aBlob(c, q)); muestras.push(t);
-      if (rec) { analiza.getByteTimeDomainData(buf); for (let i = 0; i < buf.length; i++) pico = Math.max(pico, Math.abs(buf[i] - 128)); }
-      avance && avance(Math.min(1, (t - a) / (b - a)));
-      if (muestras.length % 3 == 0) dibujar();
-    }
-  });
-  let audio = null;
-  if (rec) { const fin = new Promise(r => rec.onstop = r); rec.stop(); await fin; if (pico >= 3 && partes.length) audio = new Blob(partes, { type: rec.mimeType }); }
-  if (corte != yo) throw new Error("cancelado");
-  const blobs = await Promise.all(pend);
-  if (blobs.length < 2) throw new Error("no pude tomar suficientes cuadros");
-  if (blobs.some(x => !x || x.type !== "image/webp")) throw new Error("Tu navegador no crea WebP. Abre este link en Chrome.");
-  const frames = [];
-  for (let i = 0; i < blobs.length; i++) {
-    const fin = i + 1 < muestras.length ? muestras[i + 1] : Math.min(b, muestras[i] + paso);
-    frames.push({ u: new Uint8Array(await blobs[i].arrayBuffer()), ms: (fin - muestras[i]) * 1000 / VEL });
-  }
-  return { webp: new Blob([ensamblar(frames, S)], { type: "image/webp" }), audio, cuadros: frames.length };
-}
-
-function empacar(webp, audio) {
-  const h = new Uint8Array(12), dv = new DataView(h.buffer); h.set([0x53, 0x54, 0x4b, 0x32]);
-  dv.setUint32(4, webp.size); dv.setUint32(8, audio ? audio.size : 0);
-  return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });
-}
-
-function prog(p) { jobPct(p * 55); 
-  $("gl").textContent = "Creando…"; }
-
-$("gen").onclick = async () => {
-  if (ocupado) return;
-  if (!EST) return modal(false, "Un momento", "Todavía estoy conectando con Star IA. Espera unos segundos o recarga la página.");
-  if (JOB) return toast("Espera a que termine el envío actual", "err");
-  if (!window.MediaRecorder || SIN_WEBP) return modal(false, "Aquí no se pueden crear stickers", "Este navegador no sabe crearlos. Abre el link en Chrome (puedes copiarlo desde el aviso).");
-  if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
-  const ta = tokAhora();
-  if (ta && ta.n < 1) return modal(false, "Sin tokens ⏳", `Se te acabaron los stickers por ahora. Tu próximo token llega en ${fmtSeg(ta.sig)}. Mientras tanto puedes seguir editando.`);
-  if (!await confirmarPublico()) return;
-  snd("rec");
-  const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
-  ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
-  try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
-  await new Promise(r => setTimeout(r, 500));
-  const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
-  try {
-    prog(0.02);
-    const est = await estimar(a, b);
-    let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = PRESETS.length - 1;
-    if (LENTO) idx = Math.max(idx, 3);
-    let res = null;
-    for (let intento = 0; intento < 3; intento++) {
-      res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75));
-      if (res.webp.size <= TOPE_WEBP || idx >= PRESETS.length - 1) break;
-      idx = Math.min(PRESETS.length - 1, idx + 2);
-      toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
-    }
-    if (res.webp.size > 1000000) throw new Error("el sticker sigue pesando más de 1 MB; baja la calidad o acorta el tramo");
-    prog(0.85);
-    const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
-    const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
-    if (!up.ok) throw new Error("SUBIDA:" + up.status);
-    await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio });
-    prog(1); jobFase("bot"); gastarTokLocal();
-    const kb = Math.round(res.webp.size / 1024);
-    hist("crear", { kb, son: !!res.audio });
-    
-  } catch (e) {
-    jobCerrar();
-    const m = String(e.message || e);
-    if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir el sticker", `El almacén rechazó la subida (código ${m.slice(7)}). Avísale al administrador.`);
-    else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? VENCIDO : "Inténtalo de nuevo. (" + m + ")");
-  } finally { ocupado = false; $("gen").disabled = !!JOB; $("pv").disabled = false; $("atras").disabled = false;
-    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; seek(a);
-    try { if (WL) WL.release(); } catch (e) {} WL = null; }
-};
-
-/* ---------- barra de progreso del sticker ---------- */
-let GRUPO_LINK = "", ULT_FIN = 0;
-const jb = $("jb");
-function jobAjustar() { document.body.classList.toggle("job", !jb.hidden); document.body.style.setProperty("--jh", jb.hidden ? "0px" : (jb.offsetHeight + 16) + "px"); }
-function jobIniciar(o) {
-  if (JOB) clearInterval(JOB.iv);
-  JOB = { ...o, t0: Date.now(), ult: Date.now(), pct: 0, vis: 0, sub: "", fase: o.fase || "bot" };
-  JOB.iv = setInterval(jobPintar, 250);
-  jb.className = ""; jb.hidden = false;
-  jb.innerHTML = '<div class="t"></div><div class="s"></div><div class="bar"><i></i></div><div class="f"><span></span><span></span></div>';
-  $("gen").disabled = true; jobPintar();
-}
-function jobPintar() {
-  if (!JOB) return;
-  JOB.vis += (JOB.pct - JOB.vis) * 0.3; if (JOB.pct - JOB.vis < 0.5) JOB.vis = JOB.pct;
-  const s = Math.round((Date.now() - JOB.t0) / 1000), pct = Math.min(100, Math.round(JOB.vis));
-  const rest = pct >= 8 && pct < 100 ? Math.max(1, Math.round(s * (100 - pct) / pct)) : 0;
-  jb.querySelector(".t").textContent = JOB.tipo === "cat" ? (JOB.fase === "nav" ? "Enviando tu pedido…" : `Mandándote ${JOB.n} sticker${JOB.n > 1 ? "s" : ""} a WhatsApp ✨`) : JOB.fase === "nav" ? "Creando tu sticker ✨" : "Publicando tu sticker en el grupo";
-  jb.querySelector(".s").textContent = JOB.sub || ("Paso " + (JOB.fase === "nav" ? "1" : "2") + " de 2 · " + (JOB.fase === "nav" ? (JOB.tipo === "cat" ? "avisando a Star IA" : "no cierres la página") : "esperando el turno de Star IA"));
-  jb.querySelector(".bar i").style.width = pct + "%";
-  const f = jb.querySelectorAll(".f span"); f[0].textContent = pct + " %"; f[1].textContent = s + " s" + (rest ? " · faltan ~" + rest + " s" : "");
-  jobAjustar();
-}
-function jobPct(p) { if (JOB && JOB.fase === "nav") { JOB.pct = Math.max(JOB.pct, p); jobPintar(); } }
-function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, JOB.tipo === "cat" ? 6 : 55); jobPintar(); }
-function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); }
-function jobFin(k, p) {
-  if (!JOB) return;
-  clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now(); leerTok();
-  $("gen").disabled = !!ocupado;
-  const s = Math.round((Date.now() - j.t0) / 1000);
-  jb.className = k === "ok" ? "ok" : "err"; jb.hidden = false;
-  jb.innerHTML = '<div class="t"></div><div class="s"></div>';
-  jb.querySelector(".t").textContent = k === "ok" ? (j.tipo === "cat" ? "¡Listo! Tus stickers ya están en tu WhatsApp ✨" : "¡Listo! Tu sticker ya está en el grupo ✨")
-    : k === "tarde" ? "Star IA está muy ocupada ahora. Tu pedido sigue en la fila 🕒"
-    : ((p && p.tx) || "Algo falló, inténtalo otra vez.");
-  jb.querySelector(".s").textContent = "Listo en " + s + " s · toca para cerrar";
-  const link = GRUPO_LINK;
-  if (link && k !== "err") { const a = document.createElement("a"); a.className = "btn pri"; a.href = link; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = k === "tarde" ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
-  snd(k === "ok" ? "listo" : "error"); jobAjustar();
-  const marca = jb.dataset.f = String(Date.now());
-  setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 20000);
-}
-jb.onclick = e => { if (!JOB && !e.target.closest("a")) { jb.hidden = true; jobAjustar(); } };
-async function jobPoll() {
-  if (!JOB || JOB.fase !== "bot" || !T) return;
-  try {
-    const p = await fb("GET", "estado/" + T + "/prog");
-    if (p && +p.t === JOB.t) {
-      if (p.ts !== JOB.vts) { JOB.vts = p.ts; JOB.ult = Date.now(); }
-      JOB.sub = p.tx || JOB.sub;
-      if (p.k === "fin") { if (p.link) GRUPO_LINK = p.link; return jobFin("ok", p); }
-      if (p.k === "err") return jobFin("err", p);
-      JOB.pct = Math.max(JOB.pct, p.k === "cola" ? (JOB.tipo === "crear" ? 58 : 5) : (JOB.tipo === "crear" ? 55 + p.p * .45 : p.p));
-      jobPintar();
-    } else if (Date.now() - JOB.ult > 900000) jobFin("tarde");
-  } catch (e) {}
-}
-setInterval(jobPoll, 700);
-
-if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
-
-/* cada 5 s mira los avisos del bot (por ejemplo: «tu sticker ya está en el grupo») */
-let evUlt = null, evBase = false;
-async function sondeo() {
-  if (!T || !EST || document.hidden) return;
-  try {
-    const v = await fb("GET", "estado/" + T + "/ev");
-    if (!evBase) { evBase = true; evUlt = v; return; }
-    if (v && v !== evUlt) {
-      evUlt = v; const k = String(v).split("-")[0], dt = $("dot");
-      dt.classList.remove("pulso"); void dt.offsetWidth; dt.classList.add("pulso");
-      if (JOB || Date.now() - ULT_FIN < 8000) return;   // la barra ya lo cuenta
-      let msg = null;
-      try { const mm = await fb("GET", "estado/" + T + "/msg"); if (mm && String(mm.id) === String(v).split("-")[1]) msg = mm; } catch (e) {}
-      if (msg && msg.tx) { botMsg(msg); snd(k === "ok" ? "listo" : k === "err" ? "error" : "mensaje"); }
-      else if (k === "ok") toast("¡Listo! Ya está en el grupo", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("Star IA recibió tu pedido");
-    }
-  } catch (e) {}
-}
-setInterval(sondeo, 3000);
-
-/* latido de la web */
-async function latidoWeb() {
-  if (!T || !EST || document.hidden) return;
-  try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: Date.now() }); } catch (e) {}
-}
-setInterval(latidoWeb, 30000);
-setTimeout(latidoWeb, 3000);
-
-/* ---------- compatibilidad: navegadores dentro de apps, WebP, celulares lentos ---------- */
-let WL = null;
-const UA = navigator.userAgent, ES_ANDROID = /Android/i.test(UA), ES_IOS = /iPhone|iPad|iPod/i.test(UA);
-const EN_OTRA_APP = !EN_APP && /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\/|Twitter|Messenger|; wv\)/i.test(UA);
-const SIN_WEBP = (() => { try { return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") !== 0; } catch (e) { return true; } })();
-const LENTO = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-if (EN_OTRA_APP) {
-  $("mbp").textContent = ES_IOS
-    ? "Estás dentro de otra app. Para que todo funcione sin errores, toca ⋯ o el ícono de compartir y elige «Abrir en el navegador»."
-    : "Estás dentro de otra app. Para que todo funcione sin errores, ábrelo en Chrome. Si no lo tienes, copia el link y pégalo en cualquier otro navegador.";
-  if (ES_ANDROID) { const h = $("mbch"); h.hidden = false;
-    h.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end"; }
-  $("mbcp").onclick = async e => { e.preventDefault(); const b = $("mbcp");
-    try { await navigator.clipboard.writeText(location.href); }
-    catch (x) { const t = document.createElement("textarea"); t.value = location.href; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (y) {} t.remove(); }
-    b.textContent = "¡Copiado! Pégalo en tu navegador ✅"; };
-  $("mbx").onclick = e => { e.preventDefault(); $("mb").classList.remove("on"); };
-  $("mb").classList.add("on");
-}
-function confirmarPublico() {
-  return new Promise(res => {
-    $("mq").classList.add("on");
-    const fin = ok => { $("mq").classList.remove("on"); res(ok); };
-    $("mqok").onclick = e => { e.preventDefault(); fin(true); };
-    $("mqno").onclick = e => { e.preventDefault(); fin(false); };
-  });
-}
-document.addEventListener("visibilitychange", () => { if (!document.hidden && ocupado && !$("pv").dataset.on) toast("Mantén esta pantalla abierta mientras se crea el sticker", "err"); });
-cargar();
-</script></body></html>
+      celdas[i].style.backgroundImage = `url(${c.toDataURL(
