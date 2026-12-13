@@ -255,16 +255,16 @@ canvas{background:repeating-conic-gradient(#1a0f33 0 25%,#140a28 0 50%) 0 0/18px
 .trt b{color:var(--txt)}
 .tlw{margin:0 10px;overflow-x:auto;overflow-y:hidden;border-radius:14px;background:var(--deep);scrollbar-width:none;touch-action:pan-x;border:1px solid #1d1138}
 .tlw::-webkit-scrollbar{display:none}
-.tli{position:relative;height:72px}
+.tli{position:relative;height:118px}
 .ths{position:absolute;left:var(--PAD);top:12px;height:48px;display:flex;border-radius:9px;overflow:hidden;background:#1a1033}
 .ths div{height:100%;background-size:cover;background-position:center;flex:none}
-.win{position:absolute;top:6px;height:60px;border:3px solid var(--hot);border-radius:12px;box-shadow:0 0 0 100vmax #06020dba;cursor:grab;touch-action:none;z-index:2}
+.win{position:absolute;top:6px;height:60px;border:3px solid var(--hot);border-radius:12px;box-shadow:0 0 0 100vmax #06020dba;clip-path:inset(-6px -100vmax);cursor:grab;touch-action:none;z-index:2}
 .hd{position:absolute;top:-3px;bottom:-3px;width:16px;background:var(--hot);display:grid;place-items:center}
 .hd::before{content:"";width:3px;height:20px;border-radius:2px;background:#fff9}
 .hd::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-14px;right:-14px}
 .hd.l{left:-3px;border-radius:10px 0 0 10px}
 .hd.r{right:-3px;border-radius:0 10px 10px 0}
-.ph{position:absolute;top:2px;height:68px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;display:none;z-index:3;pointer-events:none}
+.ph{position:absolute;top:2px;height:114px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;z-index:4;pointer-events:none}
 .tools{display:flex;gap:6px;overflow-x:auto;padding:10px 10px 4px;scrollbar-width:none}
 .tools::-webkit-scrollbar{display:none}
 .tools button{flex:1 0 62px;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:6px 4px;border-radius:14px;transition:.15s}
@@ -295,6 +295,86 @@ input[type=range]:disabled{opacity:.35}
 .cols{display:flex;gap:9px;flex:1;justify-content:flex-end}
 .cols button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff44;padding:0}
 .cols button.on{border-color:#fff;box-shadow:0 0 0 3px #a35cff88}
+
+/* ============ v16: tema, estilo nuevo, audio y animaciones ============ */
+:root{--track:#2a1a50;--bar:#07030fe8}
+#ed,.banfull,.ban{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--txt:#ece6ff;--mut:#9a8fc4;--track:#2a1a50;--hot:#d35cff;color:var(--txt)}
+:root[data-t=dia]{color-scheme:light;--bg:#f5f2ff;--bg2:#ece6fd;--card:#fff;--card2:#efe9fe;--deep:#fff;--line:#dcd1f8;--txt:#1f123d;--mut:#625687;--hot:#9a2bd6;--acc:#8b42f0;--bad:#c4245a;--ok:#0d7a4f;--warn:#a86a00;--track:#ddd3f7;--bar:#f5f2ffe8}
+.appbar{background:var(--bar)}
+:root[data-t=dia] .brand h1{background-image:linear-gradient(100deg,#2a1260,#8b42f0)}
+:root[data-t=dia] .hero{background:linear-gradient(150deg,#fff,#e9ddff);border-color:var(--line);box-shadow:0 14px 34px #5b35b01f}
+:root[data-t=dia] .hero .foot,:root[data-t=dia] .eyebrow{color:var(--mut)}
+:root[data-t=dia] :is(.st,.meter){background-color:#ffffffb0}
+:root[data-t=dia] .meter{background-color:var(--track)}
+:root[data-t=dia] .qbtn{background:#fff;color:var(--hot);border-color:var(--line)}
+:root[data-t=dia] :is(.sheet,.toast,.bot,#jb,#jb.ok){background:#fff;color:var(--txt)}
+:root[data-t=dia] .boot{background:#f5f2fff7}
+:root[data-t=dia] .sheet-bg{background:#2a126066}
+:root[data-t=dia] .pie{color:var(--mut)}
+:root[data-t=dia] .btn.bad{background:#ffe3ec;color:#a3184a;border-color:#f3b4c8}
+:root[data-t=dia] .aviso{background:#fff0f5;border-color:#f3b4c8}
+:root[data-t=dia] .sheet::before{background:var(--line)}
+:root[data-t=dia] :is(.tkpill,.pfc).sin{color:var(--bad)}
+.sx{color:var(--txt)}.ring{background:conic-gradient(var(--hot) calc(var(--p)*1%),var(--track) 0)}
+.spin{border-color:var(--track);border-top-color:var(--hot)}.sw i,#jb .bar{background:var(--track)}
+button:focus-visible,a:focus-visible,label:focus-within,canvas:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+/* inicio: la tarjeta de tickets es un boleto con talón troquelado */
+.hero{border-radius:22px;padding-bottom:0}.hero::before{display:none}
+.meter{height:10px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--seg,10%) - 3px),#0000 0 var(--seg,10%));mask:repeating-linear-gradient(90deg,#000 0 calc(var(--seg,10%) - 3px),#0000 0 var(--seg,10%))}
+.hero .foot{margin:16px -20px 0;padding:14px 20px;border-top:2px dashed var(--line)}
+.hero .foot::before,.hero .foot::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.hero .foot::before{left:-11px}.hero .foot::after{right:-11px}
+.num b.salto{animation:salto .6s}@keyframes salto{40%{transform:scale(1.35);color:var(--hot)}}
+.pick{grid-template-columns:1fr 1fr}
+.act{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 14px;min-height:176px;background:linear-gradient(165deg,var(--card2),var(--card) 70%)}
+.act:hover{border-color:var(--acc)}
+.act .ic{width:60px;height:60px;border-radius:50% 50% 50% 14px}.act .ic svg{width:30px;height:30px}
+.act .go{display:none}
+.how{position:relative;gap:4px}
+.how::before{content:"";position:absolute;left:16%;right:16%;top:21px;border-top:2px dashed var(--line)}
+.how li{background:none;border:0;padding:0 4px;position:relative}
+.how em{width:44px;height:44px;background:var(--card2);border:1px solid var(--line);margin-bottom:8px}.how em svg{width:21px;height:21px}
+.btn svg{flex:none}
+.sh-h .mi svg{width:24px;height:24px;color:var(--hot)}
+.row2 .ri{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#a35cff22;color:var(--hot)}
+.bz .bi svg{width:19px;height:19px}.bz .bi{color:var(--ok)}.bz.err .bi{color:var(--bad)}
+.empty b svg{width:46px;height:46px;color:var(--hot)}
+.ban .bico svg{width:46px;height:46px;color:var(--bad)}.bfi svg{width:46px;height:46px;color:var(--bad)}
+.tkmini{display:inline-flex;align-items:center;gap:5px}
+.sx svg,#jb .jx svg{width:18px;height:18px}
+.tilin,.ibtn.nuevo>svg{transform-origin:50% 10%;animation:tilin 1.4s ease-in-out 2}
+@keyframes tilin{15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(0)}}
+
+/* animación de tickets */
+.fx{position:fixed;left:50%;top:38%;z-index:200;pointer-events:none;transform:translate(-50%,-50%);width:150px;height:110px;color:#fff;text-align:center}
+.fx i{position:absolute;left:25px;top:0;width:100px;height:62px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--hot));display:grid;place-items:center;box-shadow:0 10px 30px #0006}
+.fx i svg{width:42px;height:42px}
+.fx b{position:absolute;left:0;right:0;bottom:0;font-size:30px;color:var(--hot);text-shadow:0 2px 8px var(--bg);animation:sube 1.6s ease-out forwards}
+.fx.menos i:first-child{clip-path:polygon(0 0,52% 0,44% 100%,0 100%);animation:rotoI 1.4s ease-in forwards}
+.fx.menos i:nth-child(2){clip-path:polygon(52% 0,100% 0,100% 100%,44% 100%);animation:rotoD 1.4s ease-in forwards}
+.fx.mas i{animation:llega 1.5s cubic-bezier(.2,1.5,.4,1) forwards}
+.fx.mas i:nth-child(2){animation-delay:.12s}
+@keyframes rotoI{35%{transform:none;opacity:1}100%{transform:translate(-34px,60px) rotate(-28deg);opacity:0}}
+@keyframes rotoD{35%{transform:none;opacity:1}100%{transform:translate(34px,60px) rotate(28deg);opacity:0}}
+@keyframes llega{0%{transform:translateY(90px) scale(.2) rotate(-40deg);opacity:0}40%,75%{transform:none;opacity:1}100%{transform:translateY(-160px) scale(.3);opacity:0}}
+@keyframes sube{0%{opacity:0;transform:translateY(14px)}25%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-18px)}}
+
+/* pista de audio y zoom */
+.au{position:absolute;left:var(--PAD);top:72px;height:40px;border-radius:9px;background:#160c2d;z-index:3}
+.au>p{position:sticky;left:8px;width:max-content;margin:0;line-height:40px;font-size:11.5px;color:var(--mut);padding:0 8px}
+.clip{position:absolute;top:0;height:40px;border-radius:8px;background:#1d3b4d;border:1.5px solid #3f91b3;overflow:hidden;touch-action:none;cursor:grab}
+.clip canvas{width:100%;height:100%;border-radius:0;background:none;box-shadow:none;pointer-events:none;display:block}
+.clip.sel{border:2px solid #fff;background:#24506a}
+.clip.sel::before,.clip.sel::after{content:"";position:absolute;top:0;bottom:0;width:9px;background:#fff;opacity:.9}
+.clip.sel::before{left:0}.clip.sel::after{right:0}
+.au.off .clip{opacity:.35}
+.zb{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}
+.zb.on{opacity:1}
+.pp .btns .btn{padding:9px 6px;gap:5px;white-space:nowrap;min-width:0}
+#anm{overflow:hidden;text-overflow:ellipsis}
+#aq{flex:0 0 46px}
+@media (max-width:390px){#acut svg,#adel svg{display:none}}
 </style>
 </head><body>
 
@@ -325,6 +405,19 @@ input[type=range]:disabled{opacity:.35}
 <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 7v10" stroke-dasharray="2 2.4"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0114 0"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7C9 7 7 6 7 4.800C7 3 10.500 3 12 7c1.500-4 5-4 5-2.200C17 6 15 7 12 7"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 115 .5c-.5 1.500-2.500 1.500-2.500 3.500M12 17v.01"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 .5l3-3a4 4 0 00-5.700-5.700l-1.500 1.500M14 10a4 4 0 00-6-.5l-3 3a4 4 0 005.700 5.700l1.500-1.500"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500L20 17M8 15.500L20 7"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></symbol>
 </defs></svg>
 
 <!-- ===== Barra superior ===== -->
@@ -336,6 +429,7 @@ input[type=range]:disabled{opacity:.35}
   <div class="acts">
     <button class="ibtn" id="pib" aria-label="Avisos"><svg class="i"><use href="#i-bell"/></svg><i id="pibn" hidden></i></button>
     <button class="ibtn" id="bs" aria-label="Sonidos"></button>
+    <button class="ibtn" id="tema" aria-label="Cambiar entre modo día y noche"></button>
     <button class="pfc" id="pfc" aria-label="Iniciar sesión"></button>
   </div>
 </header>
@@ -359,7 +453,7 @@ input[type=range]:disabled{opacity:.35}
   </section>
 
   <section class="ban" id="ban" hidden>
-    <div class="bico" id="bico">⛔</div>
+    <div class="bico" id="bico"><svg class="i"><use href="#i-ban"/></svg></div>
     <h2 id="bt2">Cuenta suspendida</h2>
     <p id="bsub"></p>
     <div class="bclk" id="bclk">
@@ -384,9 +478,9 @@ input[type=range]:disabled{opacity:.35}
   </div>
 
   <ol class="how">
-    <li><em>1</em><b>Elige</b>video o foto</li>
-    <li><em>2</em><b>Edita</b>tramo y texto</li>
-    <li><em>3</em><b>Publica</b>llega al grupo</li>
+    <li><em><svg class="i"><use href="#i-film"/></svg></em><b>1. Elige</b>video o foto</li>
+    <li><em><svg class="i"><use href="#i-cut"/></svg></em><b>2. Edita</b>tramo, audio y texto</li>
+    <li><em><svg class="i"><use href="#i-magic"/></svg></em><b>3. Publica</b>llega al grupo</li>
   </ol>
   <p class="pie" id="pie"></p>
 </main>
@@ -396,10 +490,10 @@ input[type=range]:disabled{opacity:.35}
   <div class="top">
     <button class="mini" id="atras" aria-label="Cambiar archivo"><svg class="i"><use href="#i-back"/></svg></button>
     <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
-    <button class="tkmini" id="tkmini" aria-label="Mis tickets">🎟️ …</button>
+    <button class="tkmini" id="tkmini" aria-label="Mis tickets"><svg class="i"><use href="#i-ticket"/></svg> …</button>
     <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
   </div>
-  <div class="stage" id="stg"><canvas id="cv" width="512" height="512"></canvas></div>
+  <div class="stage" id="stg"><canvas id="cv" width="512" height="512" tabindex="0" aria-label="Encuadre: arrastra para mover, pellizca o usa + y - para acercar"></canvas><div class="zb" id="zb" aria-live="polite"></div></div>
   <div class="ctl">
     <button class="pvb" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
     <div class="trt"><span id="tr"></span><span id="trd"></span></div>
@@ -407,6 +501,7 @@ input[type=range]:disabled{opacity:.35}
   <div class="tlw" id="tlw"><div class="tli" id="tli">
     <div class="ths" id="ths"></div>
     <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
+    <div class="au" id="au" aria-label="Pista de audio"></div>
     <div class="ph" id="ph"></div>
   </div></div>
   <input type="hidden" id="a" value="0"><input type="hidden" id="b" value="1">
@@ -420,7 +515,7 @@ input[type=range]:disabled{opacity:.35}
   </div>
   <div class="pn">
     <div class="pp" data-t="enc">
-      <div class="rowt"><svg class="i ico"><use href="#i-zoom"/></svg><input type="range" id="zm" min="0.5" max="4" step="0.05" value="1"></div>
+      <div class="hint">Pellizca para acercar y arrastra para mover. Toca dos veces para reiniciar.</div>
       <div class="btns">
         <button class="btn" id="zr"><svg class="i"><use href="#i-reset"/></svg>Encajar</button>
         <button class="btn" id="zl"><svg class="i"><use href="#i-crop"/></svg>Llenar</button>
@@ -438,8 +533,10 @@ input[type=range]:disabled{opacity:.35}
         <svg class="i ico" id="vi"><use href="#i-vol"/></svg>
         <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
       <div class="btns">
-        <label class="btn" style="flex:2"><svg class="i"><use href="#i-note"/></svg><span id="anm">Sonido original</span><input type="file" id="fa" accept="audio/*,video/*" hidden></label>
-        <button class="btn" id="aq" style="flex:1">Quitar</button>
+        <label class="btn" style="flex:2"><svg class="i"><use href="#i-note"/></svg><span id="anm">Cambiar audio</span><input type="file" id="fa" accept="audio/*,video/*" hidden></label>
+        <button class="btn" id="acut"><svg class="i"><use href="#i-cut"/></svg>Cortar</button>
+        <button class="btn" id="adel" aria-label="Borrar el trozo elegido"><svg class="i"><use href="#i-trash"/></svg>Borrar</button>
+        <button class="btn" id="aq" aria-label="Restaurar o quitar el audio"><svg class="i"><use href="#i-reset"/></svg></button>
       </div>
     </div>
     <div class="pp" data-t="vel" hidden>
@@ -460,30 +557,30 @@ input[type=range]:disabled{opacity:.35}
 
 <!-- ===== Hoja: tickets ===== -->
 <div class="sheet-bg" id="mtk"><div class="sheet" role="dialog" aria-label="Tus tickets">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
-  <div class="sh-h"><span class="mi">🎟️</span><div><h2>Tus tickets</h2><p>Cada sticker gasta 1.</p></div></div>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="sh-h"><span class="mi"><svg class="i"><use href="#i-ticket"/></svg></span><div><h2>Tus tickets</h2><p>Cada sticker gasta 1.</p></div></div>
   <div class="ring" id="tkring"><div><span><b id="tkn">–</b><small id="tkm"></small></span></div></div>
   <p class="cap" id="tkc"></p>
-  <button class="btn pri wide" id="tkob" hidden>🎁 Obtener tickets</button>
-  <div class="row2"><span class="ri">👤</span><span class="rt"><b>Sin cuenta</b><small>2 tickets</small></span><span class="ok">✓</span></div>
-  <div class="row2"><span class="ri">🔑</span><span class="rt"><b>WhatsApp vinculado</b><small>+5 tickets</small></span><span id="tkl"></span></div>
-  <div class="row2"><span class="ri">🎵</span><span class="rt"><b>Seguir en TikTok</b><small>+3 tickets</small></span><span id="tkt"></span></div>
+  <button class="btn pri wide" id="tkob" hidden><svg class="i"><use href="#i-gift"/></svg>Obtener tickets</button>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-user"/></svg></span><span class="rt"><b>Sin cuenta</b><small>2 tickets</small></span><span class="ok">✓</span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-key"/></svg></span><span class="rt"><b>WhatsApp vinculado</b><small>+5 tickets</small></span><span id="tkl"></span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-note"/></svg></span><span class="rt"><b>Seguir en TikTok</b><small>+3 tickets</small></span><span id="tkt"></span></div>
   <p class="foot">Se recargan solos con el tiempo.</p>
   <button class="lnk" id="tkq" style="display:block;margin:4px auto 0">¿Por qué hay tickets?</button>
 </div></div>
 
 <!-- ===== Hoja: avisos ===== -->
 <div class="sheet-bg" id="mbz"><div class="sheet" role="dialog" aria-label="Avisos">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
-  <div class="sh-h"><span class="mi">🔔</span><div><h2>Avisos</h2><p>Lo último que pasó.</p></div></div>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="sh-h"><span class="mi"><svg class="i tilin"><use href="#i-bell"/></svg></span><div><h2>Avisos</h2><p>Lo último que pasó.</p></div></div>
   <div id="bzl"></div>
   <button class="btn wide" id="bzc">Borrar todo</button>
 </div></div>
 
 <!-- ===== Hoja: iniciar sesión ===== -->
 <div class="sheet-bg" id="mlg"><div class="sheet" role="dialog" aria-labelledby="lg-t">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
-  <div class="sh-h"><span class="mi">🔗</span><div><h2 id="lg-t">Vincular WhatsApp</h2><p id="lg-s">Opcional. El bot te etiqueta cuando tu sticker llegue al grupo.</p></div></div>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="sh-h"><span class="mi"><svg class="i"><use href="#i-link"/></svg></span><div><h2 id="lg-t">Vincular WhatsApp</h2><p id="lg-s">Opcional. El bot te etiqueta cuando tu sticker llegue al grupo.</p></div></div>
   <div id="lg-pasos">
     <ol class="pasos"><li id="ps1">Copia tu código</li><li id="ps2">Pégalo en el grupo y envíalo</li><li id="ps3">Espera la confirmación</li></ol>
     <textarea class="inp" id="lgcod" rows="3" readonly aria-label="Tu código"></textarea>
@@ -497,14 +594,14 @@ input[type=range]:disabled{opacity:.35}
     <a class="btn pri wide" id="lgok" target="_blank" rel="noopener">Abrir el grupo</a>
   </div>
   <div id="lg-fin" hidden>
-    <p class="cap">Ya estás dentro ✨</p>
+    <p class="cap">Ya estás dentro</p>
     <p class="note">Te etiquetaré cuando tu sticker llegue al grupo.</p>
   </div>
 </div></div>
 
 <!-- ===== Hoja: mi cuenta ===== -->
 <div class="sheet-bg" id="mpf"><div class="sheet" role="dialog" aria-label="Mi cuenta">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
   <div id="pfver">
     <div class="pfh">
       <div class="ava big" id="pfa"></div>
@@ -523,7 +620,7 @@ input[type=range]:disabled{opacity:.35}
     <p class="foot" id="pfv"></p>
   </div>
   <div id="pfconf" hidden style="text-align:center">
-    <div class="dlg"><div class="ico bad">⏻</div><h2>¿Cerrar sesión?</h2>
+    <div class="dlg"><div class="ico bad"><svg class="i"><use href="#i-out"/></svg></div><h2>¿Cerrar sesión?</h2>
     <p>Volverás a ser invitado. Tu cuenta queda guardada y recuperas tus tickets al volver a entrar.</p>
     <p class="note" id="pfce" role="status"></p>
     <div class="bs"><button class="btn pri" id="pfsi">Sí, cerrar sesión</button><button class="btn sec" id="pfno">Volver</button></div></div>
@@ -532,18 +629,18 @@ input[type=range]:disabled{opacity:.35}
 
 <!-- ===== Hoja: por qué hay tickets ===== -->
 <div class="sheet-bg" id="mhq"><div class="sheet" role="dialog" aria-label="Ayuda sobre tickets">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
-  <div class="sh-h"><span class="mi">❓</span><div><h2>¿Por qué hay tickets?</h2><p>Para que Star IA funcione bien.</p></div></div>
-  <div class="row2"><span class="ri">🆓</span><span class="rt"><b>Star IA es gratis</b><small>Y la usan muchas personas a la vez.</small></span></div>
-  <div class="row2"><span class="ri">🛡️</span><span class="rt"><b>Evita saturar el sistema</b><small>Cada sticker gasta 1 ticket.</small></span></div>
-  <div class="row2"><span class="ri">⚖️</span><span class="rt"><b>Espera justa</b><small>Todos esperan parecido.</small></span></div>
-  <div class="row2"><span class="ri">🔄</span><span class="rt"><b>Se recargan solos</b><small>Vincula WhatsApp para tener más.</small></span></div>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="sh-h"><span class="mi"><svg class="i"><use href="#i-help"/></svg></span><div><h2>¿Por qué hay tickets?</h2><p>Para que Star IA funcione bien.</p></div></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-gift"/></svg></span><span class="rt"><b>Star IA es gratis</b><small>Y la usan muchas personas a la vez.</small></span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-shield"/></svg></span><span class="rt"><b>Evita saturar el sistema</b><small>Cada sticker gasta 1 ticket.</small></span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-scale"/></svg></span><span class="rt"><b>Espera justa</b><small>Todos esperan parecido.</small></span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-reset"/></svg></span><span class="rt"><b>Se recargan solos</b><small>Vincula WhatsApp para tener más.</small></span></div>
   <button class="btn pri wide" id="hqok">Entendido</button>
 </div></div>
 
 <!-- ===== Hoja: volver a entrar ===== -->
 <div class="sheet-bg" id="mre"><div class="sheet" role="dialog" aria-label="Volver a entrar">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
   <div class="dlg">
     <div class="reav"><div class="ava big" id="rea"></div></div>
     <h2 id="ren" style="margin-top:12px"></h2>
@@ -556,7 +653,7 @@ input[type=range]:disabled{opacity:.35}
 
 <!-- ===== Aviso general ===== -->
 <div class="sheet-bg" id="dg"><div class="sheet dlg" role="dialog" aria-modal="true">
-  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <button class="sx" data-x aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
   <div class="ico" id="dg-i"></div>
   <h2 id="dg-t"></h2>
   <p id="dg-p"></p>
@@ -566,7 +663,7 @@ input[type=range]:disabled{opacity:.35}
 <!-- ===== Suspensión permanente: pantalla completa, sin salida ===== -->
 <div class="banfull" id="banfull" hidden>
   <div class="bfin">
-    <div class="bfi">⛔</div>
+    <div class="bfi"><svg class="i"><use href="#i-ban"/></svg></div>
     <h1>Cuenta suspendida</h1>
     <p>Tu acceso a Star IA fue bloqueado de forma permanente.</p>
     <p class="bfm" id="bfm" hidden></p>
@@ -581,7 +678,7 @@ input[type=range]:disabled{opacity:.35}
 <div class="boot on" id="boot">
   <span class="lgo"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span>
   <h2 id="bt">Conectando…</h2>
-  <p class="mut" id="bp">Un momento ✨</p>
+  <p class="mut" id="bp">Un momento</p>
   <div class="spin"></div>
 </div>
 
@@ -590,7 +687,7 @@ input[type=range]:disabled{opacity:.35}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "15.2";
+const VERSION = "16.0";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -662,6 +759,14 @@ $("pfs").onchange = () => cambiarSnd($("pfs").checked);
 window.setSonido = on => { SON = !!on; pintarSnd(); };   // lo usa la app nativa
 window.irTab = () => {};                                  // compatibilidad con la app nativa
 pintarSnd();
+function pintarTema(t) {
+  document.documentElement.dataset.t = t; $("tema").innerHTML = ic(t === "dia" ? "moon" : "sun");
+  $("tema").title = t === "dia" ? "Cambiar a modo noche" : "Cambiar a modo día";
+  document.querySelector('meta[name="theme-color"]').content = t === "dia" ? "#f5f2ff" : "#07030f";
+}
+pintarTema(ls.get("tema") === "dia" ? "dia" : "noche");
+$("tema").onclick = () => { const t = document.documentElement.dataset.t === "dia" ? "noche" : "dia"; ls.set("tema", t); pintarTema(t); snd("toque"); };
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (abierto("dg")) cerrarDlg(); else document.querySelectorAll(".sheet-bg.on").forEach(x => x.classList.remove("on")); });
 
 /* ============================== AVISOS Y PANELES ============================== */
 function aviso(t) {
@@ -712,7 +817,7 @@ const modal = (ok, titulo, texto) => dialogo({ k: ok ? "ok" : "bad", ico: ic(ok 
 function confirmarPublico() {
   return new Promise(res => {
     let hecho = false; const fin = v => { if (!hecho) { hecho = true; res(v); } };
-    dialogo({ k: "", ico: "🌍", titulo: "Tu sticker será público", texto: "Se publica en el grupo de Star IA y queda en el almacén para todos.",
+    dialogo({ k: "", ico: ic("globe"), titulo: "Tu sticker será público", texto: "Se publica en el grupo de Star IA y queda en el almacén para todos.",
       botones: [{ t: "Publicar", pri: 1, fn: () => fin(true) }, { t: "Ahora no", sec: 1, fn: () => fin(false) }], alCerrar: () => fin(false) });
   });
 }
@@ -720,16 +825,18 @@ function confirmarPublico() {
 /* ---------- buzón de avisos ---------- */
 const bzGet = () => jget("pi_buzon", []);
 function bzAdd(t, k) { ls.set("pi_buzon", JSON.stringify([{ t: String(t), k, f: Date.now() }].concat(bzGet()).slice(0, 20))); bzMarca(); if (abierto("mbz")) bzPintar(); }
+let bzN = 0;
 function bzMarca() {
   const visto = +ls.get("pi_visto") || 0, n = bzGet().filter(a => a.f > visto).length;
+  if (n > bzN) { const c = $("pib").classList; c.remove("nuevo"); void $("pib").offsetWidth; c.add("nuevo"); } bzN = n;
   $("pibn").hidden = !n; $("pibn").textContent = n > 9 ? "9+" : n;
 }
 function bzPintar() {
   const c = $("bzl"), av = bzGet(); c.innerHTML = ""; $("bzc").hidden = !av.length;
-  if (!av.length) { c.innerHTML = '<div class="empty"><b>🔔</b>Todo tranquilo.<br>Aquí verás tus avisos.</div>'; return; }
+  if (!av.length) { c.innerHTML = '<div class="empty"><b>' + ic("bell", "tilin") + '</b>Todo tranquilo.<br>Aquí verás tus avisos.</div>'; return; }
   av.forEach(a => {
     const d = document.createElement("div"); d.className = "bz" + (a.k === "err" ? " err" : "");
-    const i = document.createElement("span"); i.className = "bi"; i.textContent = a.k === "err" ? "⚠️" : "✅";
+    const i = document.createElement("span"); i.className = "bi"; i.innerHTML = ic(a.k === "err" ? "warn" : "check");
     const x = document.createElement("div"); x.textContent = a.t;
     const s = document.createElement("small"); s.textContent = hace(a.f); x.appendChild(s);
     d.append(i, x); c.appendChild(d);
@@ -794,7 +901,7 @@ function banTick() {
   document.querySelector(".pick").classList.toggle("lock", on); document.querySelector(".how").classList.toggle("lock", on);
   if (!on) return;
   const tmp = !BAN.perm && BAN.hasta > 0;
-  $("bico").textContent = BAN.perm ? "⛔" : "⏳";
+  $("bico").innerHTML = ic(BAN.perm ? "ban" : "clock");
   $("bt2").textContent = BAN.perm ? "Cuenta suspendida" : "Suspensión temporal";
   $("bsub").textContent = BAN.perm ? "Tu acceso fue bloqueado de forma permanente." : tmp ? "Volverás a crear stickers en:" : "Tu acceso está en pausa por ahora.";
   $("bclk").hidden = !tmp;
@@ -854,26 +961,36 @@ function tkInfo() {
 }
 function tkCaption(t) {
   if (t.n === null) return "Cargando…";
-  if (t.s === 0) return "🎁 ¡Tu recarga está lista!";
-  if (t.s > 0) return "⏳ Próximo ticket en " + fmtT(t.s);
+  if (t.s === 0) return "¡Tu recarga está lista!";
+  if (t.s > 0) return "Próximo ticket en " + fmtT(t.s);
   return t.n >= t.mx ? "Tienes todos tus tickets" : "Se recargan con el tiempo";
 }
 let obtHasta = 0, segHasta = 0, PEDIDO_OB = 0;
+let tkAntes = null;
+function ticketFx(d) {
+  const e = document.createElement("div"); e.className = "fx " + (d < 0 ? "menos" : "mas"); e.setAttribute("aria-hidden", "true");
+  const t = "<i>" + ic("ticket") + "</i>"; e.innerHTML = t + t + "<b>" + (d < 0 ? "−" + -d : "+" + d) + " ticket" + (Math.abs(d) > 1 ? "s" : "") + "</b>";
+  document.body.appendChild(e); setTimeout(() => e.remove(), 1700);
+  const n = $("hn"); n.classList.remove("salto"); void n.offsetWidth; n.classList.add("salto");
+  if (d > 0) snd("mensaje");
+}
 function refrescar() {
   banTick();
   const t = tkInfo(), sin = t.n !== null && t.n < 1;
   /* barra, inicio y editor */
-  $("tkmini").textContent = "🎟️ " + (t.n === null ? "…" : t.n + "/" + t.mx); $("tkmini").classList.toggle("sin", sin);
+  $("tkmini").innerHTML = ic("ticket") + (t.n === null ? "…" : t.n + "/" + t.mx); $("tkmini").classList.toggle("sin", sin);
   $("hn").textContent = t.n === null ? "–" : t.n; $("hm").textContent = t.n === null ? "" : "de " + t.mx;
   $("hbar").style.width = (t.mx ? Math.min(100, t.n / t.mx * 100) : 0) + "%";
   $("hero").classList.toggle("sin", sin);
+  $("hbar").parentNode.style.setProperty("--seg", (100 / Math.max(1, Math.min(20, t.mx || 10))) + "%");
+  if (t.n !== null) { if (tkAntes !== null && t.n !== tkAntes) ticketFx(t.n - tkAntes); tkAntes = t.n; }
   $("hcap").textContent = sin && t.s > 0 ? "Sin tickets · recarga en " + fmtT(t.s) : tkCaption(t);
   /* hoja de tickets */
   if (abierto("mtk")) {
     $("tkn").textContent = t.n === null ? "–" : t.n; $("tkm").textContent = t.n === null ? "" : "de " + t.mx;
     $("tkring").style.setProperty("--p", t.mx ? Math.min(100, t.n / t.mx * 100) : 0);
     $("tkc").textContent = tkCaption(t);
-    $("tkob").hidden = t.s !== 0; $("tkob").disabled = Date.now() < obtHasta; $("tkob").textContent = Date.now() < obtHasta ? "Obteniendo…" : "🎁 Obtener tickets";
+    $("tkob").hidden = t.s !== 0; $("tkob").disabled = Date.now() < obtHasta; $("tkob").innerHTML = ic("gift") + (Date.now() < obtHasta ? "Obteniendo…" : "Obtener tickets");
     const l = $("tkl"); l.innerHTML = "";
     if (WA) l.innerHTML = '<span class="ok">✓</span>'; else { const b = document.createElement("button"); b.className = "btn pri"; b.textContent = "Vincular"; b.onclick = () => { cerrarS("mtk"); lgAbrir(); }; l.appendChild(b); }
     const q = $("tkt"); q.innerHTML = "";
@@ -899,7 +1016,7 @@ setInterval(refrescar, 1000);
 
 function tkIntro() {
   if (ls.get("tkintro5")) return; ls.set("tkintro5", "1");
-  dialogo({ k: "", ico: "✨", titulo: "Bienvenido a Star IA", texto: "Cada sticker gasta 1 ticket 🎟️ y se recargan con el tiempo. Iniciar sesión es opcional: sirve para que el bot te etiquete." });
+  dialogo({ k: "", ico: ic("magic"), titulo: "Bienvenido a Star IA", texto: "Cada sticker gasta 1 ticket y se recargan con el tiempo. Iniciar sesión es opcional: sirve para que el bot te etiquete." });
 }
 
 /* ============================== SINCRONIZACIÓN CON EL BOT ============================== */
@@ -919,7 +1036,7 @@ async function sync() {
       vivo = e.vivo;
     }
     const n = e.nota;
-    if (n && String(n.id) !== ls.get("pi_nota")) { ls.set("pi_nota", String(n.id)); bzAdd(n.tx, "err"); dialogo({ ico: "🔔", titulo: "Aviso", texto: n.tx }); }
+    if (n && String(n.id) !== ls.get("pi_nota")) { ls.set("pi_nota", String(n.id)); bzAdd(n.tx, "err"); dialogo({ ico: ic("bell", "tilin"), titulo: "Aviso", texto: n.tx }); }
     const v = e.ev;
     if (!evBase) { evBase = true; evUlt = v; }
     else if (v && v !== evUlt) {
@@ -996,8 +1113,8 @@ function lgEstado() {
   if (!hay) $("lge").textContent = "No pude preparar tu código. Revisa tu conexión.";
   else if (!GLINK) $("lge").textContent = "El grupo aún no está listo. Reintenta en un momento.";
   else if (LG.enviado) $("lge").textContent = Date.now() - LG.enviado > 60000
-    ? "⏳ Aún no llega. Revisa que lo enviaste en el grupo."
-    : "⏳ Esperando al bot…";
+    ? "Aún no llega. Revisa que lo enviaste en el grupo."
+    : "Esperando al bot…";
   else $("lge").textContent = "Toca el botón: copio el texto y abro el grupo.";
   lgPaso(LG.enviado ? 3 : 1);
 }
@@ -1041,10 +1158,10 @@ $("lgir").onclick = async () => {
   if (!LG.cod || !GLINK) return lgCodigo();
   const ok = await copiar($("lgcod").value);
   if (!ok) { $("lge").textContent = "No pude copiar. Mantén presionado el texto y cópialo."; return; }
-  $("lgok").href = GLINK; lgVista("aviso"); toast("Texto copiado ✅");
+  $("lgok").href = GLINK; lgVista("aviso"); toast("Texto copiado");
 };
 $("lgok").onclick = () => { LG.enviado = Date.now(); lgVista("pasos"); lgEstado(); };
-$("lgcp").onclick = async () => { toast(await copiar($("lgcod").value) ? "Texto copiado ✅" : "Mantén presionado el texto para copiarlo"); };
+$("lgcp").onclick = async () => { toast(await copiar($("lgcod").value) ? "Texto copiado" : "Mantén presionado el texto para copiarlo"); };
 /* ---- mi cuenta ---- */
 function pfTokens() {
   const t = tkInfo();
@@ -1059,7 +1176,7 @@ function pfPintar() {
   $("pfs").checked = SON;
   const desde = +ls.get("desde") || 0, h = jget("hist", []).filter(x => x.k === "crear" && x.t >= desde);
   $("pfsn").textContent = h.length;
-  $("pfsl").textContent = h.length ? h.slice(0, 3).map(x => "✨ " + hace(x.t) + " · " + x.kb + " KB").join("\n") : "Aún no creaste ninguno";
+  $("pfsl").textContent = h.length ? h.slice(0, 3).map(x => hace(x.t) + " · " + x.kb + " KB").join("\n") : "Aún no creaste ninguno";
   pfTokens();
 }
 function pfAbrir() { $("pfver").hidden = false; $("pfconf").hidden = true; pfPintar(); abrirS("mpf"); }
@@ -1116,7 +1233,7 @@ const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("vide
 vid.playsInline = true; vid.preload = "auto";
 let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gv = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
 let calidad = "media", volumen = 1, foco = "a", pps = 30, tkn = 0, VEL = 1, TXT = "";
-let MODE = "v", IMG = null, DUR = 0, AB = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc", ULTW = 0;
+let MODE = "v", IMG = null, DUR = 0, AUD = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc", ULTW = 0;
 const PAD = 18, maxT = () => MAX_SEG * VEL, minT = () => Math.min(1, DUR || 1);
 const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH = () => MODE == "v" ? vid.videoHeight : IMG ? IMG.naturalHeight : 0;
 
@@ -1141,17 +1258,17 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 
 /* ---------- abrir video o imagen ---------- */
 function abrir(d) {
-  DUR = d; AB = null; ULTW = 0; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
-  $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0; $("zm").value = 1; rango($("zm"));
+  DUR = d; AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
+  $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
   $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); montarTL(); marcar(); seek(0); dibujar();
-  if (MODE == "i") herr("aud");
+  if (MODE == "i") herr("aud"); else cargarOriginal();
 }
 function cerrarEditor() { $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
 $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
   if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(f); MODE = "v"; vid.src = url;
+  url = URL.createObjectURL(f); MODE = "v"; VFILE = f; vid.src = url;
 };
 vid.onloadedmetadata = () => {
   if (MODE != "v") return;
@@ -1168,7 +1285,13 @@ $("fi").onchange = e => {
   im.onerror = () => modal(false, "Imagen no válida", "Elige otra imagen (JPG, PNG o WebP).");
   im.src = URL.createObjectURL(f);
 };
-$("atras").onclick = () => { if (ocupado) return; cerrarEditor(); };
+$("atras").onclick = () => {
+  if (ocupado) return;
+  if (!sucio) return cerrarEditor();
+  dialogo({ ico: ic("warn"), titulo: "¿Salir del editor?", texto: "Perderás los cambios de este sticker.",
+    botones: [{ t: "Seguir editando", pri: 1 }, { t: "Salir", fn: () => cerrarEditor() }] });
+};
+$("ed").addEventListener("pointerdown", e => { if (e.target.closest("#cv,.pn,#tlw")) sucio = true; }, true);
 
 /* ---------- línea de tiempo con miniaturas ---------- */
 function montarTL(conservar) {
@@ -1186,6 +1309,7 @@ function montarTL(conservar) {
       k = Math.max(64 / IMG.naturalWidth, 48 / IMG.naturalHeight), w = IMG.naturalWidth * k, h = IMG.naturalHeight * k;
     g.drawImage(IMG, (64 - w) / 2, (48 - h) / 2, w, h); const u = `url(${c.toDataURL("image/jpeg", .6)})`; celdas.forEach(x => x.style.backgroundImage = u);
   } else miniaturas(celdas, tw, ++tkn);
+  pintarAudio();
 }
 async function miniaturas(celdas, tw, id) {
   const tv = document.createElement("video"); tv.muted = true; tv.playsInline = true; tv.preload = "auto"; tv.src = url;
@@ -1209,6 +1333,7 @@ function marcar() {
   if (b - a < ml) { if (foco === "a") a = b - ml; else b = a + ml; }
   a = Math.max(0, a); b = Math.min(d, b); if (b - a < ml) a = Math.max(0, b - ml);
   $("a").value = a; $("b").value = b;
+  ponerCursor(CUR);
   $("tr").innerHTML = `<b>${a.toFixed(1)} s</b> → <b>${b.toFixed(1)} s</b>`;
   $("trd").textContent = `dura ${((b - a) / VEL).toFixed(1)} s`;
   $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s de " + MAX_SEG;
@@ -1224,7 +1349,7 @@ function marcar() {
     else if (m.modo === "r") { foco = "b"; b = Math.max(Math.min(m.b + dt, d, m.a + mt), m.a + ml); }
     else { foco = "m"; const len = m.b - m.a; a = Math.max(0, Math.min(m.a + dt, d - len)); b = a + len; }
     $("a").value = a; $("b").value = b; const [x, y] = marcar();
-    if (!ocupado) seek(m.modo === "r" ? Math.max(x, y - 0.05) : x);
+    if (!ocupado) { CUR = m.modo === "r" ? Math.max(x, y - 0.05) : x; ponerCursor(CUR); seek(CUR); }
   }
   function auto() {
     if (!m) return;
@@ -1241,15 +1366,17 @@ function marcar() {
   w.onpointermove = e => { if (!m) return; m.cx = e.clientX; aplicar(); };
   w.onpointerup = w.onpointercancel = soltar;
   w.onlostpointercapture = soltar;
-  $("tli").onpointerdown = e => { if (ocupado || e.target.closest("#win")) return;
-    const r = $("tli").getBoundingClientRect(); seek(Math.max(0, Math.min(DUR, (e.clientX - r.left - PAD) / pps))); };
+  $("tli").onpointerdown = e => { if (ocupado || e.target.closest("#win,#au")) return;
+    const r = $("tli").getBoundingClientRect(); CUR = Math.max(0, Math.min(DUR, (e.clientX - r.left - PAD) / pps)); ponerCursor(CUR); seek(CUR); };
 })();
 
 /* ---------- herramientas ---------- */
-$("zm").oninput = e => { zoom = +e.target.value; rango(e.target); dibujar(); };
-$("zr").onclick = () => { zoom = 1; ox = oy = 0; $("zm").value = 1; rango($("zm")); dibujar(); };
+let zbT = null;
+function avisoZoom(t) { const z = $("zb"); z.textContent = t || Math.round(zoom * 100) + " %"; z.classList.add("on"); clearTimeout(zbT); zbT = setTimeout(() => z.classList.remove("on"), 900); }
+function encajar() { zoom = 1; ox = oy = 0; dibujar(); avisoZoom("Encajado"); }
+$("zr").onclick = encajar;
 $("zl").onclick = () => { const w = SW(), h = SH(); if (!w) return; const r = rot % 180 ? [h, w] : [w, h];
-  zoom = Math.min(4, Math.max(r[0], r[1]) / Math.min(r[0], r[1])); ox = oy = 0; $("zm").value = zoom; rango($("zm")); dibujar(); };
+  zoom = Math.min(4, Math.max(r[0], r[1]) / Math.min(r[0], r[1])); ox = oy = 0; dibujar(); avisoZoom(); };
 $("zf").onclick = () => { flip = !flip; dibujar(); };
 $("zg").onclick = () => { rot = (rot + 90) % 360; dibujar(); };
 $("txt").oninput = e => { TXT = e.target.value.trim(); dibujar(); };
@@ -1261,23 +1388,117 @@ for (const c of ["#ffffff", "#ffe14d", "#ff5cb8", "#4dd8ff", "#7dff6a", "#000000
 $("vol").oninput = e => { volumen = +e.target.value / 100; rango(e.target); $("vv").textContent = e.target.value + " %"; if (gan) gan.gain.value = volumen;
   $("vi").innerHTML = `<use href="#i-${volumen == 0 ? "mute" : "vol"}"/>`; };
 $("snd").onchange = () => { $("vol").disabled = !$("snd").checked; $("vi").innerHTML = `<use href="#i-${$("snd").checked && volumen > 0 ? "vol" : "mute"}"/>`; };
+/* ---------- pista de audio: mover, recortar, cortar y borrar ---------- */
+let VFILE = null, ORIG = null, SEL = -1, CUR = 0, audioIdx = 0, sucio = false, cargandoAud = false;
+const nuevoAud = (buf, at, nuevo, name) => ({ buf, nuevo, name, editado: false, clips: [{ s: 0, e: buf.duration, at }] });
+const propio = () => !!AUD && (AUD.nuevo || AUD.editado);
+const hayNuevo = () => !!AUD && AUD.nuevo;
+function ponerCursor(t) { $("ph").style.left = (PAD + Math.max(0, Math.min(DUR, t)) * pps) + "px"; }
+async function cargarOriginal() {
+  const id = ++audioIdx; cargandoAud = !!VFILE && VFILE.size <= 80 * 1048576; pintarAudio();
+  if (!cargandoAud) return;
+  try {
+    const off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100), datos = await VFILE.arrayBuffer();
+    const buf = await new Promise((ok, no) => off.decodeAudioData(datos, ok, no));
+    if (id !== audioIdx) return;
+    ORIG = buf; if (!AUD) AUD = nuevoAud(buf, 0, false);
+  } catch (e) {}
+  if (id === audioIdx) { cargandoAud = false; pintarAudio(); }
+}
+function pintarAudio() {
+  const p = $("au"); p.innerHTML = ""; p.style.width = (DUR * pps) + "px"; p.classList.toggle("off", !$("snd").checked);
+  $("anm").textContent = hayNuevo() ? AUD.name : MODE == "i" ? "Elegir sonido" : "Cambiar audio";
+  $("adel").disabled = !AUD || SEL < 0; $("acut").disabled = !AUD; $("aq").disabled = !propio();
+  $("aq").title = AUD && AUD.editado ? "Deshacer cortes" : "Quitar el sonido nuevo";
+  if (!AUD || !AUD.clips.length) {
+    const t = document.createElement("p");
+    t.textContent = AUD ? "Audio borrado" : MODE == "i" ? "Elige un sonido en Audio" : cargandoAud ? "Cargando audio…" : "No se puede editar el audio de este video";
+    p.appendChild(t); return;
+  }
+  const datos = AUD.buf.getChannelData(0), sr = AUD.buf.sampleRate;
+  if (!AUD.buf.pico) { let p = 0.02; for (let n = 0; n < datos.length; n += 97) p = Math.max(p, Math.abs(datos[n])); AUD.buf.pico = p; }
+  AUD.clips.forEach((c, i) => {
+    const largo = Math.min(c.e - c.s, DUR - c.at); if (largo <= 0) return;
+    const d = document.createElement("div"); d.className = "clip" + (i === SEL ? " sel" : ""); d.dataset.i = i;
+    d.style.left = (c.at * pps) + "px"; d.style.width = (largo * pps) + "px";
+    const k = document.createElement("canvas"), W = Math.max(2, Math.min(1600, Math.round(largo * pps))); k.width = W; k.height = 40;
+    const g = k.getContext("2d"); g.fillStyle = "#8fe3ff";
+    for (let x = 0; x < W; x += 3) {
+      const de = Math.floor((c.s + x / W * largo) * sr), a = Math.min(datos.length, Math.floor((c.s + (x + 3) / W * largo) * sr)), paso = Math.max(1, Math.floor((a - de) / 60));
+      let m = 0; for (let n = de; n < a; n += paso) m = Math.max(m, Math.abs(datos[n]));
+      const h = Math.max(2, Math.min(34, m / AUD.buf.pico * 34)); g.fillRect(x, 20 - h / 2, 2, h);
+    }
+    d.appendChild(k); p.appendChild(d);
+  });
+}
+(() => {
+  const p = $("au"); let m = null;
+  p.onpointerdown = e => {
+    if (ocupado || !AUD) return; e.stopPropagation();
+    const t = Math.max(0, Math.min(DUR, (e.clientX - p.getBoundingClientRect().left) / pps)), d = e.target.closest(".clip");
+    CUR = t; ponerCursor(t); seek(t);
+    if (!d) { SEL = -1; pintarAudio(); return; }
+    const r = d.getBoundingClientRect(), borde = Math.min(22, r.width / 3), i = +d.dataset.i, c = AUD.clips[i];
+    SEL = i; pintarAudio();
+    m = { x: e.clientX, c, o: { ...c }, modo: e.clientX - r.left < borde ? "l" : r.right - e.clientX < borde ? "r" : "m", movio: false };
+    p.setPointerCapture(e.pointerId); e.preventDefault();
+  };
+  p.onpointermove = e => {
+    if (!m || (!m.movio && Math.abs(e.clientX - m.x) < 5)) return;
+    m.movio = true; AUD.editado = true;
+    const { c, o } = m, dt = (e.clientX - m.x) / pps, otros = AUD.clips.filter(x => x !== c);
+    const antes = Math.max(0, ...otros.filter(x => x.at < o.at).map(x => x.at + x.e - x.s));
+    const sig = Math.min(Infinity, ...otros.filter(x => x.at > o.at).map(x => x.at));
+    const largo = o.e - o.s;
+    if (m.modo === "m") {
+      const tope = sig < Infinity ? sig - largo : DUR - 0.2;
+      let at = Math.max(antes, Math.min(o.at + dt, tope));
+      for (const g of [0, +$("a").value, antes]) if (g >= antes && g <= tope && Math.abs(at - g) * pps < 8) at = g;
+      c.at = at;
+    } else if (m.modo === "l") {
+      const k = Math.min(Math.max(dt, -o.s, antes - o.at), Math.min(largo, DUR - o.at) - 0.2);
+      c.s = o.s + k; c.at = o.at + k;
+    } else {
+      const fin = Math.min(o.at + largo, DUR), tope = Math.min(o.at + AUD.buf.duration - o.s, DUR, sig);
+      c.e = o.s + Math.max(0.2, Math.min(fin + dt, tope) - o.at);
+    }
+    pintarAudio();
+  };
+  p.onpointerup = p.onpointercancel = p.onlostpointercapture = () => { m = null; };
+})();
+$("acut").onclick = () => {
+  if (!AUD || ocupado) return;
+  const i = AUD.clips.findIndex(c => CUR > c.at + 0.1 && CUR < c.at + (c.e - c.s) - 0.1);
+  if (i < 0) return toast("Toca el audio en el punto donde quieres cortar");
+  const c = AUD.clips[i], en = c.s + (CUR - c.at);
+  AUD.clips.splice(i, 1, { s: c.s, e: en, at: c.at }, { s: en, e: c.e, at: CUR }); AUD.editado = true; SEL = i + 1; pintarAudio(); snd("toque");
+};
+$("adel").onclick = () => { if (!AUD || SEL < 0 || ocupado) return; AUD.clips.splice(SEL, 1); AUD.editado = true; SEL = -1; pintarAudio(); toast("Trozo borrado. El botón de restaurar lo recupera."); };
+$("vol").oninput = e => { volumen = +e.target.value / 100; rango(e.target); $("vv").textContent = e.target.value + " %"; if (gan) gan.gain.value = volumen;
+  $("vi").innerHTML = `<use href="#i-${volumen == 0 ? "mute" : "vol"}"/>`; };
+$("snd").onchange = () => { $("vol").disabled = !$("snd").checked; $("vi").innerHTML = `<use href="#i-${$("snd").checked && volumen > 0 ? "vol" : "mute"}"/>`; $("au").classList.toggle("off", !$("snd").checked); };
 /* sonido nuevo: reemplaza el original del video, o es el sonido de la imagen */
 $("fa").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {
-    await audioListo(); AB = await ac.decodeAudioData(await f.arrayBuffer());
-    $("anm").textContent = f.name.slice(0, 20) + " · " + AB.duration.toFixed(1) + " s";
-    $("snd").checked = true; $("snd").onchange();
-    if (MODE == "i") { DUR = Math.min(AB.duration, MAX_VIDEO_MIN * 60); $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
-    toast("Sonido cargado", "ok");
-  } catch (x) { AB = null; toast("No pude leer ese audio", "err"); }
+    await audioListo(); const buf = await ac.decodeAudioData(await f.arrayBuffer());
+    sucio = true; SEL = 0; $("snd").checked = true; $("snd").onchange();
+    if (MODE == "i") { DUR = Math.min(buf.duration, MAX_VIDEO_MIN * 60); AUD = nuevoAud(buf, 0, true, f.name); CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
+    else { AUD = nuevoAud(buf, +$("a").value, true, f.name); pintarAudio(); }
+    toast("Sonido cargado. Arrástralo en la pista para calzarlo con la imagen.", "ok");
+  } catch (x) { toast("No pude leer ese audio", "err"); }
 };
-$("aq").onclick = () => { if (!AB) return; AB = null; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
-  if (MODE == "i") { DUR = 3; $("a").value = 0; $("b").value = 3; montarTL(); marcar(); } toast("Sonido quitado"); };
+$("aq").onclick = () => {
+  if (!propio() || ocupado) return; SEL = -1;
+  if (MODE == "i") { if (AUD.editado) AUD = nuevoAud(AUD.buf, 0, true, AUD.name); else { AUD = null; DUR = 3; CUR = 0; $("a").value = 0; $("b").value = 3; montarTL(); marcar(); return toast("Sonido quitado"); } }
+  else if (AUD.editado) AUD = nuevoAud(AUD.buf, AUD.nuevo ? +$("a").value : 0, AUD.nuevo, AUD.name);
+  else AUD = ORIG ? nuevoAud(ORIG, 0, false) : null;
+  pintarAudio(); toast("Audio restaurado");
+};
 $("q").onclick = e => { const b = e.target.closest("button"); if (!b) return; calidad = b.dataset.q; [...$("q").children].forEach(x => x.classList.toggle("on", x === b)); };
 $("vel").onclick = e => { const b = e.target.closest("button"); if (!b || ocupado) return; VEL = +b.dataset.v;
   [...$("vel").children].forEach(x => x.classList.toggle("on", x === b)); if (DUR) marcar(); };
-rango($("vol")); rango($("zm")); rango($("tsz")); setPv(false);
+rango($("vol")); rango($("tsz")); setPv(false);
 
 /* dibuja el contenido (zoom, giro, texto y marca de agua) en un lienzo de lado S */
 function pintarEn(c, S) {
@@ -1303,13 +1524,44 @@ function pintarEn(c, S) {
   c.strokeText(MARCA, x, y); c.fillText(MARCA, x, y);
 }
 function dibujar() { pintarEn(cx, 512); }
-let arr = null;
-cv.onpointerdown = e => { arr = [e.clientX, e.clientY, ox, oy, tx, ty]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
-cv.onpointermove = e => { if (!arr) return; const w = cv.getBoundingClientRect().width, r = 512 / w;
-  if (HE == "txt" && TXT) { tx = Math.max(0, Math.min(1, arr[4] + (e.clientX - arr[0]) / w)); ty = Math.max(0, Math.min(1, arr[5] + (e.clientY - arr[1]) / w)); }
-  else { ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; }
-  dibujar(); };
-cv.onpointerup = cv.onpointercancel = () => { arr = null; cv.style.cursor = HE == "txt" ? "move" : "grab"; };
+/* gestos: un dedo mueve, dos dedos acercan, doble toque reinicia; rueda del mouse en PC */
+const dedos = new Map(); let gesto = null, ultToque = 0;
+const limZ = z => Math.max(0.5, Math.min(4, z));
+function iniGesto() {
+  const p = [...dedos.values()]; if (!p.length) { gesto = null; return; }
+  const r = cv.getBoundingClientRect(), k = 512 / r.width;
+  const mx = (p.length > 1 ? (p[0].x + p[1].x) / 2 : p[0].x), my = (p.length > 1 ? (p[0].y + p[1].y) / 2 : p[0].y);
+  gesto = { n: p.length, mx: (mx - r.left) * k, my: (my - r.top) * k, d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 : 1, ox, oy, tx, ty, zoom, tsz };
+}
+function acercar(z, px, py) { const n = limZ(z), r = n / zoom; ox = px - 256 - (px - 256 - ox) * r; oy = py - 256 - (py - 256 - oy) * r; zoom = n; dibujar(); avisoZoom(); }
+cv.onpointerdown = e => {
+  if (dedos.size >= 2) return;
+  dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+  if (dedos.size === 1 && HE != "txt") { if (Date.now() - ultToque < 300) encajar(); ultToque = Date.now(); }
+  iniGesto();
+};
+cv.onpointermove = e => {
+  if (!dedos.has(e.pointerId) || !gesto) return; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const p = [...dedos.values()], r = cv.getBoundingClientRect(), k = 512 / r.width, g = gesto, texto = HE == "txt" && TXT;
+  const mx = ((p.length > 1 ? (p[0].x + p[1].x) / 2 : p[0].x) - r.left) * k, my = ((p.length > 1 ? (p[0].y + p[1].y) / 2 : p[0].y) - r.top) * k;
+  const esc = g.n > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / g.d : 1;
+  if (texto) {
+    tx = Math.max(0, Math.min(1, g.tx + (mx - g.mx) / 512)); ty = Math.max(0, Math.min(1, g.ty + (my - g.my) / 512));
+    if (g.n > 1) { tsz = Math.max(0.5, Math.min(2.5, g.tsz * esc)); $("tsz").value = tsz; rango($("tsz")); }
+  } else {
+    zoom = limZ(g.zoom * esc); const q = zoom / g.zoom;
+    ox = mx - 256 - (g.mx - 256 - g.ox) * q; oy = my - 256 - (g.my - 256 - g.oy) * q;
+    if (g.n > 1) avisoZoom(); else { if (Math.abs(ox) < 7) ox = 0; if (Math.abs(oy) < 7) oy = 0; if (!ox && !oy && (g.ox || g.oy)) avisoZoom("Centrado"); }
+  }
+  dibujar();
+};
+cv.onpointerup = cv.onpointercancel = e => { dedos.delete(e.pointerId); iniGesto(); if (!dedos.size) cv.style.cursor = HE == "txt" ? "move" : "grab"; };
+cv.addEventListener("wheel", e => { e.preventDefault(); sucio = true; const r = cv.getBoundingClientRect(), k = 512 / r.width; acercar(zoom * Math.exp(-e.deltaY * 0.0015), (e.clientX - r.left) * k, (e.clientY - r.top) * k); }, { passive: false });
+cv.addEventListener("keydown", e => {
+  const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+  if (d) { ox += d[0]; oy += d[1]; dibujar(); } else if (e.key === "+" || e.key === "=") acercar(zoom * 1.1, 256, 256); else if (e.key === "-") acercar(zoom / 1.1, 256, 256); else return;
+  sucio = true; e.preventDefault();
+});
 
 /* audio: el video suena solo por el "grafo" (no por el altavoz) salvo en la vista previa */
 function audioListo() {
@@ -1330,12 +1582,18 @@ function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas
 /* reproduce el tramo (video o imagen + sonido nuevo) y avisa cada cuadro con el tiempo t */
 async function correr(a, b, yo, fn) {
   await audioListo();
-  const con = $("snd").checked; let src = null;
-  gv.gain.value = (AB || MODE == "i") ? 0 : 1;                   // con sonido nuevo, el original se silencia
-  if (AB && con) { src = ac.createBufferSource(); src.buffer = AB; src.playbackRate.value = VEL; src.connect(gan); }
+  const con = $("snd").checked, srcs = [];
+  gv.gain.value = (propio() || MODE == "i") ? 0 : 1;             // con audio nuevo o cortado, el del video se silencia
   if (MODE == "v") { await buscar(a); vid.playbackRate = VEL; await vid.play(); }
   const t0 = performance.now();
-  if (src) src.start(0, MODE == "i" ? a : 0);
+  if (propio() && con) {
+    const ya = ac.currentTime;
+    for (const c of AUD.clips) {
+      const de = Math.max(a, c.at), hasta = Math.min(b, c.at + c.e - c.s); if (hasta - de < 0.02) continue;
+      const src = ac.createBufferSource(); src.buffer = AUD.buf; src.playbackRate.value = VEL; src.connect(gan);
+      src.start(ya + (de - a) / VEL, c.s + de - c.at, hasta - de); srcs.push(src);
+    }
+  }
   await new Promise(res => {
     const lim = setTimeout(res, ((b - a) / VEL + 4) * 1000);
     const al = (_, meta) => {
@@ -1347,23 +1605,21 @@ async function correr(a, b, yo, fn) {
     sig();
   });
   if (MODE == "v") { vid.pause(); vid.playbackRate = 1; }
-  try { src && src.stop(); } catch (e) {}
+  srcs.forEach(x => { try { x.stop(); } catch (e) {} });
 }
 
 /* vista previa (tocar cualquier cosa del editor la pausa; el botón Crear sigue activo) */
 $("pv").onclick = async () => {
   if ($("pv").dataset.on) { corte++; return; }
   if (ocupado) return;
-  if (MODE == "i" && !AB) return toast("Primero elige un sonido en Audio", "err");
+  if (MODE == "i" && !hayNuevo()) return toast("Primero elige un sonido en Audio", "err");
   ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1";
-  const ph = $("ph");
-  try {
+    try {
     await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
-    ph.style.display = "block";
-    await correr(a, b, yo, t => { dibujar(); ph.style.left = (PAD + t * pps) + "px"; });
+    await correr(a, b, yo, t => { dibujar(); ponerCursor(t); });
   } catch (e) {
   } finally {
-    try { gan.disconnect(ac.destination); } catch (e) {} ph.style.display = "none";
+    try { gan.disconnect(ac.destination); } catch (e) {} ponerCursor(CUR);
     ocupado = false; delete $("pv").dataset.on; setPv(false); seek(a);
   }
 };
@@ -1465,7 +1721,7 @@ $("gen").onclick = async () => {
   const tk = tkInfo();
   if (tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
   if (SIN_WEBP) return modal(false, "No se puede crear aquí", "Este navegador no crea stickers. Abre el link en Chrome (puedes copiarlo desde el aviso).");
-  if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
+  if (MODE == "i" && !hayNuevo()) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
   if (!await confirmarPublico()) return;
   if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
   snd("rec");
@@ -1493,7 +1749,7 @@ $("gen").onclick = async () => {
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
     await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio, cod: MARCA_COD });
-    prog(1); jobFase("bot");
+    prog(1); jobFase("bot"); sucio = false;
     hist("crear", { kb: Math.round(res.webp.size / 1024), son: !!res.audio });
     setTimeout(sync, 2500);
   } catch (e) {
@@ -1522,7 +1778,7 @@ function jobPintar() {
   JOB.vis += (JOB.pct - JOB.vis) * 0.3; if (JOB.pct - JOB.vis < 0.5) JOB.vis = JOB.pct;
   const s = Math.round((Date.now() - JOB.t0) / 1000), pct = Math.min(100, Math.round(JOB.vis));
   const rest = pct >= 8 && pct < 100 ? Math.max(1, Math.round(s * (100 - pct) / pct)) : 0;
-  jb.querySelector(".t").textContent = JOB.fase === "nav" ? "Creando tu sticker ✨" : "Publicando en el grupo";
+  jb.querySelector(".t").textContent = JOB.fase === "nav" ? "Creando tu sticker" : "Publicando en el grupo";
   jb.querySelector(".s").textContent = JOB.sub || (JOB.fase === "nav" ? "Paso 1 de 2 · no cierres esta página" : "Paso 2 de 2 · esperando a Star IA");
   jb.querySelector(".bar i").style.width = pct + "%";
   const f = jb.querySelectorAll(".f span"); f[0].textContent = pct + " %"; f[1].textContent = s + " s" + (rest ? " · faltan ~" + rest + " s" : "");
@@ -1537,10 +1793,10 @@ function jobFin(k, p) {
   $("gen").disabled = !!ocupado;
   const s = Math.round((Date.now() - j.t0) / 1000), ok = k === "ok", tarde = k === "tarde";
   jb.className = ok ? "ok" : tarde ? "wait" : "err"; jb.hidden = false;
-  jb.innerHTML = '<button class="jx" aria-label="Cerrar">✕</button><div class="jr"><span class="jc"></span><div><div class="t"></div><div class="s"></div></div></div>';
-  jb.querySelector(".jc").textContent = ok ? "✓" : tarde ? "🕒" : "!";
+  jb.innerHTML = '<button class="jx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button><div class="jr"><span class="jc"></span><div><div class="t"></div><div class="s"></div></div></div>';
+  jb.querySelector(".jc").innerHTML = ic(ok ? "check" : tarde ? "clock" : "warn");
   jb.querySelector(".t").textContent = ok ? "¡Sticker publicado!" : tarde ? "Star IA está ocupada" : "No se pudo completar";
-  jb.querySelector(".s").textContent = ok ? "Ya está en el grupo · listo en " + s + " s" : tarde ? "Tu pedido sigue en la fila 🕒" : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
+  jb.querySelector(".s").textContent = ok ? "Ya está en el grupo · listo en " + s + " s" : tarde ? "Tu pedido sigue en la fila" : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
   jb.querySelector(".jx").onclick = ev => { ev.stopPropagation(); jb.hidden = true; jobAjustar(); };
   if (GLINK && !k.startsWith("err")) { const a = document.createElement("a"); a.className = "btn pri"; a.href = GLINK; a.target = "_blank"; a.rel = "noopener";
     a.textContent = tarde ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
@@ -1570,7 +1826,7 @@ setInterval(jobPoll, 700);
 
 /* ============================== COMPATIBILIDAD ============================== */
 function avisoNavegador() {
-  const botones = [{ t: "Copiar link", pri: 1, keep: 1, fn: async b => { await copiar(location.href); b.textContent = "¡Copiado! Pégalo en tu navegador ✅"; } }];
+  const botones = [{ t: "Copiar link", pri: 1, keep: 1, fn: async b => { await copiar(location.href); b.textContent = "¡Copiado! Pégalo en tu navegador"; } }];
   if (ES_ANDROID) botones.push({ t: "Abrir en Chrome", href: "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end" });
   botones.push({ t: "Seguir aquí (puede fallar)", sec: 1 });
   dialogo({ k: "", ico: ic("globe"), titulo: "Ábrelo en tu navegador",
@@ -1601,7 +1857,7 @@ async function cargar() {
     if (!tok || !UID) throw new Error("sin sesión anónima de Firebase");
     EST = await fb("GET", "estado/" + T);
     if (!EST) {
-      esperando = true; bootMsg("Preparando tu acceso…", "Star IA te está dando tu espacio para crear ✨");
+      esperando = true; bootMsg("Preparando tu acceso…", "Star IA te está dando tu espacio para crear");
       const ok = await registrarAnonimo();
       esperando = false;
       if (!ok) { bootOff(); aviso("Star IA está ocupada o apagada. Inténtalo en un momento."); return; }
