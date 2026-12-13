@@ -446,7 +446,7 @@ let WA_NUM = "51952102023";
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 5, LIM_MIN = 5;   // MAX_SEL y LIM_MIN = stickers del almacén por minuto (igual que PRIV_MAX_STICKERS en web_pedidos.py)
 const MARCA = "Creado por Star IA";
 let MARCA_COD = "";   // código 123-456 del sticker que se está creando
-function nuevoCodigo() { const r = () => String(Math.floor(Math.random() * 1000)).padStart(3, "0"); return r() + "-" + r(); }
+function codigoSticker() { const r = () => String(Math.floor(Math.random() * 1000)).padStart(3, "0"); return r() + "-" + r(); }
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
 /* ================================ */
@@ -833,7 +833,7 @@ function pintarEn(c, S) {
   c.textAlign = "right"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
   c.lineWidth = Math.max(2, S / 128); c.strokeStyle = "rgba(0,0,0,.8)"; c.fillStyle = "rgba(255,255,255,.9)";
   const x = S - Math.max(6, S / 50), y = S - Math.max(5, S / 70);
-  const TXT_MARCA = MARCA_COD ? MARCA + " · " + MARCA_COD : MARCA;
+  const TXT_MARCA = MARCA;
   c.strokeText(TXT_MARCA, x, y); c.fillText(TXT_MARCA, x, y);
 }
 function dibujar() { pintarEn(cx, 512); }
@@ -998,7 +998,7 @@ $("gen").onclick = async () => {
   if (!await confirmarPublico()) return;
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
-  MARCA_COD = nuevoCodigo();
+  MARCA_COD = codigoSticker();
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
   try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
   await new Promise(r => setTimeout(r, 500));
@@ -1536,7 +1536,7 @@ setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link 
     '<button class="x" aria-label="Cerrar">×</button><h3>Tus tickets</h3>' +
     '<div class="fila"><span>Sin WhatsApp (anónimo)</span><b>8 tickets · 1 cada 10 min</b></div>' +
     '<div class="fila"><span>Con WhatsApp vinculado</span><b>15 tickets · 1 cada 5 min</b></div>' +
-    '<div class="fila"><span>Seguirme en TikTok</span><b>próximamente</b></div>' +
+    '<div class="fila"><span>Seguirme en TikTok</span><b><a href="https://www.tiktok.com/@starking_hxp" target="_blank" rel="noopener">Ir a TikTok</a></b></div>' +
     '<p class="pie">Los tickets se recargan solos con el tiempo. Vincula tu WhatsApp para subir tu límite.</p>' +
     '<button class="btn pri btn-log" id="tkinfo-login">Iniciar sesión con WhatsApp</button></div>';
   document.body.appendChild(bg);
@@ -1551,6 +1551,60 @@ setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link 
     const t = e.target;
     if (t && t.closest && t.closest(".tkbar,.tkmini")) bg.classList.add("on");
   }, true);
+})();
+</script>
+<style id="pi-v8">
+#pfg,#tkinfo-login{display:none!important}
+#pfver{position:relative}
+#pfx{position:absolute;top:0;right:0;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:0}
+#pfx::after,#pix::after{content:"✕";font-size:16px}
+#pfout{width:100%;margin-top:12px}
+.s:hover{transform:translateY(-3px);border-color:var(--acc)}
+.s:active{transform:scale(.94)}
+#toast{border:1px solid var(--acc);border-radius:18px;padding:14px 18px;box-shadow:0 10px 30px #0009}
+#pim{position:fixed;inset:0;z-index:9999;background:#000b;display:none;place-items:center;padding:16px}
+#pim.on{display:grid}
+#pim>div{position:relative;width:100%;max-width:350px;max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;color:var(--txt)}
+#pix{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--card2);color:var(--txt)}
+.pir{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:12px;margin:8px 0}
+.pir span{flex:1}.pir .btn{padding:8px 12px}
+</style>
+<script>
+(function () {
+  const TT = "https://www.tiktok.com/@starking_hxp";
+  const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+  const pon = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const hayWA = () => typeof WA !== "undefined" && !!WA;
+  const m = document.createElement("div"); m.id = "pim";
+  document.body.appendChild(m);
+  function fila(ok, texto, boton) { return '<div class="pir"><b>' + (ok ? "✅" : "❌") + '</b><span>' + texto + '</span>' + (ok ? "" : boton || "") + '</div>'; }
+  function abrir() {
+    const tt = lee("pi_tt") === 1;
+    m.innerHTML = '<div><button id="pix" aria-label="Cerrar"></button><h2>Mi cuenta</h2>'
+      + fila(true, hayWA() ? "Estás en Star IA" : "Modo anónimo")
+      + fila(hayWA(), "WhatsApp vinculado", '<button class="btn pri" id="piv">Vincular</button>')
+      + fila(tt, "Seguidor de TikTok", '<a class="btn pri" id="pit" target="_blank" rel="noopener">Seguir</a>')
+      + '<h3>📬 Buzón</h3><div id="pib"></div></div>';
+    const caja = m.querySelector("#pib"), av = lee("pi_buzon");
+    if (!av.length) caja.textContent = "Todavía no tienes avisos.";
+    av.forEach(a => { const d = document.createElement("div"); d.className = "pir";
+      d.textContent = (a.k === "err" ? "⚠️ " : "✅ ") + a.t + " · " + new Date(a.f).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); caja.appendChild(d); });
+    m.querySelector("#pix").onclick = () => m.classList.remove("on");
+    const v = m.querySelector("#piv"); if (v) v.onclick = () => { m.classList.remove("on"); lgAbrir(); };
+    const t = m.querySelector("#pit"); if (t) { t.href = TT; t.onclick = () => { pon("pi_tt", 1); setTimeout(abrir, 800); }; }
+    m.classList.add("on");
+  }
+  if (typeof toast === "function") { const antes = toast;
+    toast = function (t, k) { if (k) pon("pi_buzon", [{t: String(t), k: k, f: Date.now()}].concat(lee("pi_buzon")).slice(0, 15)); antes(t, k); }; }
+  document.addEventListener("click", e => {
+    if (e.target.closest("#pinivel") || (!hayWA() && e.target.closest("#pfc"))) { e.preventDefault(); e.stopPropagation(); abrir(); }
+  }, true);
+  setInterval(() => {
+    const c = document.getElementById("pfc");
+    if (c && !hayWA() && c.textContent !== "Mi cuenta") c.textContent = "Mi cuenta";
+    const p = document.getElementById("pfver");
+    if (p && !document.getElementById("pinivel")) p.insertAdjacentHTML("beforeend", '<button class="btn" id="pinivel" style="width:100%;margin-top:8px">📬 Mi nivel y buzón</button>');
+  }, 500);
 })();
 </script>
 </body></html>
