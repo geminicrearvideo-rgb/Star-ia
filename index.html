@@ -208,17 +208,40 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 #ml .lgs{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 #ml.espera .lgs{display:none}
 @media (prefers-reduced-motion:reduce){.lgo::after,header h1,#ml .lgo.big{animation:none!important}}
-</style><style id="v5css">/* V5-PARCHE */
+</style><style id="v6css">/* V6-PARCHE */
 :root{--nav:env(safe-area-inset-bottom,0px)}
 nav,#p1,#p3,#p4{display:none!important}
 body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 .tkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:700}
 .tkbar .btn{padding:8px 12px;font-size:13px}
-.tkbar .btn.on{background:#12351d;color:var(--ok)}
 .tkbar .push{margin-left:auto}
 .tkbar.sin{border-color:var(--bad)}
 .tkmini{font-size:12px;font-weight:800;background:var(--card2);border-radius:12px;padding:6px 9px;white-space:nowrap}
 .tkmini.sin{color:var(--bad)}
+header .der{gap:8px}
+.pfc{border:1px solid var(--line);background:var(--card2);border-radius:22px;padding:5px 11px 5px 5px;min-height:38px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;max-width:42vw;color:var(--txt);white-space:nowrap}
+.pfc.sin{padding:8px 13px;border-color:var(--acc)}
+.pfc .nom{overflow:hidden;text-overflow:ellipsis}
+.ava{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2)) center/cover;color:#fff;font-weight:800}
+.ava.big{width:88px;height:88px;font-size:34px;margin:0 auto}
+.ver{width:16px;height:16px;flex:none;vertical-align:-2px}
+.ver circle{fill:#1d9bf0}
+.ver path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#mlg,#mpf{z-index:65}
+#m{z-index:72}
+.toast{z-index:75}
+#mlg>div,#mpf>div{max-height:92dvh;overflow-y:auto}
+#mlg textarea{resize:none;text-align:center;font-size:13px;margin-top:4px}
+.pasos{text-align:left;margin:12px 0;padding:0;list-style:none;counter-reset:ps;font-size:13.5px}
+.pasos li{counter-increment:ps;display:flex;gap:9px;align-items:center;padding:4px 0;color:var(--mut)}
+.pasos li::before{content:counter(ps);width:22px;height:22px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.pasos li.on{color:var(--txt);font-weight:700}
+.pasos li.on::before{background:var(--acc);color:#fff}
+.pasos li.ya::before{content:"✓";background:#12351d;color:var(--ok)}
+.pfl{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;font-weight:700}
+.pfl small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.lnk{border:0;background:none;color:var(--hot);font-size:12.5px;font-weight:700;padding:8px}
+#pfsl{text-align:left;font-size:12px;padding-bottom:6px}
 </style>
 </head><body>
 
@@ -1148,27 +1171,55 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && oc
 
 
 
-/* ======================= V5-PARCHE: sin login obligatorio · solo Crear · tokens · aviso opcional ======================= */
-var TK = null, GLINK = "", WA = null, WATMR = null, WAT0 = 0;
+
+/* ======================= V6-PARCHE: solo Crear · tokens · login y perfil opcionales ======================= */
+var TK = null, GLINK = "", WA = null;
 const TK_MAX_DEF = 5, TK_REC_DEF = 60;
 function fmtT(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 (function () {
   const b = document.createElement("div"); b.id = "tkbar"; b.className = "tkbar";
   b.innerHTML = '<span id="tkn">🎟️ …</span><span id="tke" class="mut"></span>'
-    + '<button id="walb" class="btn push">🔔 Activar aviso</button>'
-    + '<a id="tkg" class="btn" target="_blank" rel="noopener" hidden>Unirme al grupo</a>';
+    + '<a id="tkg" class="btn push" target="_blank" rel="noopener" hidden>Unirme al grupo</a>';
   document.body.insertBefore(b, $("aviso"));
   const top = document.querySelector("#ed .top");
   if (top) { const m = document.createElement("div"); m.id = "tkmini"; m.className = "tkmini"; top.insertBefore(m, $("gen")); }
-  const w = document.createElement("div"); w.className = "modal"; w.id = "mwa"; w.style.zIndex = "65";
-  w.innerHTML = '<div><div class="mic acc">🔔</div><h2>Activa tu aviso</h2>'
-    + '<p class="mut">Es opcional. Así Star IA te <b>etiqueta sin escribir nada</b> cuando salga tu sticker en el grupo.</p>'
-    + '<p class="mut" style="margin-top:8px">1) Copia tu código · 2) Entra al grupo y pégalo · 3) Envíalo y vuelve aquí.</p>'
-    + '<input class="inp" id="wacod" readonly style="margin-top:10px;text-align:center">'
-    + '<a class="btn pri" href="#" id="wacp">Copiar código</a>'
-    + '<a class="btn" href="#" id="wagr" target="_blank" rel="noopener">Abrir el grupo</a>'
-    + '<a class="btn sec" href="#" id="wacl">Cerrar</a></div>';
-  document.body.appendChild(w);
+  const c = document.createElement("button"); c.id = "pfc"; c.className = "pfc sin"; c.textContent = "Iniciar sesión";
+  if (EN_APP) { c.classList.add("push"); b.appendChild(c); }
+  else { const d = document.querySelector("header .der"); d.insertBefore(c, d.firstChild); }
+  const l = document.createElement("div"); l.className = "modal"; l.id = "mlg";
+  l.innerHTML = '<div role="dialog" aria-labelledby="lgt"><div class="mic acc">🔗</div><h2 id="lgt">Iniciar sesión</h2>'
+    + '<div id="lgpasos">'
+    + '<p class="mut">Solo sirve para que el bot te etiquete cuando tu sticker llegue al grupo. Sin cuenta también puedes crear.</p>'
+    + '<ol class="pasos"><li id="ps1">Copia tu código</li><li id="ps2">Pégalo y envíalo en el grupo</li><li id="ps3">Espera mi respuesta</li></ol>'
+    + '<textarea class="inp" id="lgcod" rows="3" readonly aria-label="Tu código"></textarea>'
+    + '<p class="mut" id="lge" role="status" style="margin-top:8px"></p>'
+    + '<button class="btn pri" id="lgir">Copiar y abrir WhatsApp</button>'
+    + '<button class="btn" id="lgcp" hidden>Copiar de nuevo</button></div>'
+    + '<div id="lgaviso" hidden><p><b>Pega este texto en el grupo y envíalo.</b></p>'
+    + '<p class="mut">Mantén presionado el cuadro para escribir y elige «Pegar».</p>'
+    + '<a class="btn pri" id="lgok" target="_blank" rel="noopener">Entendido, abrir grupo</a></div>'
+    + '<div id="lgfin" hidden><p class="mut">Ya estás dentro. Te etiquetaré cuando tu sticker llegue al grupo.</p></div>'
+    + '<button class="btn sec" id="lgx">Cancelar</button></div>';
+  document.body.appendChild(l);
+  const f = document.createElement("div"); f.className = "modal"; f.id = "mpf";
+  f.innerHTML = '<div role="dialog" aria-label="Mi cuenta">'
+    + '<div id="pfver"><div class="ava big" id="pfa"></div>'
+    + '<button class="lnk" id="pff">Cambiar foto</button><input type="file" id="pffi" accept="image/*" hidden>'
+    + '<h2 style="margin-top:2px"><span id="pfn"></span> <span id="pfck"></span></h2>'
+    + '<p class="mut" id="pfnum" style="margin-bottom:10px" hidden></p>'
+    + '<div class="pfl"><span>Avisarme con etiqueta<small id="pfts"></small></span><label class="sw"><input type="checkbox" id="pft" aria-label="Avisarme con etiqueta"><i></i></label></div>'
+    + '<div class="pfl"><span>Mis tokens<small id="pfr"></small></span><b id="pftk"></b></div>'
+    + '<div class="pfl"><span>Mis stickers de esta sesión</span><b id="pfsn"></b></div><div id="pfsl" class="mut"></div>'
+    + '<div class="pfl"><span>Sonidos</span><label class="sw"><input type="checkbox" id="pfs" aria-label="Sonidos"><i></i></label></div>'
+    + '<a class="btn pri" id="pfg" target="_blank" rel="noopener" hidden>Ir al grupo</a>'
+    + '<button class="btn" id="pfout">Cerrar sesión</button>'
+    + '<button class="btn sec" id="pfx">Cerrar</button></div>'
+    + '<div id="pfconf" hidden><h2>¿Cerrar sesión?</h2>'
+    + '<p class="mut">Se borran tu vínculo con WhatsApp, y tu historial y tu foto de este celular. Tus tokens no se reinician.</p>'
+    + '<p class="mut" id="pfce" role="status" style="margin-top:8px"></p>'
+    + '<button class="btn pri" id="pfsi">Sí, cerrar sesión</button>'
+    + '<button class="btn sec" id="pfno">Volver</button></div></div>';
+  document.body.appendChild(f);
 })();
 function tkCalc() {
   const mx = TK ? (+TK.max || TK_MAX_DEF) : TK_MAX_DEF, rec = TK ? (+TK.rec || TK_REC_DEF) : TK_REC_DEF;
@@ -1193,7 +1244,7 @@ setInterval(tkLeer, 5000);
 function tkIntro() {
   if (ls.get("tkintro5")) return; ls.set("tkintro5", "1");
   const mx = tkCalc().mx;
-  modal(true, "Bienvenido a Star IA ✨", "Tienes " + mx + " tokens 🎟️: cada sticker gasta 1 y recuperas 1 cada minuto. 🔔 Opcional: toca «Activar aviso» para que el bot te etiquete (sin escribir nada) cuando salga tu sticker en el grupo. Si no lo activas, tu sticker se publica igual.");
+  modal(true, "Bienvenido a Star IA ✨", "Tienes " + mx + " tokens 🎟️: cada sticker gasta 1 y recuperas 1 cada minuto. Opcional: toca «Iniciar sesión» para que el bot te etiquete cuando tu sticker llegue al grupo. Sin cuenta, tu sticker se publica igual.");
 }
 /* el botón Crear no deja empezar sin tokens */
 (function () {
@@ -1204,21 +1255,181 @@ function tkIntro() {
     return viejo.apply(this, arguments);
   };
 })();
-/* ---- aviso opcional: pegar un código en el grupo ---- */
-function waPintar() {
-  const b = $("walb");
-  if (WA) { b.textContent = "🔔 Aviso activo ✅"; b.classList.add("on"); } else { b.textContent = "🔔 Activar aviso"; b.classList.remove("on"); }
+/* ---- login opcional: copiar el código, pegarlo en el grupo y esperar al bot ---- */
+var LG = { cod: "", hasta: 0, tmr: null, enviado: 0, ocupado: false, turno: 0 };
+var PF = { foto: ls.get("foto") || "", tag: 0, saliendo: false };
+const CHECK = '<svg class="ver" viewBox="0 0 24 24" role="img" aria-label="check azul"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.3 3.3L17 9"/></svg>';
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const borrarLocal = k => { try { localStorage.removeItem(k); } catch (e) {} };
+const abierto = id => $(id).classList.contains("on");
+function avatar(el) {
+  if (PF.foto) { el.textContent = ""; el.style.backgroundImage = "url(" + PF.foto + ")"; return; }
+  el.style.backgroundImage = "";
+  el.textContent = (Array.from(String((WA && WA.n) || "").trim())[0] || "★").toUpperCase();
 }
-async function waRevisar() {
-  if (Date.now() - WAT0 > 900000) { clearInterval(WATMR); return; }
+function pfChip() {
+  const c = $("pfc"); c.textContent = ""; c.classList.toggle("sin", !WA);
+  if (!WA) { c.textContent = "Iniciar sesión"; return; }
+  const a = document.createElement("span"); a.className = "ava"; avatar(a);
+  const n = document.createElement("span"); n.className = "nom"; n.textContent = WA.n || "Mi cuenta";
+  c.append(a, n); c.insertAdjacentHTML("beforeend", CHECK);
+}
+function lgPaso(n) { for (let i = 1; i <= 3; i++) { const li = $("ps" + i); li.classList.toggle("on", i === n); li.classList.toggle("ya", i < n); } }
+function lgVista(v) {
+  $("lgpasos").hidden = v !== "pasos"; $("lgaviso").hidden = v !== "aviso"; $("lgfin").hidden = v !== "fin";
+  $("lgt").textContent = v === "fin" ? "¡Listo, " + ((WA && WA.n) || "") + "!" : "Iniciar sesión";
+  $("lgx").textContent = v === "fin" ? "Continuar" : "Cancelar";
+}
+function lgEstado() {
+  const b = $("lgir"), hay = !!LG.cod;
+  b.disabled = LG.ocupado; b.hidden = !!LG.enviado; $("lgcp").hidden = !LG.enviado;
+  if (LG.ocupado) { b.textContent = "Preparando tu código…"; $("lge").textContent = ""; return; }
+  b.textContent = hay && GLINK ? "Copiar y abrir WhatsApp" : "Reintentar";
+  if (!hay) $("lge").textContent = "No pude preparar tu código. Revisa tu conexión y reintenta.";
+  else if (!GLINK) $("lge").textContent = "El grupo todavía no está listo. Reintenta en un momento.";
+  else if (LG.enviado) $("lge").textContent = Date.now() - LG.enviado > 60000
+    ? "⏳ Todavía no llega. Revisa que enviaste el texto en el grupo. Si ya lo hiciste, Star IA puede estar apagada."
+    : "⏳ Esperando al bot… recuerda pegar el texto en el grupo y enviarlo.";
+  else $("lge").textContent = "Toca el botón de abajo: copio el texto y abro el grupo.";
+  lgPaso(LG.enviado ? 3 : 1);
+}
+async function lgCodigo() {
+  if (LG.ocupado) return;
+  LG.ocupado = true; LG.cod = ""; LG.enviado = 0; $("lgcod").value = ""; lgEstado();
+  try {
+    if (!GLINK) await leerLinkGrupo();
+    const cod = "wa_" + nuevoCodigo().slice(0, 25);
+    await auth();
+    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
+    LG.cod = cod; LG.hasta = Date.now() + 870000;
+    $("lgcod").value = "🔗 Vinculación Star IA\nSTAR-" + cod;
+    clearInterval(LG.tmr); LG.tmr = setInterval(lgRevisar, 2500);
+  } catch (e) {}
+  LG.ocupado = false; lgEstado();
+}
+function lgAbrir() {
+  lgVista("pasos"); $("mlg").classList.add("on");
+  if (!LG.cod || Date.now() > LG.hasta) lgCodigo(); else lgEstado();
+}
+async function lgRevisar() {
+  if (!LG.cod) return;
+  if (Date.now() > LG.hasta) {            // el código vence: se renueva solo si la pantalla sigue abierta
+    clearInterval(LG.tmr); LG.cod = "";
+    if (abierto("mlg")) { await lgCodigo(); if (LG.cod) $("lge").textContent = "Tu código se renovó. Cópialo otra vez."; }
+    return;
+  }
   try {
     const v = await fb("GET", "estado/" + T + "/wa");
-    if (v && typeof v === "object") {
-      WA = v; clearInterval(WATMR); $("mwa").classList.remove("on"); waPintar();
-      modal(true, "¡Aviso activado!", "Hola " + (v.n || "") + ", ya quedaste registrado. Te etiquetaremos (sin escribir nada) cuando salga tu sticker en el grupo.");
-    }
+    if (v && typeof v === "object" && LG.cod) lgListo(v);
+    else if (abierto("mlg") && LG.enviado && !$("lgpasos").hidden) lgEstado();
   } catch (e) {}
 }
+function lgListo(v) {
+  clearInterval(LG.tmr); LG.cod = ""; LG.enviado = 0;
+  WA = v; borrarLocal("salir"); ls.set("desde", String(Date.now()));
+  pfChip(); snd("listo"); lgVista("fin"); $("mlg").classList.add("on");
+}
+async function lgCopiar() {
+  const t = $("lgcod");
+  try { await navigator.clipboard.writeText(t.value); return true; }
+  catch (e) { try { t.focus(); t.select(); return document.execCommand("copy"); } catch (x) { return false; } }
+}
+$("lgir").onclick = async () => {
+  snd("toque");
+  if (!LG.cod || !GLINK) return lgCodigo();
+  const ok = await lgCopiar();
+  $("lgok").href = GLINK; lgVista("aviso");
+  if (!ok) { lgVista("pasos"); $("lge").textContent = "No pude copiar solo: mantén presionado el texto, cópialo y toca el botón otra vez."; return; }
+  toast("Texto copiado ✅", "ok");
+};
+$("lgok").onclick = () => { LG.enviado = Date.now(); lgVista("pasos"); lgEstado(); };
+$("lgcp").onclick = async () => { toast(await lgCopiar() ? "Texto copiado ✅" : "Mantén presionado el texto para copiarlo"); };
+$("lgx").onclick = () => { $("mlg").classList.remove("on"); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && LG.cod) lgRevisar(); });
+/* ---- panel de perfil ---- */
+function pfTokens() {
+  const c = tkCalc();
+  $("pftk").textContent = "🎟️ " + c.n + " / " + c.mx;
+  $("pfr").textContent = c.n >= c.mx ? "Están completos" : "Recargas 1 en " + fmtT(c.falta);
+}
+function pfPintar() {
+  if (!WA) return;
+  avatar($("pfa")); $("pfn").textContent = WA.n || "Mi cuenta"; $("pfck").innerHTML = CHECK;
+  $("pfnum").hidden = !WA.num; $("pfnum").textContent = WA.num ? "+" + WA.num : "";
+  if (!PF.tag) { $("pft").checked = WA.tag !== false; $("pfts").textContent = WA.tag !== false ? "Activado" : "Apagado"; }
+  $("pfs").checked = SON;
+  $("pfg").hidden = !GLINK; if (GLINK) $("pfg").href = GLINK;
+  const desde = +ls.get("desde") || 0, h = jget("hist", []).filter(x => x.k === "crear" && x.t >= desde);
+  $("pfsn").textContent = h.length;
+  $("pfsl").textContent = h.length ? h.slice(0, 3).map(x => "✨ " + hace(x.t) + " · " + x.kb + " KB").join("\n") : "Todavía no creaste ninguno.";
+  $("pfsl").style.whiteSpace = "pre-line";
+  pfTokens();
+}
+function pfAbrir() { $("pfver").hidden = false; $("pfconf").hidden = true; pfPintar(); $("mpf").classList.add("on"); }
+setInterval(() => { if (WA && abierto("mpf")) pfTokens(); }, 1000);
+$("pfc").onclick = () => { snd("toque"); if (WA) pfAbrir(); else lgAbrir(); };
+$("pfx").onclick = () => $("mpf").classList.remove("on");
+$("pfs").onchange = () => { SON = $("pfs").checked; ls.set("snd", SON ? "1" : "0"); pintarSnd(); if (SON) snd("toque"); };
+$("bs").addEventListener("click", () => { $("pfs").checked = SON; });
+$("pff").onclick = () => $("pffi").click();
+$("pffi").onchange = e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const im = new Image(), u = URL.createObjectURL(f);
+  im.onload = () => {
+    const c = document.createElement("canvas"), m = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = 192;
+    c.getContext("2d").drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, 192, 192);
+    URL.revokeObjectURL(u);
+    PF.foto = c.toDataURL("image/jpeg", 0.85); ls.set("foto", PF.foto); pfChip(); avatar($("pfa")); toast("Foto guardada en tu celular", "ok");
+  };
+  im.onerror = () => { URL.revokeObjectURL(u); toast("No pude abrir esa imagen", "err"); };
+  im.src = u;
+};
+$("pft").onchange = async () => {
+  const on = $("pft").checked, turno = ++LG.turno;
+  PF.tag = turno; $("pfts").textContent = "Guardando…";
+  try { await fb("POST", "pedidos/" + T, { accion: "etiqueta", t: Date.now(), on: on }); }
+  catch (e) {
+    PF.tag = 0; pfPintar(); toast(/40[13]/.test(e.message) ? "Firebase no lo permitió: faltan las reglas nuevas" : "No pude guardar, revisa tu conexión", "err"); return;
+  }
+  for (let i = 0; i < 10 && turno === LG.turno; i++) {
+    await espera(2000);
+    try {
+      const v = await fb("GET", "estado/" + T + "/wa");
+      if (turno !== LG.turno) return;
+      if (!v) { PF.tag = 0; pfOlvidar(); return; }
+      if ((v.tag !== false) === on) { WA = v; PF.tag = 0; pfPintar(); return; }
+    } catch (e) {}
+  }
+  if (turno === LG.turno) $("pfts").textContent = "Pendiente: se aplicará cuando Star IA responda";
+};
+/* ---- cerrar sesión ---- */
+function pfOlvidar() {
+  WA = null; PF.foto = "";
+  ["foto", "hist", "recien", "packs", "desde", "salir"].forEach(borrarLocal);
+  $("mpf").classList.remove("on"); pfChip();
+}
+async function pfComprobarSalida() {
+  if (!ls.get("salir")) return false;
+  try { const v = await fb("GET", "estado/" + T + "/wa"); if (!v) { pfOlvidar(); return true; } } catch (e) {}
+  return false;
+}
+$("pfout").onclick = () => { $("pfver").hidden = true; $("pfconf").hidden = false; $("pfce").textContent = ""; };
+$("pfno").onclick = () => { if (!PF.saliendo) pfAbrir(); else $("mpf").classList.remove("on"); };
+$("pfsi").onclick = async () => {
+  PF.saliendo = true; $("pfsi").disabled = true; $("pfce").textContent = "Cerrando tu sesión…";
+  try {
+    await fb("POST", "pedidos/" + T, { accion: "salir", t: Date.now() });
+    ls.set("salir", "1");
+    let listo = false;
+    for (let i = 0; i < 10 && !listo; i++) { await espera(2000); listo = await pfComprobarSalida(); }
+    if (listo) toast("Sesión cerrada", "ok");
+    else $("pfce").textContent = "Star IA no responde ahora. Tu pedido quedó enviado y la sesión se cerrará cuando vuelva.";
+  } catch (e) {
+    $("pfce").textContent = /40[13]/.test(e.message) ? "Firebase no lo permitió: faltan las reglas nuevas." : "No pude enviar el pedido. Revisa tu conexión.";
+  }
+  PF.saliendo = false; $("pfsi").disabled = false;
+};
+setInterval(() => { if (WA && EST && !document.hidden && !PF.saliendo) pfComprobarSalida(); }, 20000);
 async function leerLinkGrupo() {
   try {
     const g = await fb("GET", "config/grupo");
@@ -1226,28 +1437,6 @@ async function leerLinkGrupo() {
   } catch (e) {}
   return false;
 }
-async function waLogin() {
-  if (WA) return toast("Tu aviso ya está activo ✅");
-  if (!GLINK) await leerLinkGrupo();
-  if (!GLINK) return modal(false, "El grupo aún no está listo", "Star IA todavía no publicó el link del grupo. Inténtalo en un momento.");
-  try {
-    const cod = "wa_" + nuevoCodigo().slice(0, 25);
-    await auth();
-    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
-    $("wacod").value = "STAR-" + cod; $("wagr").href = GLINK;
-    try { await navigator.clipboard.writeText($("wacod").value); toast("Código copiado ✅", "ok"); } catch (e) {}
-    $("mwa").classList.add("on");
-    WAT0 = Date.now(); clearInterval(WATMR); WATMR = setInterval(waRevisar, 2500);
-  } catch (e) { toast("No pude preparar tu código, intenta otra vez", "err"); }
-}
-$("walb").onclick = waLogin;
-$("wacp").onclick = async e => {
-  e.preventDefault();
-  try { await navigator.clipboard.writeText($("wacod").value); }
-  catch (x) { $("wacod").select(); try { document.execCommand("copy"); } catch (y) {} }
-  toast("Código copiado ✅", "ok");
-};
-$("wacl").onclick = e => { e.preventDefault(); $("mwa").classList.remove("on"); };
 /* ---- acceso automático (sin login) ---- */
 function prepararAcceso(on) {
   const m = $("ml");
@@ -1303,7 +1492,7 @@ async function cargar() {
     await leerLinkGrupo();
     try { const v = await fb("GET", "estado/" + T + "/tk"); if (v && typeof v === "object") TK = v; } catch (e) {}
     try { const v = await fb("GET", "estado/" + T + "/wa"); if (v && typeof v === "object") WA = v; } catch (e) {}
-    waPintar(); tkPintar(); tab(2); tkIntro();
+    await pfComprobarSalida(); pfChip(); tkPintar(); tab(2); tkIntro();
   } catch (e) {
     espera = false; prepararAcceso(false);
     const m = String((e && e.message) || e);
