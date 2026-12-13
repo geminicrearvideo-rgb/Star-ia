@@ -227,7 +227,16 @@ body.job #ed{bottom:calc(var(--nav) + var(--jh))}
 #jb .jx{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:14px}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 
-/* ============ EDITOR (interfaz sin cambios) ============ */
+.banfull{position:fixed;inset:0;z-index:300;background:radial-gradient(600px 360px at 50% -80px,#7a234766,transparent),#07030f;display:flex;align-items:center;justify-content:center;padding:calc(24px + var(--st)) 24px calc(24px + var(--sb));overflow-y:auto;text-align:center}
+.bfin{width:100%;max-width:380px}
+.bfi{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:46px;background:#ff5c8a1f;border:2px solid #7a2347;box-shadow:0 0 40px #ff5c8a33}
+.bfin h1{margin:0 0 8px;font-size:26px}
+.bfin p{margin:0 0 10px;color:#e0bccb;font-size:15px;line-height:1.45}
+.bfm{background:#0006;border-radius:14px;padding:10px 12px;font-size:13.5px}
+.bfc{margin:16px 0 18px;padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.bfc small{display:block;color:var(--mut);font-size:11.5px}
+.bfc b{font-size:18px;letter-spacing:2px;font-variant-numeric:tabular-nums}
+/* EDITOR (interfaz sin cambios) */
 #ed{position:fixed;left:0;right:0;top:0;bottom:var(--nav);z-index:4;display:flex;flex-direction:column;background:#07030f}
 body.app #ed{background:#0a0515}
 .top{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--st)) 10px 8px}
@@ -515,7 +524,7 @@ input[type=range]:disabled{opacity:.35}
   </div>
   <div id="pfconf" hidden style="text-align:center">
     <div class="dlg"><div class="ico bad">⏻</div><h2>¿Cerrar sesión?</h2>
-    <p>Tu cuenta queda guardada en este celular. Podrás volver a entrar con un toque.</p>
+    <p>Volverás a ser invitado. Tu cuenta queda guardada y recuperas tus tickets al volver a entrar.</p>
     <p class="note" id="pfce" role="status"></p>
     <div class="bs"><button class="btn pri" id="pfsi">Sí, cerrar sesión</button><button class="btn sec" id="pfno">Volver</button></div></div>
   </div>
@@ -554,6 +563,20 @@ input[type=range]:disabled{opacity:.35}
   <div class="bs" id="dg-b"></div>
 </div></div>
 
+<!-- ===== Suspensión permanente: pantalla completa, sin salida ===== -->
+<div class="banfull" id="banfull" hidden>
+  <div class="bfin">
+    <div class="bfi">⛔</div>
+    <h1>Cuenta suspendida</h1>
+    <p>Tu acceso a Star IA fue bloqueado de forma permanente.</p>
+    <p class="bfm" id="bfm" hidden></p>
+    <div class="bfc"><small>Código de cuenta</small><b id="bfid"></b></div>
+    <button class="btn pri wide" id="bfrev">Enviar revisión</button>
+    <p class="note">¿Crees que es un error? Pide una revisión.</p>
+    <p class="pie" id="bfver"></p>
+  </div>
+</div>
+
 <!-- ===== Pantalla de carga ===== -->
 <div class="boot on" id="boot">
   <span class="lgo"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span>
@@ -567,10 +590,11 @@ input[type=range]:disabled{opacity:.35}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "15.0";
+const VERSION = "15.1";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
+const SOPORTE = "";   // número de soporte con código de país (ej. 51999999999) para «Enviar revisión»; vacío = botón de adorno
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200;
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
@@ -760,6 +784,11 @@ function normBan(e) {
 }
 function banTick() {
   if (BAN && !BAN.perm && BAN.hasta && BAN.hasta <= Date.now()) { BAN = null; toast("Tu suspensión terminó. ¡Ya puedes crear!", "ok"); setTimeout(sync, 800); }
+  const perm = !!(BAN && BAN.perm);
+  if (perm && $("banfull").hidden) document.querySelectorAll(".sheet-bg.on").forEach(x => x.classList.remove("on"));
+  $("banfull").hidden = !perm; document.body.style.overflow = perm ? "hidden" : "";
+  if (perm) { $("bfid").textContent = String(UID || "").slice(-8).toUpperCase(); $("bfm").hidden = !BAN.motivo; $("bfm").textContent = "Motivo: " + BAN.motivo; }
+  if (BAN && !$("ed").hidden && !ocupado && !JOB) { cerrarEditor(); toast("Tu cuenta está suspendida", "err"); }
   const on = !!BAN;
   $("ban").hidden = !on; $("hero").hidden = on;
   document.querySelector(".pick").classList.toggle("lock", on); document.querySelector(".how").classList.toggle("lock", on);
@@ -782,6 +811,11 @@ document.querySelectorAll(".act").forEach(l => l.addEventListener("click", e => 
 $("hq").onclick = () => { snd("toque"); abrirS("mhq"); };
 $("tkq").onclick = () => { cerrarS("mtk"); abrirS("mhq"); };
 $("hqok").onclick = () => cerrarS("mhq");
+$("bfver").textContent = "Star IA · versión " + VERSION;
+$("bfrev").onclick = () => {
+  if (SOPORTE) { location.href = "https://wa.me/" + SOPORTE + "?text=" + encodeURIComponent("Hola, pido revisar mi cuenta de Star IA. Código: " + String(UID || "").slice(-8).toUpperCase()); return; }
+  toast("Muy pronto podrás enviar tu revisión desde aquí");
+};
 
 /* ---------- volver a entrar con la cuenta recordada (sin código) ---------- */
 function reAbrir(cu) {
@@ -798,7 +832,7 @@ $("reok").onclick = async () => {
     for (let i = 0; i < 8 && !WA; i++) { await espera(1500); await sync(); }
     if (WA) { cerrarS("mre"); snd("listo"); toast("Sesión iniciada", "ok"); return; }
     $("ree").textContent = "Star IA no respondió. Prueba otra vez o entra con un código.";
-  } catch (e) { $("ree").textContent = "No pude enviar el pedido. Revisa tu conexión."; }
+  } catch (e) { $("ree").textContent = /40[13]/.test(e.message) ? "Firebase no lo permitió: faltan las reglas nuevas (accion reentrar)." : "No pude enviar el pedido. Revisa tu conexión."; }
   b.disabled = false; b.textContent = "Reintentar";
 };
 $("reno").onclick = () => cerrarS("mre");
