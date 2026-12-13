@@ -2,90 +2,197 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07030f">
+<meta name="color-scheme" content="dark">
 <title>Star IA · Stickers</title>
 <style>
-:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#8d80b6;--bad:#ff5c8a;--ok:#3ddc97;--nav:calc(64px + env(safe-area-inset-bottom,0px));--PAD:18px;--bt:78px}
+/* ============ BASE ============ */
+:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#9a8fc4;--bad:#ff5c8a;--ok:#3ddc97;--warn:#ffc857;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:env(safe-area-inset-bottom,0px);--gx:max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--PAD:18px;--jh:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{scroll-padding-top:70px}
-body{margin:0;background:radial-gradient(900px 420px at 85% -140px,#4a1d9433,transparent),radial-gradient(700px 400px at -10% 110%,#2a0f5a33,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px calc(150px + env(safe-area-inset-bottom,0px));min-height:100vh;-webkit-user-select:none;user-select:none}
-body.app{background:transparent;padding-top:10px;--bt:8px}
-body.app header{display:none}
-body.app nav{background:#0a0515e6}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 420px at 85% -140px,#4a1d9433,transparent),radial-gradient(700px 400px at -10% 110%,#2a0f5a33,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 var(--gx) calc(28px + var(--sb));min-height:100vh;min-height:100dvh;-webkit-user-select:none;user-select:none;overflow-x:hidden}
 body.edit{padding:0;overflow:hidden}
-body.edit header{display:none}
+body.edit .appbar,body.edit #home{display:none}
+button,input,label,a{touch-action:manipulation}
 button{font-family:inherit;cursor:pointer;color:inherit}
 svg.i{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 12px;background:#07030feb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
-header h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.05;background:linear-gradient(100deg,#fff 20%,#c9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
-header .der{display:flex;align-items:center;gap:12px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.3s}
-.dot.pulso{animation:pl .9s ease-out;background:var(--ok)}
-@keyframes pl{0%{box-shadow:0 0 0 0 #3ddc97aa}100%{box-shadow:0 0 0 16px #3ddc9700}}
-.btn{border:0;border-radius:15px;padding:13px 16px;font-size:14px;font-weight:700;background:var(--card2);color:var(--txt);transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;text-decoration:none}
+.mut{color:var(--mut);font-size:13px}
+#home{max-width:560px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ BARRA SUPERIOR ============ */
+.appbar{position:sticky;top:0;z-index:20;margin:0 calc(var(--gx) * -1) 14px;padding:calc(10px + var(--st)) var(--gx) 10px;background:#07030fe8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.lgo{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;background:#a35cff22}
+.lgo img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:screen}
+.lgo svg{display:none;color:var(--hot)}
+.lgo.nolg img{display:none}.lgo.nolg svg{display:block}
+.brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.05;background:linear-gradient(100deg,#fff 20%,#c9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:2px 0 0;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.acts{display:flex;align-items:center;gap:6px}
+.ibtn,.tkpill,.pfc{height:40px;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:20px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;position:relative}
+.ibtn{width:40px;padding:0}
+.tkpill{padding:0 12px}
+.pfc{padding:0 12px;border-color:var(--acc);max-width:44vw}
+.pfc.ok{padding:0 10px 0 4px;border-color:var(--line)}
+.pfc .nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkpill.sin{border-color:var(--bad);color:#ffb3c6}
+.ibtn i{position:absolute;top:-4px;right:-4px;background:#ff3d68;color:#fff;border-radius:9px;min-width:18px;height:18px;font:700 11px/18px sans-serif;text-align:center;padding:0 4px;font-style:normal}
+.ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2)) center/cover;color:#fff;font-weight:800}
+.ava.big{width:88px;height:88px;font-size:34px;margin:0 auto}
+.ver{width:16px;height:16px;flex:none;vertical-align:-2px}
+.ver circle{fill:#1d9bf0}
+.ver path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:479px){.brand p{display:none}}
+@media (max-width:399px){.brand .tx{display:none}.pfc .nom,.pfc .ver{display:none}.pfc.ok{padding:0 4px}}
+body.app{padding-top:0}
+body.app .brand{display:none}
+body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ============ INICIO ============ */
+.hero{position:relative;border-radius:24px;padding:18px 18px 16px;background:linear-gradient(150deg,#2a1260,#160b30 65%);border:1px solid #3a2270;box-shadow:0 14px 40px #0008;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-40px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#d35cff44,transparent 70%);pointer-events:none}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative}
+.eyebrow{font-size:12px;font-weight:700;color:#b9aae6;text-transform:uppercase;letter-spacing:.6px}
+.num{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.num b{font-size:clamp(38px,12vw,48px);line-height:1;font-weight:800}
+.num span{font-size:16px;color:var(--mut);font-weight:700}
+.st{font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:99px;background:#0004;border:1px solid var(--line);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.st.ok::before{background:var(--ok)}.st.wait::before{background:var(--warn)}.st.bad::before{background:var(--bad)}
+.st.pulso{animation:pl .9s ease-out}
+@keyframes pl{0%{box-shadow:0 0 0 0 #3ddc97aa}100%{box-shadow:0 0 0 14px #3ddc9700}}
+.meter{height:8px;border-radius:6px;background:#0008;margin:14px 0 10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--hot));transition:width .5s}
+.hero.sin .meter i{background:var(--bad)}
+.hero .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#d6ccf7;position:relative}
+.pick{display:grid;gap:10px;margin-top:14px}
+.act{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.15s}
+.act:active{transform:scale(.98);border-color:var(--acc)}
+.act .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:26px;flex:none;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 22px #6a4bff44}
+.act.alt .ic{background:linear-gradient(135deg,#ff5cb8,var(--hot))}
+.act .tx{min-width:0}
+.act .tx b{display:block;font-size:16px;margin-bottom:2px}
+.act .tx small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
+.act .go{margin-left:auto;color:var(--mut)}
+.act input{display:none}
+.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:16px 0 0}
+.how li{background:var(--bg2);border:1px solid #1d1138;border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;color:var(--mut)}
+.how em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:var(--card2);color:var(--hot);font-weight:800;font-size:12px}
+.how b{display:block;color:var(--txt);font-size:13px;margin-bottom:2px}
+.pie{text-align:center;color:#6f6496;font-size:11.5px;margin:18px 0 0}
+
+/* ============ BOTONES Y CAMPOS ============ */
+.btn{border:0;border-radius:15px;padding:13px 16px;min-height:44px;font-size:14px;font-weight:700;background:var(--card2);color:var(--txt);transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;text-decoration:none;text-align:center}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 22px #6a4bff44}
+.btn.sec{background:transparent;color:var(--mut);box-shadow:none}
+.btn.bad{background:#3a1020;color:#ff9db0;border:1px solid #6b2038}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:13px;border-radius:12px}
+.btn.wide{display:flex;width:100%;margin-top:10px}
 .btn:disabled{opacity:.4;box-shadow:none}
 .btn.busy::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:#ffffff30;transition:width .2s}
-.aviso{background:#2b0f26;border:1px solid #5a1f4a;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
-.aviso svg{color:var(--bad);margin-top:1px}
-.bot{position:sticky;top:calc(var(--bt) + env(safe-area-inset-top,0px));z-index:20;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:#231046f5;border:1.5px solid var(--acc);box-shadow:0 10px 30px #000a;animation:ent .25s}
-.bot.ok{border-color:var(--ok)}.bot.err{border-color:var(--bad)}.bot.ask{border-color:#ffc857}
+.inp{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:16px;font-family:inherit;user-select:text;-webkit-user-select:text}
+textarea.inp{resize:none}
+
+/* ============ AVISOS ============ */
+.aviso{background:#2b0f26;border:1px solid #5a1f4a;border-radius:16px;padding:12px 14px;font-size:13.5px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aviso svg{color:var(--bad);flex:none}
+.aviso span{flex:1;min-width:150px}
+.bot{position:fixed;top:calc(8px + var(--st));left:12px;right:12px;max-width:520px;margin:0 auto;z-index:105;padding:12px 14px;border-radius:18px;background:#231046f8;border:1.5px solid var(--acc);box-shadow:0 10px 30px #000a;animation:ent .25s}
+.bot.ok{border-color:var(--ok)}.bot.err{border-color:var(--bad)}.bot.ask{border-color:var(--warn)}
 .bot p{margin:0;font-size:14px}
 @keyframes ent{from{opacity:0;transform:translateY(-8px)}}
-.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:13px;font-weight:600;background:var(--bg2);color:var(--mut);transition:.15s}
-.chips button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.s{position:relative;background:var(--card);border-radius:18px;padding:5px;border:2px solid transparent;transition:.15s;cursor:pointer}
-.s:active{transform:scale(.97)}
-.s.sel{border-color:var(--hot);background:#241048;box-shadow:0 0 0 4px #d35cff22}
-.s img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--deep);border-radius:13px;display:block}
-.s .ck{position:absolute;top:10px;right:10px;width:23px;height:23px;border-radius:50%;background:var(--hot);color:#fff;display:none;place-items:center;font-size:13px}
-.s.sel .ck{display:grid}
-.s .tag{position:absolute;top:10px;left:10px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;background:#000b;border-radius:8px;color:#d9c2ff}
-.s .pl{position:absolute;bottom:10px;right:10px;border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;background:#6a4bffee;color:#fff;box-shadow:0 2px 10px #000a;transition:.15s}
-.s .pl.on{background:var(--bad)}
-.sk{aspect-ratio:1;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,#22123f 50%,var(--card) 70%);background-size:200% 100%;animation:br 1.2s linear infinite}
-@keyframes br{to{background-position:-200% 0}}
-.vacio{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
-.fila{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid #1d1138;border-radius:18px;padding:10px 12px;margin-bottom:10px}
-.fila .tx{flex:1;font-size:13.5px;min-width:0}
-.fila .tx small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.fila .btn{padding:9px 12px;font-size:13px}
-.fila .ico2{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--card2);color:var(--hot);flex:none}
-.mp{display:flex;gap:4px;flex:none}
-.mp img{width:42px;height:42px;object-fit:contain;background:var(--deep);border-radius:10px}
-.inp{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:15px;font-family:inherit;user-select:text;-webkit-user-select:text}
-.barra{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:6;background:#150b2bf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #000a}
-.barra span{flex:1;font-size:13px;color:var(--mut)}
-.barra .btn{padding:11px 15px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom,0px);background:#0a0515f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;transition:.2s;position:relative}
-nav button svg{width:24px;height:24px}
-nav button.on{color:#fff}
-nav button.on::before{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--acc),var(--hot))}
-nav button.on svg{color:var(--hot)}
-.mut{color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--jh) + 24px);transform:translateX(-50%) translateY(20px);background:#1a1033;border:1px solid var(--acc);color:#fff;border-radius:18px;padding:12px 16px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:120;display:flex;gap:8px;align-items:center;width:max-content;max-width:92vw;box-shadow:0 8px 24px #000a}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast svg.ok{color:var(--ok)}.toast svg.err{color:var(--bad)}
 
-/* ===== CREAR: pantalla de carga ===== */
-.pick{display:grid;gap:12px;margin-top:6px}
-.drop{display:flex;align-items:center;gap:14px;border:2px dashed #3a2270;border-radius:22px;padding:22px 18px;cursor:pointer;color:var(--mut);font-size:13px;background:radial-gradient(300px 140px at 50% 0,#6a4bff1f,transparent)}
-.drop:active{border-color:var(--acc)}
-.drop .big{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:28px;box-shadow:0 10px 28px #6a4bff55;flex:none}
-.drop.alt .big{background:linear-gradient(135deg,#ff5cb8,var(--hot))}
-.drop b{display:block;color:var(--txt);font-size:16px;margin-bottom:3px}
-.drop input{display:none}
+/* ============ HOJAS (modales tipo panel inferior) ============ */
+.sheet-bg{position:fixed;inset:0;z-index:60;background:#000b;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+#dg{z-index:110}
+.sheet{position:relative;width:100%;max-width:460px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(170deg,#1d1140,var(--card) 55%);border:1px solid #3a2270;border-bottom:0;border-radius:28px 28px 0 0;padding:10px 20px calc(20px + var(--sb));box-shadow:0 -10px 50px #000a;animation:up .25s ease-out}
+.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#ffffff2a;margin:0 auto 14px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:520px){.sheet-bg{align-items:center;padding:20px}.sheet{border-radius:28px;border-bottom:1px solid #3a2270;padding-bottom:22px}}
+.sx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--card2);color:#fff;font-size:15px;display:grid;place-items:center;z-index:2}
+.sh-h{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-right:42px}
+.sh-h .mi{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:#a35cff22;flex:none}
+.sh-h h2{margin:0;font-size:19px;letter-spacing:-.2px}
+.sh-h p{margin:3px 0 0;color:var(--mut);font-size:13px;line-height:1.35}
+.dlg{text-align:center}
+.dlg .ico{width:62px;height:62px;border-radius:21px;margin:6px auto 10px;display:grid;place-items:center;font-size:30px;background:#a35cff22;color:var(--hot)}
+.dlg .ico.ok{background:#3ddc9722;color:var(--ok)}.dlg .ico.bad{background:#ff5c8a22;color:var(--bad)}
+.dlg .ico svg{width:30px;height:30px}
+.dlg h2{margin:0 0 6px;font-size:20px}
+.dlg p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.dlg .bs{display:grid;gap:8px;margin-top:16px}
+.dlg .bs .btn{width:100%}
+.row2{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;margin-top:8px}
+.row2 .ri{font-size:20px;width:26px;text-align:center;flex:none}
+.row2 .rt{flex:1;min-width:0;font-size:14px}
+.row2 .rt b{display:block}
+.row2 .rt small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.row2 .ok{color:var(--ok);font-weight:800;font-size:18px}
+.row2 .btn{padding:8px 12px;min-height:36px;font-size:13px;border-radius:12px}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin:14px 0 0}
+.ring{--p:0;width:132px;height:132px;border-radius:50%;margin:4px auto 8px;display:grid;place-items:center;background:conic-gradient(var(--hot) calc(var(--p) * 1%),#2a1a50 0)}
+.ring>div{width:108px;height:108px;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center;text-align:center}
+.ring b{font-size:38px;line-height:1}
+.ring small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.cap{text-align:center;font-weight:700;font-size:14px;margin:0 0 6px}
+.pasos{text-align:left;margin:4px 0 12px;padding:0;list-style:none;counter-reset:ps;font-size:14px}
+.pasos li{counter-increment:ps;display:flex;gap:10px;align-items:center;padding:5px 0;color:var(--mut)}
+.pasos li::before{content:counter(ps);width:24px;height:24px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.pasos li.on{color:var(--txt);font-weight:700}
+.pasos li.on::before{background:var(--acc);color:#fff}
+.pasos li.ya::before{content:"✓";background:#12351d;color:var(--ok)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0;text-align:center;min-height:18px}
+.pfl{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}
+.pfl small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:1px}
+.lnk{border:0;background:none;color:var(--hot);font-size:13px;font-weight:700;padding:8px}
+.bz{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:14px;padding:11px 12px;margin-top:8px;font-size:13.5px;line-height:1.35}
+.bz small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.sw{position:relative;width:46px;height:27px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;z-index:2;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:20px;background:#2a1a50;transition:.2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.sw input:checked+i::after{transform:translateX(19px)}
 
-/* ===== CREAR: editor a pantalla completa ===== */
+/* ============ PANTALLA DE CARGA ============ */
+.boot{position:fixed;inset:0;z-index:100;background:#07030ff7;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.boot.on{display:flex}
+.boot .lgo{width:92px;height:92px;animation:fl 4s ease-in-out infinite}
+.boot h2{margin:18px 0 6px;font-size:21px}
+.boot p{margin:0;max-width:280px;line-height:1.45}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid #2a1a50;border-top-color:var(--hot);margin-top:20px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ============ BARRA DE PROGRESO ============ */
+#jb{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 8px);z-index:70;max-width:520px;margin:0 auto;background:#1a0f36f5;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid var(--acc);border-radius:18px;padding:11px 13px;box-shadow:0 10px 30px #000a,0 0 26px #a35cff33}
+#jb.ok{border-color:var(--ok)}#jb.err{border-color:var(--bad)}
+#jb .t{font-size:14.5px;font-weight:800}
+#jb .s{font-size:12px;color:var(--mut);margin:3px 0 8px}
+#jb .bar{height:11px;border-radius:6px;background:#2a1a50;overflow:hidden}
+#jb .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--hot),var(--acc2));background-size:200% 100%;animation:sh 1.6s linear infinite;transition:width .3s}
+@keyframes sh{to{background-position:-200% 0}}
+#jb .f{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--mut)}
+#jb .btn{margin-top:9px;width:100%;padding:10px}
+#jb.ok .t{color:var(--ok)}
+body.job #ed{bottom:calc(var(--nav) + var(--jh))}
+
+/* ============ EDITOR (interfaz sin cambios) ============ */
 #ed{position:fixed;left:0;right:0;top:0;bottom:var(--nav);z-index:4;display:flex;flex-direction:column;background:#07030f}
 body.app #ed{background:#0a0515}
-.top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
+.top{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--st)) 10px 8px}
 .mini{border:0;width:40px;height:40px;border-radius:13px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--txt)}
-.chipt{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--mut);display:flex;gap:6px;align-items:center;justify-content:center}
-#gen{padding:11px 16px;font-size:14px}
+.chipt{flex:1;min-width:0;text-align:center;font-size:13px;font-weight:700;color:var(--mut);display:flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
+.tkmini{flex:none;height:40px;padding:0 11px;border:1px solid var(--line);border-radius:13px;background:var(--card2);font-size:12.5px;font-weight:800;white-space:nowrap}
+.tkmini.sin{border-color:var(--bad);color:#ffb3c6}
+#gen{padding:11px 16px;font-size:14px;flex:none}
+@media (max-width:380px){.chipt svg{display:none}#gen{padding:11px 12px}.pp .btn{padding:9px 6px;font-size:12px;gap:4px}}
 .stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:4px 10px}
 canvas{background:repeating-conic-gradient(#1a0f33 0 25%,#140a28 0 50%) 0 0/18px 18px;border-radius:14px;display:block;touch-action:none;cursor:grab;box-shadow:0 0 0 1px #261748}
 .ctl{display:flex;align-items:center;gap:12px;padding:6px 12px}
@@ -127,12 +234,6 @@ input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:l
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
 input[type=range]:disabled{opacity:.35}
 .val{min-width:46px;text-align:right;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.sw{position:relative;width:46px;height:27px;flex:none}
-.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;z-index:2;cursor:pointer}
-.sw i{position:absolute;inset:0;border-radius:20px;background:#2a1a50;transition:.2s}
-.sw i::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
-.sw input:checked+i{background:linear-gradient(135deg,var(--acc),var(--acc2))}
-.sw input:checked+i::after{transform:translateX(19px)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--deep);border-radius:14px;padding:4px}
 .seg.c4{grid-template-columns:repeat(4,1fr)}
 .seg button{border:0;border-radius:11px;padding:9px 4px;background:transparent;color:var(--mut);font-size:13px;font-weight:700;line-height:1.25;transition:.2s}
@@ -141,124 +242,12 @@ input[type=range]:disabled{opacity:.35}
 .cols{display:flex;gap:9px;flex:1;justify-content:flex-end}
 .cols button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff44;padding:0}
 .cols button.on{border-color:#fff;box-shadow:0 0 0 3px #a35cff88}
-.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
-.modal.on{display:flex}
-.modal>div{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 20px 20px;width:100%;max-width:340px;text-align:center}
-.modal h2{margin:12px 0 4px;font-size:19px;letter-spacing:-.2px}
-.mic{width:60px;height:60px;border-radius:20px;margin:0 auto;display:grid;place-items:center;font-size:30px;background:#3ddc9722;color:var(--ok)}
-.mic.bad{background:#ff5c8a22;color:var(--bad)}
-.mic.acc{background:#a35cff22;color:var(--hot)}
-.modal img{width:150px;height:150px;object-fit:contain;background:var(--deep);border-radius:14px;margin:8px auto 4px;display:none}
-.modal .btn{display:flex;margin-top:10px;width:100%}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 86px);transform:translateX(-50%) translateY(20px);background:#1a1033;border:1px solid var(--line);color:#fff;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;display:flex;gap:8px;align-items:center;max-width:92vw;box-shadow:0 8px 24px #000a}
-.toast.on{opacity:1;transform:translateX(-50%)}
-.toast svg.ok{color:var(--ok)}.toast svg.err{color:var(--bad)}
-/* ===== almacén y barra de progreso ===== */
-#jb{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 8px);z-index:35;background:#1a0f36f5;backdrop-filter:blur(14px);border:1.5px solid var(--acc);border-radius:18px;padding:11px 13px;box-shadow:0 10px 30px #000a}
-#jb.ok{border-color:var(--ok)}#jb.err{border-color:var(--bad)}
-#jb .t{font-size:13.5px;font-weight:800}
-#jb .s{font-size:12px;color:var(--mut);margin:3px 0 8px}
-#jb .bar{height:9px;border-radius:6px;background:#2a1a50;overflow:hidden}
-#jb .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--hot));transition:width .5s}
-#jb .f{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--mut)}
-#jb .btn{margin-top:9px;width:100%;padding:10px}
-body.job #ed{bottom:calc(var(--nav) + var(--jh,0px))}
-body.job .barra{bottom:calc(var(--nav) + var(--jh,0px) + 10px)}
-body.job .toast{bottom:calc(var(--nav) + var(--jh,0px) + 80px)}
-.alm h2{margin:4px 0 4px;font-size:18px;letter-spacing:-.2px}
-.alm h2 span{font-size:13px;font-weight:600;color:var(--hot)}
-.alm p{margin:0 0 12px;font-size:12.5px;color:var(--mut)}
-#jb{box-shadow:0 10px 30px #000a,0 0 26px #a35cff33}
-#jb .t{font-size:14.5px}
-#jb .bar{height:11px}
-#jb .bar i{background:linear-gradient(90deg,var(--acc2),var(--hot),var(--acc2));background-size:200% 100%;animation:sh 1.6s linear infinite;transition:width .3s}
-@keyframes sh{to{background-position:-200% 0}}
-#jb.ok .t{color:var(--ok)}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-height:100dvh}
-button,input,label,a{touch-action:manipulation}
-header,.barra,nav,#jb,.toast,.modal{-webkit-backdrop-filter:blur(14px)}
-.modal .btn.sec{background:transparent;color:var(--mut);box-shadow:none}
-.chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--mut);margin-top:12px}
-.chk input{width:18px;height:18px;accent-color:var(--acc)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ---- logo + brillo + login ---- */
-.lgo{position:relative;display:grid;place-items:center;overflow:hidden;flex:none}
-.lgo img{display:block;object-fit:cover}
-.lgo svg{display:none;color:var(--hot)}
-.lgo.nolg{background:#a35cff22}.lgo.nolg img{display:none}.lgo.nolg svg{display:block}
-.lgo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-130%);animation:lgbr 5s ease-in-out infinite}
-.lgo.sm{width:42px;height:42px;border-radius:13px;box-shadow:0 0 0 1px #a35cff55,0 4px 16px #a35cff44}
-.lgo.sm img{width:42px;height:42px}.lgo.sm svg{width:22px;height:22px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a4ff 60%,#e9d8ff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tbr 6s ease-in-out infinite}
-@keyframes tbr{0%{background-position:100% 0}35%,100%{background-position:-100% 0}}
-@keyframes lgbr{0%,55%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}
-@keyframes lgfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes lgpl{0%,100%{box-shadow:0 0 0 1px #a35cff66,0 8px 30px #a35cff55}50%{box-shadow:0 0 0 1px #d35cffaa,0 8px 46px #d35cff99}}
-#ml>div{max-width:330px;padding:30px 22px 22px;background:radial-gradient(260px 160px at 50% 0,#6a4bff33,transparent),var(--card)}
-#ml .lgo.big{width:92px;height:92px;border-radius:28px;margin:0 auto 4px;animation:lgfl 4s ease-in-out infinite,lgpl 3s ease-in-out infinite}
-#ml .lgo.big img{width:92px;height:92px;margin:0;background:none;border-radius:0}
-#ml .lgo.big svg{width:44px;height:44px}
-#ml.espera .lgo.big{animation:lgpl 1.4s ease-in-out infinite}
-#ml h2{margin:14px 0 6px;font-size:22px;font-weight:800}
-#ml p{margin:0 0 6px;line-height:1.45}
-#ml .btn{padding:15px 16px;font-size:15px;margin-top:14px}
-#ml .lgs{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
-#ml.espera .lgs{display:none}
-@media (prefers-reduced-motion:reduce){.lgo::after,header h1,#ml .lgo.big{animation:none!important}}
-</style><style id="v6css">/* V6-PARCHE */
-:root{--nav:env(safe-area-inset-bottom,0px)}
-nav,#p1,#p3,#p4{display:none!important}
-body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
-.tkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:700}
-.tkbar .btn{padding:8px 12px;font-size:13px}
-.tkbar .push{margin-left:auto}
-.tkbar.sin{border-color:var(--bad)}
-.tkmini{font-size:12px;font-weight:800;background:var(--card2);border-radius:12px;padding:6px 9px;white-space:nowrap}
-.tkmini.sin{color:var(--bad)}
-header .der{gap:8px}
-.pfc{border:1px solid var(--line);background:var(--card2);border-radius:22px;padding:5px 11px 5px 5px;min-height:38px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;max-width:42vw;color:var(--txt);white-space:nowrap}
-.pfc.sin{padding:8px 13px;border-color:var(--acc)}
-.pfc .nom{overflow:hidden;text-overflow:ellipsis}
-.ava{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2)) center/cover;color:#fff;font-weight:800}
-.ava.big{width:88px;height:88px;font-size:34px;margin:0 auto}
-.ver{width:16px;height:16px;flex:none;vertical-align:-2px}
-.ver circle{fill:#1d9bf0}
-.ver path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#mlg,#mpf{z-index:65}
-#m{z-index:72}
-.toast{z-index:75}
-#mlg>div,#mpf>div{max-height:92dvh;overflow-y:auto}
-#mlg textarea{resize:none;text-align:center;font-size:13px;margin-top:4px}
-.pasos{text-align:left;margin:12px 0;padding:0;list-style:none;counter-reset:ps;font-size:13.5px}
-.pasos li{counter-increment:ps;display:flex;gap:9px;align-items:center;padding:4px 0;color:var(--mut)}
-.pasos li::before{content:counter(ps);width:22px;height:22px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
-.pasos li.on{color:var(--txt);font-weight:700}
-.pasos li.on::before{background:var(--acc);color:#fff}
-.pasos li.ya::before{content:"✓";background:#12351d;color:var(--ok)}
-.pfl{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;font-weight:700}
-.pfl small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
-.lnk{border:0;background:none;color:var(--hot);font-size:12.5px;font-weight:700;padding:8px}
-#pfsl{text-align:left;font-size:12px;padding-bottom:6px}
-</style>
-<style>/*pi-v7*/
-#pfg{display:none!important}
-#pfver{position:relative}
-#pfx{position:absolute;top:0;right:0;width:36px;height:36px;min-height:0;padding:0;border-radius:50%}
-#pfout{margin-top:14px;width:100%}
-#g>*{cursor:pointer;transition:transform .15s,box-shadow .15s}
-#g>*:hover{transform:translateY(-3px);box-shadow:0 6px 16px #0006}
-#g>*:active{transform:scale(.93)}
 </style>
 </head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.4v.01"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
-<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.2 8.3L20 19M8.2 15.7L20 5"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6l11-6.8z" fill="currentColor"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
 <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.6 9a4 4 0 010 6M18.2 6.4a8 8 0 010 11.2"/></symbol>
@@ -271,197 +260,274 @@ header .der{gap:8px}
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.5-4 4 3.5 2.5-2 4 3"/></symbol>
-<symbol id="i-anim" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8.5 5v14M15.5 5v14M4 9.5h4.5M4 14.5h4.5M15.5 9.5H20M15.5 14.5H20"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 107.5-7.5c-2.2 0-4.2 1-5.6 2.5M4.5 4v4.5H9"/></symbol>
 <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
-<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a2 2 0 01-2 2H6a2 2 0 01-2-2zM4 13h4.5l1 2.5h5l1-2.5H20"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.2 8-4.2M12 11.4V21"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5V20M9 20h6"/></symbol>
 <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18M8 8l-5 4 5 4zM16 8l5 4-5 4z"/></symbol>
 <symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 7v10" stroke-dasharray="2 2.4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0114 0"/></symbol>
 </defs></svg>
 
-<header>
-  <div class="brand"><span class="lgo sm"><img src="img/logo.png" alt="" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span><div><h1>Star IA</h1><p>Tus stickers, a tu manera</p></div></div>
-  <div class="der">
-    <button class="mini" id="bs" aria-label="Sonidos"></button><span class="dot" id="dot"></span>
+<!-- ===== Barra superior ===== -->
+<header class="appbar">
+  <div class="brand">
+    <span class="lgo"><img src="img/logo.png" alt="" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span>
+    <div class="tx"><h1>Star IA</h1><p>Stickers con sonido</p></div>
+  </div>
+  <div class="acts">
+    <button class="tkpill" id="tkpill" aria-label="Mis tickets"><svg class="i"><use href="#i-ticket"/></svg><b id="tkp">…</b></button>
+    <button class="ibtn" id="pib" aria-label="Avisos"><svg class="i"><use href="#i-bell"/></svg><i id="pibn" hidden></i></button>
+    <button class="ibtn" id="bs" aria-label="Sonidos"></button>
+    <button class="pfc" id="pfc" aria-label="Iniciar sesión"></button>
   </div>
 </header>
-<div id="aviso" class="aviso" hidden></div>
+
 <div id="bot" class="bot" hidden></div>
 
-<section id="p1">
-  <div class="alm"><h2>☁️ Almacén <span id="tot"></span></h2>
-  <p>Stickers listos en la nube ☁️ Toca los que te gusten y Star IA te los manda a tu WhatsApp.</p></div>
-  <div class="chips" id="chips"></div>
-  <div id="g"></div>
-  <p class="vacio" id="vacio" hidden>No hay stickers para mostrar.</p>
-  <div class="barra"><span id="cuenta">Toca los stickers que quieras 👆</span>
-    <button class="btn" id="limpiar" hidden>Limpiar</button>
-    <button class="btn" id="mkpack" hidden>Pack</button>
-    <button class="btn pri" id="enviar" disabled>Enviar a mi WhatsApp</button></div>
-</section>
+<!-- ===== Inicio ===== -->
+<main id="home">
+  <div id="aviso" class="aviso" hidden></div>
 
-<section id="p2" hidden>
-  <div class="pick" id="up">
-    <label class="drop"><span class="big"><svg class="i"><use href="#i-film"/></svg></span>
-      <span><b>Video</b>Desde tu galería · máx. <span id="mx"></span> min · el sticker dura hasta <span id="ms"></span> s</span>
+  <section class="hero" id="hero">
+    <div class="row">
+      <div>
+        <div class="eyebrow">Tus tickets</div>
+        <div class="num"><b id="hn">–</b><span id="hm"></span></div>
+      </div>
+      <span class="st wait" id="pist">Conectando…</span>
+    </div>
+    <div class="meter"><i id="hbar"></i></div>
+    <div class="foot"><span id="hcap">Cargando…</span><button class="btn sm" id="hver">Ver tickets</button></div>
+  </section>
+
+  <div class="pick">
+    <label class="act"><span class="ic"><svg class="i"><use href="#i-film"/></svg></span>
+      <span class="tx"><b>Video</b><small>De tu galería · hasta <span id="mx"></span> min · sticker de <span id="ms"></span> s</small></span>
+      <svg class="i go"><use href="#i-go"/></svg>
       <input type="file" id="f" accept="video/*"></label>
-    <label class="drop alt"><span class="big"><svg class="i"><use href="#i-image"/></svg></span>
-      <span><b>Imagen con sonido</b>Elige una foto y ponle el audio que quieras</span>
+    <label class="act alt"><span class="ic"><svg class="i"><use href="#i-image"/></svg></span>
+      <span class="tx"><b>Imagen con sonido</b><small>Una foto y el audio que quieras</small></span>
+      <svg class="i go"><use href="#i-go"/></svg>
       <input type="file" id="fi" accept="image/*"></label>
   </div>
 
-  <div id="ed" hidden>
-    <div class="top">
-      <button class="mini" id="atras" aria-label="Cambiar archivo"><svg class="i"><use href="#i-back"/></svg></button>
-      <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
-      <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
-    </div>
-    <div class="stage" id="stg"><canvas id="cv" width="512" height="512"></canvas></div>
-    <div class="ctl">
-      <button class="pvb" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
-      <div class="trt"><span id="tr"></span><span id="trd"></span></div>
-    </div>
-    <div class="tlw" id="tlw"><div class="tli" id="tli">
-      <div class="ths" id="ths"></div>
-      <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
-      <div class="ph" id="ph"></div>
-    </div></div>
-    <input type="hidden" id="a" value="0"><input type="hidden" id="b" value="1">
+  <ol class="how">
+    <li><em>1</em><b>Elige</b>video o foto</li>
+    <li><em>2</em><b>Edita</b>tramo y texto</li>
+    <li><em>3</em><b>Publica</b>llega al grupo</li>
+  </ol>
+  <p class="pie" id="pie"></p>
+</main>
 
-    <div class="tools" id="tools">
-      <button data-t="enc" class="on"><svg class="i"><use href="#i-crop"/></svg>Encuadre</button>
-      <button data-t="txt"><svg class="i"><use href="#i-text"/></svg>Texto</button>
-      <button data-t="aud"><svg class="i"><use href="#i-vol"/></svg>Audio</button>
-      <button data-t="vel"><svg class="i"><use href="#i-speed"/></svg>Velocidad</button>
-      <button data-t="cal"><svg class="i"><use href="#i-sliders"/></svg>Calidad</button>
+<!-- ===== Editor ===== -->
+<div id="ed" hidden>
+  <div class="top">
+    <button class="mini" id="atras" aria-label="Cambiar archivo"><svg class="i"><use href="#i-back"/></svg></button>
+    <div class="chipt"><svg class="i"><use href="#i-clock"/></svg><span id="tc">0 s</span></div>
+    <button class="tkmini" id="tkmini" aria-label="Mis tickets">🎟️ …</button>
+    <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
+  </div>
+  <div class="stage" id="stg"><canvas id="cv" width="512" height="512"></canvas></div>
+  <div class="ctl">
+    <button class="pvb" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
+    <div class="trt"><span id="tr"></span><span id="trd"></span></div>
+  </div>
+  <div class="tlw" id="tlw"><div class="tli" id="tli">
+    <div class="ths" id="ths"></div>
+    <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
+    <div class="ph" id="ph"></div>
+  </div></div>
+  <input type="hidden" id="a" value="0"><input type="hidden" id="b" value="1">
+
+  <div class="tools" id="tools">
+    <button data-t="enc" class="on"><svg class="i"><use href="#i-crop"/></svg>Encuadre</button>
+    <button data-t="txt"><svg class="i"><use href="#i-text"/></svg>Texto</button>
+    <button data-t="aud"><svg class="i"><use href="#i-vol"/></svg>Audio</button>
+    <button data-t="vel"><svg class="i"><use href="#i-speed"/></svg>Velocidad</button>
+    <button data-t="cal"><svg class="i"><use href="#i-sliders"/></svg>Calidad</button>
+  </div>
+  <div class="pn">
+    <div class="pp" data-t="enc">
+      <div class="rowt"><svg class="i ico"><use href="#i-zoom"/></svg><input type="range" id="zm" min="0.5" max="4" step="0.05" value="1"></div>
+      <div class="btns">
+        <button class="btn" id="zr"><svg class="i"><use href="#i-reset"/></svg>Encajar</button>
+        <button class="btn" id="zl"><svg class="i"><use href="#i-crop"/></svg>Llenar</button>
+        <button class="btn" id="zf"><svg class="i"><use href="#i-flip"/></svg>Voltear</button>
+        <button class="btn" id="zg"><svg class="i"><use href="#i-rot"/></svg>Girar</button>
+      </div>
     </div>
-    <div class="pn">
-      <div class="pp" data-t="enc">
-        <div class="rowt"><svg class="i ico"><use href="#i-zoom"/></svg><input type="range" id="zm" min="0.5" max="4" step="0.05" value="1"></div>
-        <div class="btns">
-          <button class="btn" id="zr"><svg class="i"><use href="#i-reset"/></svg>Encajar</button>
-          <button class="btn" id="zl"><svg class="i"><use href="#i-crop"/></svg>Llenar</button>
-          <button class="btn" id="zf"><svg class="i"><use href="#i-flip"/></svg>Voltear</button>
-          <button class="btn" id="zg"><svg class="i"><use href="#i-rot"/></svg>Girar</button>
-        </div>
+    <div class="pp" data-t="txt" hidden>
+      <input class="inp" id="txt" maxlength="40" placeholder="Escribe el texto del sticker">
+      <div class="rowt"><span class="l">Tamaño</span><input type="range" id="tsz" min="0.5" max="2.5" step="0.05" value="1"><div class="cols" id="cols"></div></div>
+      <div class="hint">Arrastra el texto sobre el video para ubicarlo</div>
+    </div>
+    <div class="pp" data-t="aud" hidden>
+      <div class="rowt"><label class="sw"><input type="checkbox" id="snd" checked><i></i></label>
+        <svg class="i ico" id="vi"><use href="#i-vol"/></svg>
+        <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
+      <div class="btns">
+        <label class="btn" style="flex:2"><svg class="i"><use href="#i-note"/></svg><span id="anm">Sonido original</span><input type="file" id="fa" accept="audio/*,video/*" hidden></label>
+        <button class="btn" id="aq" style="flex:1">Quitar</button>
       </div>
-      <div class="pp" data-t="txt" hidden>
-        <input class="inp" id="txt" maxlength="40" placeholder="Escribe el texto del sticker">
-        <div class="rowt"><span class="l">Tamaño</span><input type="range" id="tsz" min="0.5" max="2.5" step="0.05" value="1"><div class="cols" id="cols"></div></div>
-        <div class="hint">Arrastra el texto sobre el video para ubicarlo</div>
+    </div>
+    <div class="pp" data-t="vel" hidden>
+      <div class="seg c4" id="vel">
+        <button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button>
       </div>
-      <div class="pp" data-t="aud" hidden>
-        <div class="rowt"><label class="sw"><input type="checkbox" id="snd" checked><i></i></label>
-          <svg class="i ico" id="vi"><use href="#i-vol"/></svg>
-          <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
-        <div class="btns">
-          <label class="btn" style="flex:2"><svg class="i"><use href="#i-note"/></svg><span id="anm">Sonido original</span><input type="file" id="fa" accept="audio/*,video/*" hidden></label>
-          <button class="btn" id="aq" style="flex:1">Quitar</button>
-        </div>
-      </div>
-      <div class="pp" data-t="vel" hidden>
-        <div class="seg c4" id="vel">
-          <button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button>
-        </div>
-        <div class="hint">Con 2× caben hasta el doble de segundos de video</div>
-      </div>
-      <div class="pp" data-t="cal" hidden>
-        <div class="seg" id="q">
-          <button data-q="alta">Alta<small>~900 KB</small></button>
-          <button data-q="media" class="on">Media<small>~450 KB</small></button>
-          <button data-q="baja">Baja<small>~250 KB</small></button>
-        </div>
+      <div class="hint">Con 2× caben hasta el doble de segundos de video</div>
+    </div>
+    <div class="pp" data-t="cal" hidden>
+      <div class="seg" id="q">
+        <button data-q="alta">Alta<small>~900 KB</small></button>
+        <button data-q="media" class="on">Media<small>~450 KB</small></button>
+        <button data-q="baja">Baja<small>~250 KB</small></button>
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<section id="p3" hidden>
-  <div id="hl"></div>
-  <p class="vacio" id="hv" hidden>Aquí verás lo que vayas creando y enviando.</p>
-</section>
+<!-- ===== Hoja: tickets ===== -->
+<div class="sheet-bg" id="mtk"><div class="sheet" role="dialog" aria-label="Tus tickets">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div class="sh-h"><span class="mi">🎟️</span><div><h2>Tus tickets</h2><p>Cada sticker gasta 1.</p></div></div>
+  <div class="ring" id="tkring"><div><span><b id="tkn">–</b><small id="tkm"></small></span></div></div>
+  <p class="cap" id="tkc"></p>
+  <button class="btn pri wide" id="tkob" hidden>🎁 Obtener tickets</button>
+  <div class="row2"><span class="ri">👤</span><span class="rt"><b>Sin cuenta</b><small>2 tickets</small></span><span class="ok">✓</span></div>
+  <div class="row2"><span class="ri">🔑</span><span class="rt"><b>WhatsApp vinculado</b><small>+5 tickets</small></span><span id="tkl"></span></div>
+  <div class="row2"><span class="ri">🎵</span><span class="rt"><b>Seguir en TikTok</b><small>+3 tickets</small></span><span id="tkt"></span></div>
+  <p class="foot">Se recargan solos con el tiempo.</p>
+</div></div>
 
-<section id="p4" hidden>
-  <div id="pk"></div>
-  <p class="vacio" id="pkv" hidden>Aún no tienes packs. En «Almacén» elige 2 o más y toca <b>Pack</b>.</p>
-</section>
+<!-- ===== Hoja: avisos ===== -->
+<div class="sheet-bg" id="mbz"><div class="sheet" role="dialog" aria-label="Avisos">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div class="sh-h"><span class="mi">🔔</span><div><h2>Avisos</h2><p>Lo último que pasó.</p></div></div>
+  <div id="bzl"></div>
+  <button class="btn wide" id="bzc">Borrar todo</button>
+</div></div>
 
-<nav>
-  <button id="t1" class="on"><svg class="i"><use href="#i-grid"/></svg>Almacén</button>
-  <button id="t2"><svg class="i"><use href="#i-cut"/></svg>Crear</button>
-  <button id="t3"><svg class="i"><use href="#i-clock"/></svg>Historial</button>
-  <button id="t4"><svg class="i"><use href="#i-box"/></svg>Packs</button>
-</nav>
+<!-- ===== Hoja: iniciar sesión ===== -->
+<div class="sheet-bg" id="mlg"><div class="sheet" role="dialog" aria-labelledby="lg-t">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div class="sh-h"><span class="mi">🔗</span><div><h2 id="lg-t">Vincular WhatsApp</h2><p id="lg-s">Opcional. El bot te etiqueta cuando tu sticker llegue al grupo.</p></div></div>
+  <div id="lg-pasos">
+    <ol class="pasos"><li id="ps1">Copia tu código</li><li id="ps2">Pégalo en el grupo y envíalo</li><li id="ps3">Espera la confirmación</li></ol>
+    <textarea class="inp" id="lgcod" rows="3" readonly aria-label="Tu código"></textarea>
+    <p class="note" id="lge" role="status"></p>
+    <button class="btn pri wide" id="lgir">Copiar y abrir grupo</button>
+    <button class="btn wide" id="lgcp" hidden>Copiar otra vez</button>
+  </div>
+  <div id="lg-aviso" hidden>
+    <p class="cap">Pega el código en el grupo y envíalo.</p>
+    <p class="note">Mantén presionado el cuadro de mensaje y elige «Pegar».</p>
+    <a class="btn pri wide" id="lgok" target="_blank" rel="noopener">Abrir el grupo</a>
+  </div>
+  <div id="lg-fin" hidden>
+    <p class="cap">Ya estás dentro ✨</p>
+    <p class="note">Te etiquetaré cuando tu sticker llegue al grupo.</p>
+  </div>
+</div></div>
 
-<div class="modal" id="m"><div>
-  <div class="mic" id="mi"></div>
-  <h2 id="mt"></h2>
-  <img id="mimg" alt="">
-  <p class="mut" id="mp"></p>
-  <a class="btn" href="#" id="mc">Entendido</a>
+<!-- ===== Hoja: mi cuenta ===== -->
+<div class="sheet-bg" id="mpf"><div class="sheet" role="dialog" aria-label="Mi cuenta">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div id="pfver" style="text-align:center">
+    <div class="ava big" id="pfa"></div>
+    <button class="lnk" id="pff">Cambiar foto</button><input type="file" id="pffi" accept="image/*" hidden>
+    <h2 style="margin:0 0 2px;font-size:20px"><span id="pfn"></span> <span id="pfck"></span></h2>
+    <p class="mut" id="pfnum" style="margin:0 0 10px" hidden></p>
+    <div class="pfl"><span>Avisarme con etiqueta<small id="pfts"></small></span><label class="sw"><input type="checkbox" id="pft" aria-label="Avisarme con etiqueta"><i></i></label></div>
+    <div class="pfl"><span>Mis tickets<small id="pfr"></small></span><b id="pftk"></b></div>
+    <div class="pfl"><span>Mis stickers<small id="pfsl" style="white-space:pre-line"></small></span><b id="pfsn"></b></div>
+    <div class="pfl"><span>Sonidos</span><label class="sw"><input type="checkbox" id="pfs" aria-label="Sonidos"><i></i></label></div>
+    <button class="btn bad wide" id="pfout">Cerrar sesión</button>
+    <p class="foot" id="pfv"></p>
+  </div>
+  <div id="pfconf" hidden style="text-align:center">
+    <div class="dlg"><div class="ico bad">⏻</div><h2>¿Cerrar sesión?</h2>
+    <p>Se borra tu vínculo con WhatsApp, tu foto y tu historial de este celular.</p>
+    <p class="note" id="pfce" role="status"></p>
+    <div class="bs"><button class="btn pri" id="pfsi">Sí, cerrar sesión</button><button class="btn sec" id="pfno">Volver</button></div></div>
+  </div>
 </div></div>
-<div class="modal" id="mpk"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-box"/></svg></div>
-  <h2>Nuevo pack</h2>
-  <p class="mut" id="pkc"></p>
-  <input class="inp" id="pkn" maxlength="24" placeholder="Nombre del pack" style="margin-top:10px">
-  <a class="btn pri" id="pkok" href="#">Guardar pack</a>
-  <a class="btn" id="pkno" href="#">Cancelar</a>
+
+<!-- ===== Aviso general ===== -->
+<div class="sheet-bg" id="dg"><div class="sheet dlg" role="dialog" aria-modal="true">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div class="ico" id="dg-i"></div>
+  <h2 id="dg-t"></h2>
+  <p id="dg-p"></p>
+  <div class="bs" id="dg-b"></div>
 </div></div>
-<div class="modal" id="ml" style="z-index:60;background:#07030ff5"><div>
-  <div class="lgo big"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></div>
-  <h2>Inicia sesión</h2>
-  <p class="mut" id="lp">Vincula tu WhatsApp para crear y recibir tus stickers.</p>
-  <button class="btn pri" id="lb"><svg class="i"><use href="#i-bubble"/></svg>Iniciar sesión con WhatsApp</button>
-  <small class="lgs">🔒 Sin contraseña · toma unos segundos</small>
-</div></div>
-<div class="modal" id="mb" style="z-index:70"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
-  <h2>Ábrelo en tu navegador 🌐</h2>
-  <p class="mut" id="mbp"></p>
-  <a class="btn pri" href="#" id="mbcp">Copiar link</a>
-  <a class="btn" href="#" id="mbch" hidden>Abrir en Chrome</a>
-  <a class="btn sec" href="#" id="mbx">Seguir aquí (puede fallar)</a>
-</div></div>
-<div class="modal" id="mq" style="z-index:70"><div>
-  <div class="mic acc"><svg class="i"><use href="#i-globe"/></svg></div>
-  <h2>Tu sticker será público 🌍</h2>
-  <p class="mut">Se publica en el grupo de Star IA y todos podrán verlo. También se guarda en el almacén para que otros lo usen.</p>
-  <a class="btn pri" href="#" id="mqok">Sí, publicar</a>
-  <a class="btn sec" href="#" id="mqno">Ahora no</a>
-</div></div>
+
+<!-- ===== Pantalla de carga ===== -->
+<div class="boot on" id="boot">
+  <span class="lgo"><img src="img/logo.png" alt="Star IA" onerror="this.parentNode.classList.add('nolg')"><svg class="i"><use href="#i-bubble"/></svg></span>
+  <h2 id="bt">Conectando…</h2>
+  <p class="mut" id="bp">Un momento ✨</p>
+  <div class="spin"></div>
+</div>
+
 <div id="jb" hidden></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ======== CONFIGURA ESTO ======== */
+/* ============================== CONFIGURACIÓN ============================== */
+const VERSION = "14.0";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
-let WA_NUM = "51952102023";
-const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 5, LIM_MIN = 5;   // MAX_SEL y LIM_MIN = stickers del almacén por minuto (igual que PRIV_MAX_STICKERS en web_pedidos.py)
+const TIKTOK = "https://www.tiktok.com/@starking_hxp";
+const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200;
 const MARCA = "Creado por Star IA";
-let MARCA_COD = "";   // código 123-456 del sticker que se está creando
-function codigoSticker() { const r = () => String(Math.floor(Math.random() * 1000)).padStart(3, "0"); return r() + "-" + r(); }
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
-/* ================================ */
+let MARCA_COD = "";   // código 123-456 del sticker que se está creando
+function codigoSticker() { const r = () => String(Math.floor(Math.random() * 1000)).padStart(3, "0"); return r() + "-" + r(); }
 
+/* ============================== UTILIDADES ============================== */
 const $ = id => document.getElementById(id);
 const ic = (n, c) => `<svg class="i${c ? " " + c : ""}"><use href="#i-${n}"/></svg>`;
-let T = null;   // id del usuario (se llena al entrar con WhatsApp)
-let JOB = null; // envío en curso (barra de progreso)
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-const EN_APP = /StarIA/i.test(navigator.userAgent);
+const borrarLocal = k => { try { localStorage.removeItem(k); } catch (e) {} };
+const jget = (k, d) => { try { return JSON.parse(ls.get(k) || "") || d; } catch (e) { return d; } };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const hace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "ahora" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + Math.round(m / 1440) + " d"; };
+const abierto = id => $(id).classList.contains("on");
+const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
+const hist = (k, d) => { const h = jget("hist", []); h.unshift({ t: Date.now(), k, ...d }); ls.set("hist", JSON.stringify(h.slice(0, 30))); };
+async function copiar(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) { try { const x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(x); x.select(); const ok = document.execCommand("copy"); x.remove(); return ok; } catch (y) { return false; } }
+}
+
+/* ============================== ENTORNO ============================== */
+const UA = navigator.userAgent, ES_ANDROID = /Android/i.test(UA), ES_IOS = /iPhone|iPad|iPod/i.test(UA);
+const EN_APP = /StarIA/i.test(UA);
+const EN_OTRA_APP = !EN_APP && /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\/|Twitter|Messenger|; wv\)/i.test(UA);
+const SIN_WEBP = (() => { try { return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") !== 0; } catch (e) { return true; } })();
+const LENTO = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 if (EN_APP) document.body.classList.add("app");
 $("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
+$("pie").textContent = "Star IA · versión " + VERSION;
+$("pfv").textContent = "Star IA · versión " + VERSION;
+document.title = "Star IA · Stickers";
+console.log("Star IA web v" + VERSION);
+if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
 
-/* ---------- sonidos de la interfaz ---------- */
+/* ---------- estado global ---------- */
+let T = null, UID = null, EST = null, TK = null, WA = null, GLINK = "", JOB = null, WL = null;
+let tok = null, tokExp = 0;
+
+/* ============================== SONIDOS ============================== */
 let SON = ls.get("snd") !== "0", uiAc = null;
 const NOTAS = { toque: [[880, .045]], rec: [[740, .06]], listo: [[659, .08], [880, .08], [1319, .17]],
   error: [[330, .14], [220, .23]], mensaje: [[988, .07], [1319, .12]], conectado: [[523, .09], [784, .14]] };
@@ -479,35 +545,101 @@ function snd(n) {
     if (n === "listo" && !EN_APP && navigator.vibrate) navigator.vibrate(40);
   } catch (e) {}
 }
-function pintarSnd() { $("bs").innerHTML = ic(SON ? "vol" : "mute"); }
-$("bs").onclick = () => { SON = !SON; ls.set("snd", SON ? "1" : "0"); pintarSnd(); if (SON) snd("toque"); };
-window.setSonido = on => { SON = !!on; pintarSnd(); };
+function pintarSnd() { $("bs").innerHTML = ic(SON ? "vol" : "mute"); $("pfs").checked = SON; }
+function cambiarSnd(on) { SON = on; ls.set("snd", SON ? "1" : "0"); pintarSnd(); if (SON) snd("toque"); }
+$("bs").onclick = () => cambiarSnd(!SON);
+$("pfs").onchange = () => cambiarSnd($("pfs").checked);
+window.setSonido = on => { SON = !!on; pintarSnd(); };   // lo usa la app nativa
+window.irTab = () => {};                                  // compatibilidad con la app nativa
 pintarSnd();
 
-function aviso(t) { const a = $("aviso"); a.hidden = false; a.innerHTML = ic("warn"); const s = document.createElement("span"); s.textContent = t; a.appendChild(s); }
+/* ============================== AVISOS Y PANELES ============================== */
+function aviso(t) {
+  const a = $("aviso"); a.hidden = false; a.innerHTML = ic("warn");
+  const s = document.createElement("span"); s.textContent = t; a.appendChild(s);
+  const b = document.createElement("button"); b.className = "btn sm"; b.textContent = "Reintentar"; b.onclick = () => location.reload(); a.appendChild(b);
+}
 let tt = null;
-function toast(t, k) { if (k === "ok") snd("listo"); else if (k === "err") snd("error");
-  const e = $("toast"); e.innerHTML = k ? ic(k === "err" ? "warn" : "check", k) : ""; const s = document.createElement("span"); s.textContent = t; e.appendChild(s);
-  e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2400); }
-function tab(n) { parar(); n = +n || 1;
-  for (let i = 1; i <= 4; i++) { $("p" + i).hidden = n != i; $("t" + i).classList.toggle("on", n == i); }
-  document.body.classList.toggle("edit", n == 2 && !$("ed").hidden);
-  if (n == 2 && !$("ed").hidden) requestAnimationFrame(() => { fit(); montarTL(); marcar(); });
-  if (n == 3) pintarHist(); if (n == 4) pintarPacks(); scrollTo(0, 0); }
-for (let i = 1; i <= 4; i++) $("t" + i).onclick = () => { snd("toque"); tab(i); };
-window.irTab = n => tab(n);
-const rango = e => e.style.setProperty("--v", ((e.value - e.min) / (e.max - e.min) * 100) + "%");
+function toast(t, k) {
+  if (k === "ok") snd("listo"); else if (k === "err") snd("error");
+  if (k) bzAdd(t, k);
+  const e = $("toast"); e.innerHTML = k ? ic(k === "err" ? "warn" : "check", k) : "";
+  const s = document.createElement("span"); s.textContent = t; e.appendChild(s);
+  e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2600);
+}
+let bt = null;   // globito del bot (lo usa también la app nativa)
+window.botMsg = m => {
+  const e = $("bot"); e.className = "bot " + (m.k || "info"); e.innerHTML = "";
+  const p = document.createElement("p"); p.textContent = m.tx; e.appendChild(p);
+  e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 8000);
+};
+$("bot").onclick = () => { $("bot").hidden = true; };
 
-/* ---------- Firebase (REST) ---------- */
-let tok = null, tokExp = 0, UID = null;
+const abrirS = id => $(id).classList.add("on");
+const cerrarS = id => $(id).classList.remove("on");
+let DLG_CIERRE = null;
+function cerrarDlg() { cerrarS("dg"); const f = DLG_CIERRE; DLG_CIERRE = null; if (f) f(); }
+document.addEventListener("click", e => {
+  const x = e.target.closest("[data-x]");
+  if (x) { const bg = x.closest(".sheet-bg"); if (bg.id === "dg") cerrarDlg(); else bg.classList.remove("on"); return; }
+  if (e.target.classList && e.target.classList.contains("sheet-bg")) { if (e.target.id === "dg") cerrarDlg(); else e.target.classList.remove("on"); }
+});
+/* ventana de aviso: dialogo({k, ico, titulo, texto, botones:[{t, pri, sec, fn, href, keep}], alCerrar}) */
+function dialogo(o) {
+  const i = $("dg-i"); i.className = "ico " + (o.k || ""); i.innerHTML = o.ico || "";
+  $("dg-t").textContent = o.titulo || ""; $("dg-p").textContent = o.texto || "";
+  DLG_CIERRE = o.alCerrar || null;
+  const c = $("dg-b"); c.innerHTML = "";
+  (o.botones && o.botones.length ? o.botones : [{ t: "Entendido", pri: 1 }]).forEach(b => {
+    const e = document.createElement(b.href ? "a" : "button"); e.className = "btn" + (b.pri ? " pri" : "") + (b.sec ? " sec" : ""); e.textContent = b.t;
+    if (b.href) { e.href = b.href; e.target = "_blank"; e.rel = "noopener"; }
+    e.onclick = ev => { if (!b.href) ev.preventDefault(); if (b.fn) b.fn(e, ev); if (!b.keep) { DLG_CIERRE = null; cerrarS("dg"); if (b.fn === undefined && o.alCerrar) o.alCerrar(); } };
+    c.appendChild(e);
+  });
+  abrirS("dg");
+}
+const modal = (ok, titulo, texto) => dialogo({ k: ok ? "ok" : "bad", ico: ic(ok ? "check" : "warn"), titulo, texto });
+function confirmarPublico() {
+  return new Promise(res => {
+    let hecho = false; const fin = v => { if (!hecho) { hecho = true; res(v); } };
+    dialogo({ k: "", ico: "🌍", titulo: "Tu sticker será público", texto: "Se publica en el grupo de Star IA y queda en el almacén para todos.",
+      botones: [{ t: "Publicar", pri: 1, fn: () => fin(true) }, { t: "Ahora no", sec: 1, fn: () => fin(false) }], alCerrar: () => fin(false) });
+  });
+}
+
+/* ---------- buzón de avisos ---------- */
+const bzGet = () => jget("pi_buzon", []);
+function bzAdd(t, k) { ls.set("pi_buzon", JSON.stringify([{ t: String(t), k, f: Date.now() }].concat(bzGet()).slice(0, 20))); bzMarca(); if (abierto("mbz")) bzPintar(); }
+function bzMarca() {
+  const visto = +ls.get("pi_visto") || 0, n = bzGet().filter(a => a.f > visto).length;
+  $("pibn").hidden = !n; $("pibn").textContent = n > 9 ? "9+" : n;
+}
+function bzPintar() {
+  const c = $("bzl"), av = bzGet(); c.innerHTML = ""; $("bzc").hidden = !av.length;
+  if (!av.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Todavía no tienes avisos."; c.appendChild(p); return; }
+  av.forEach(a => {
+    const d = document.createElement("div"); d.className = "bz";
+    const i = document.createElement("span"); i.textContent = a.k === "err" ? "⚠️" : "✅";
+    const x = document.createElement("div"); x.textContent = a.t;
+    const s = document.createElement("small"); s.textContent = hace(a.f); x.appendChild(s);
+    d.append(i, x); c.appendChild(d);
+  });
+}
+$("pib").onclick = () => { snd("toque"); ls.set("pi_visto", String(Date.now())); bzMarca(); bzPintar(); abrirS("mbz"); };
+$("bzc").onclick = () => { ls.set("pi_buzon", "[]"); bzMarca(); bzPintar(); };
+bzMarca();
+
+/* ============================== FIREBASE (REST) ============================== */
 async function auth() {
   if (tok && Date.now() < tokExp - 300000) return tok;
   const rt = ls.get("rt");
   if (rt) {
-    const r = await (await fetch("https://securetoken.googleapis.com/v1/token?key=" + FB_KEY, { method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(rt) })).json();
-    if (r.id_token) { tok = r.id_token; UID = r.user_id; tokExp = Date.now() + r.expires_in * 1000; ls.set("rt", r.refresh_token); return tok; }
+    try {
+      const r = await (await fetch("https://securetoken.googleapis.com/v1/token?key=" + FB_KEY, { method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(rt) })).json();
+      if (r.id_token) { tok = r.id_token; UID = r.user_id; tokExp = Date.now() + r.expires_in * 1000; ls.set("rt", r.refresh_token); return tok; }
+    } catch (e) {}
   }
   const r = await (await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FB_KEY, { method: "POST",
     headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' })).json();
@@ -519,168 +651,291 @@ async function fb(met, ruta, datos) {
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r.json();
 }
+const pedir = a => fb("POST", "pedidos/" + T, { accion: a, t: { ".sv": "timestamp" } }).then(() => setTimeout(sync, 2500))
+  .catch(() => toast("No se pudo. Inténtalo otra vez.", "err"));
+const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+function nuevoCodigo() { const b = new Uint8Array(28); crypto.getRandomValues(b); return Array.from(b, x => ABC[x % ABC.length]).join(""); }
 
-/* ---------- avisos ---------- */
-function modal(ok, titulo, texto, vista) {
-  const mi = $("mi"); mi.className = "mic" + (ok ? "" : " bad"); mi.innerHTML = ic(ok ? "check" : "warn");
-  $("mt").textContent = titulo; $("mp").textContent = texto;
-  const im = $("mimg"); if (vista) { im.src = vista; im.style.display = "block"; } else { im.style.display = "none"; }
-  $("m").classList.add("on");
+/* ============================== TICKETS ============================== */
+function tkInfo() {
+  if (!TK) return { n: null, mx: null, s: -1 };
+  const mx = +TK.max || 0; let n = Math.max(0, Math.floor(+TK.f || 0)); if (mx) n = Math.min(mx, n);
+  return { n, mx, s: TK.listo ? Math.max(0, Math.ceil((+TK.listo - Date.now()) / 1000)) : -1 };
 }
-$("mc").onclick = e => { e.preventDefault(); $("m").classList.remove("on"); };
-function listo(txt) { toast(txt, "ok"); }
-const VENCIDO = "Tu sesión se cerró. Vuelve a entrar con WhatsApp.";
+function tkCaption(t) {
+  if (t.n === null) return "Cargando…";
+  if (t.s === 0) return "🎁 ¡Tu recarga está lista!";
+  if (t.s > 0) return "⏳ Próximo ticket en " + fmtT(t.s);
+  return t.n >= t.mx ? "Tienes todos tus tickets" : "Se recargan con el tiempo";
+}
+let obtHasta = 0, segHasta = 0, PEDIDO_OB = 0;
+function refrescar() {
+  const t = tkInfo(), sin = t.n !== null && t.n < 1;
+  /* barra, inicio y editor */
+  $("tkp").textContent = t.n === null ? "…" : t.n + "/" + t.mx;
+  $("tkpill").classList.toggle("sin", sin);
+  $("tkmini").textContent = "🎟️ " + (t.n === null ? "…" : t.n + "/" + t.mx); $("tkmini").classList.toggle("sin", sin);
+  $("hn").textContent = t.n === null ? "–" : t.n; $("hm").textContent = t.n === null ? "" : "de " + t.mx;
+  $("hbar").style.width = (t.mx ? Math.min(100, t.n / t.mx * 100) : 0) + "%";
+  $("hero").classList.toggle("sin", sin);
+  $("hcap").textContent = sin && t.s > 0 ? "Sin tickets · recarga en " + fmtT(t.s) : tkCaption(t);
+  /* hoja de tickets */
+  if (abierto("mtk")) {
+    $("tkn").textContent = t.n === null ? "–" : t.n; $("tkm").textContent = t.n === null ? "" : "de " + t.mx;
+    $("tkring").style.setProperty("--p", t.mx ? Math.min(100, t.n / t.mx * 100) : 0);
+    $("tkc").textContent = tkCaption(t);
+    $("tkob").hidden = t.s !== 0; $("tkob").disabled = Date.now() < obtHasta; $("tkob").textContent = Date.now() < obtHasta ? "Obteniendo…" : "🎁 Obtener tickets";
+    const l = $("tkl"); l.innerHTML = "";
+    if (WA) l.innerHTML = '<span class="ok">✓</span>'; else { const b = document.createElement("button"); b.className = "btn pri"; b.textContent = "Vincular"; b.onclick = () => { cerrarS("mtk"); lgAbrir(); }; l.appendChild(b); }
+    const q = $("tkt"); q.innerHTML = "";
+    if (TK && TK.tt) q.innerHTML = '<span class="ok">✓</span>';
+    else { const b = document.createElement("button"); b.className = "btn pri"; const esp = Date.now() < segHasta;
+      b.textContent = esp ? "Verificando…" : "Seguir"; b.disabled = esp;
+      b.onclick = () => { window.open(TIKTOK, "_blank", "noopener"); segHasta = Date.now() + 25000; pedir("seguir"); refrescar(); }; q.appendChild(b); }
+  }
+  if (abierto("mpf") && WA) pfTokens();
+  /* estado del bot */
+  const ok = Date.now() - visto < 60000, verif = Date.now() - inicio < 60000, p = $("pist");
+  const cl = "st " + (ok ? "ok" : verif ? "wait" : "bad"); if (!p.className.startsWith(cl)) p.className = cl;
+  p.textContent = ok ? "Bot conectado" : verif ? "Conectando…" : "Bot sin conexión";
+}
+function abrirTickets() {
+  snd("toque"); abrirS("mtk"); refrescar();
+  if (T && EST && Date.now() - PEDIDO_OB > 20000) { PEDIDO_OB = Date.now(); pedir("obtener"); }
+}
+$("tkpill").onclick = abrirTickets; $("hver").onclick = abrirTickets; $("tkmini").onclick = abrirTickets;
+$("tkob").onclick = () => { obtHasta = Date.now() + 4000; refrescar(); pedir("obtener"); };
+setInterval(refrescar, 1000);
 
-/* globito del bot (lo que te avisa cuando tu sticker ya está en el grupo) */
-let bt = null;
-window.botMsg = m => {
-  const e = $("bot"); e.className = "bot " + (m.k || "info"); e.innerHTML = "";
-  const p = document.createElement("p"); p.textContent = m.tx; e.appendChild(p);
-  e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 8000);
-};
-
-/* ---------- historial y packs ---------- */
-const jget = (k, d) => { try { return JSON.parse(ls.get(k) || "") || d; } catch (e) { return d; } };
-const hist = (k, d) => { const h = jget("hist", []); h.unshift({ t: Date.now(), k, ...d }); ls.set("hist", JSON.stringify(h.slice(0, 30))); };
-const hace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "ahora" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + Math.round(m / 1440) + " d"; };
-function fila(icono, texto, sub, btns) {
-  const d = document.createElement("div"); d.className = "fila";
-  const i = document.createElement("div"); i.className = "ico2"; i.innerHTML = ic(icono); d.appendChild(i);
-  const x = document.createElement("div"); x.className = "tx"; x.textContent = texto;
-  const s = document.createElement("small"); s.textContent = sub; x.appendChild(s); d.appendChild(x);
-  for (const [t, fn, pri] of btns) { const b = document.createElement("button"); b.className = "btn" + (pri ? " pri" : ""); b.textContent = t; b.onclick = () => { snd("toque"); fn(); }; d.appendChild(b); }
-  return d;
-}
-function pintarHist() {
-  const h = jget("hist", []), c = $("hl"); c.innerHTML = ""; $("hv").hidden = h.length > 0;
-  h.forEach(x => {
-    if (x.k === "enviar") c.appendChild(fila("inbox", `Pediste ${x.ids.length} sticker(s) a tu WhatsApp`, hace(x.t), [["Repetir", () => enviarIds(x.ids), true]]));
-    else c.appendChild(fila("magic", "Creaste un sticker", hace(x.t) + " · " + x.kb + " KB" + (x.son ? " · con sonido" : ""), []));
-  });
-}
-function pintarPacks() {
-  const p = jget("packs", []), c = $("pk"); c.innerHTML = ""; $("pkv").hidden = p.length > 0;
-  p.forEach((x, i) => {
-    const d = fila("box", x.n, x.ids.length + " sticker(s)", [["Enviar", () => enviarIds(x.ids.slice(0, MAX_SEL)), true], ["✕", () => { p.splice(i, 1); ls.set("packs", JSON.stringify(p)); pintarPacks(); }]]);
-    const mp = document.createElement("div"); mp.className = "mp";
-    for (const id of x.ids.slice(0, 2)) { const s = CAT.find(z => z.id === id); if (s) { const im = document.createElement("img"); im.src = s.img; im.loading = "lazy"; mp.appendChild(im); } }
-    if (mp.children.length) d.insertBefore(mp, d.children[1]);
-    c.appendChild(d);
-  });
-}
-$("mkpack").onclick = () => { snd("toque"); $("pkc").textContent = SEL.size + " stickers en este pack"; $("pkn").value = ""; $("mpk").classList.add("on"); };
-$("pkno").onclick = e => { e.preventDefault(); $("mpk").classList.remove("on"); };
-$("pkok").onclick = e => { e.preventDefault(); const p = jget("packs", []);
-  p.unshift({ n: $("pkn").value.trim() || "Pack " + (p.length + 1), ids: [...SEL] }); ls.set("packs", JSON.stringify(p.slice(0, 30)));
-  $("mpk").classList.remove("on"); SEL.clear(); pintar(); toast("Pack guardado", "ok"); tab(4); };
-
-/* ---------- audio de las tarjetas ---------- */
-let audioAct = null, btnAct = null;
-function parar() {
-  if (audioAct) { audioAct.onended = audioAct.onerror = null; audioAct.pause(); audioAct = null; }
-  if (btnAct) { btnAct.innerHTML = ic("vol"); btnAct.classList.remove("on"); btnAct.setAttribute("aria-label", "Oír"); btnAct = null; }
-}
-function sonar(url, btn) {
-  if (btnAct === btn) return parar();
-  parar();
-  const au = new Audio(url); au.loop = false;
-  audioAct = au; btnAct = btn;
-  btn.innerHTML = ic("mute"); btn.classList.add("on"); btn.setAttribute("aria-label", "Silenciar");
-  au.onended = au.onerror = () => { if (audioAct === au) parar(); };
-  au.play().catch(() => { if (audioAct === au) parar(); });
+function tkIntro() {
+  if (ls.get("tkintro5")) return; ls.set("tkintro5", "1");
+  dialogo({ k: "", ico: "✨", titulo: "Bienvenido a Star IA", texto: "Cada sticker gasta 1 ticket 🎟️ y se recargan con el tiempo. Iniciar sesión es opcional: sirve para que el bot te etiquete." });
 }
 
-/* ---------- catálogo ---------- */
-let CAT = [], EST = null, filtro = "todos"; const SEL = new Set();
-const TIPOS = { todos: "Todos", sonido: ic("vol") + "Con sonido", animado: ic("anim") + "Animados", estatico: ic("image") + "Imágenes" };
-const coincide = (s, k) => k == "todos" || s.tipo.startsWith(k);
-function chips() {
-  $("chips").innerHTML = Object.entries(TIPOS).map(([k, v]) =>
-    `<button data-k="${k}" class="${k == filtro ? "on" : ""}">${v}${CAT.length ? " · " + CAT.filter(s => coincide(s, k)).length : ""}</button>`).join("");
-}
-$("chips").onclick = e => { const b = e.target.closest("button"); const k = b && b.dataset.k; if (!k) return; snd("toque"); filtro = k; chips(); pintar(); };
-const ruta = k => k.split("/").map(encodeURIComponent).join("/");
-
-function esqueleto() { $("g").innerHTML = '<div class="sk"></div>'.repeat(12); }
-async function cargar() {
+/* ============================== SINCRONIZACIÓN CON EL BOT ============================== */
+let SYNC = false, vivo = null, visto = 0, evUlt = null, evBase = false, ULT_FIN = 0; const inicio = Date.now();
+async function sync() {
+  if (!T || !EST || SYNC) return; SYNC = true;
   try {
-    const n = await fb("GET", "config/numero");
-    if (typeof n === "string" && /^\d{8,15}$/.test(n)) WA_NUM = n;
+    const e = await fb("GET", "estado/" + T);
+    if (!e) return;
+    EST = e;                                   // renueva también los enlaces de subida
+    if (e.tk && typeof e.tk === "object") TK = e.tk;
+    aplicarWA(e.wa);
+    if (e.vivo && vivo !== null && e.vivo !== vivo) visto = Date.now();
+    vivo = e.vivo || 0;
+    const n = e.nota;
+    if (n && String(n.id) !== ls.get("pi_nota")) { ls.set("pi_nota", String(n.id)); bzAdd(n.tx, "err"); dialogo({ ico: "🔔", titulo: "Aviso", texto: n.tx }); }
+    const v = e.ev;
+    if (!evBase) { evBase = true; evUlt = v; }
+    else if (v && v !== evUlt) {
+      evUlt = v; const k = String(v).split("-")[0], p = $("pist");
+      p.classList.remove("pulso"); void p.offsetWidth; p.classList.add("pulso");
+      if (!JOB && Date.now() - ULT_FIN >= 8000) {
+        const mm = e.msg;
+        if (mm && mm.tx && String(mm.id) === String(v).split("-")[1]) { window.botMsg(mm); snd(k === "ok" ? "listo" : k === "err" ? "error" : "mensaje"); }
+        else if (k === "ok") toast("¡Listo! Ya está en el grupo", "ok"); else if (k === "err") toast("Algo falló. Inténtalo otra vez.", "err"); else toast("Star IA recibió tu pedido");
+      }
+    }
+    refrescar();
+  } catch (x) {} finally { SYNC = false; }
+}
+setInterval(() => { if (!document.hidden) sync(); }, 4000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { sync(); if (LG.cod) lgRevisar(); } else if (ocupado && !$("pv").dataset.on) {} });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ocupado && !$("pv").dataset.on) toast("Mantén esta pantalla abierta mientras se crea el sticker", "err"); });
+async function latidoWeb() {
+  if (!T || !EST || document.hidden) return;
+  try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: { ".sv": "timestamp" } }); } catch (e) {}
+}
+setInterval(latidoWeb, 30000); setTimeout(latidoWeb, 3000);
+async function leerLinkGrupo() {
+  try { const g = await fb("GET", "config/grupo"); if (typeof g === "string" && /^https?:/.test(g)) { GLINK = g; return true; } } catch (e) {}
+  return false;
+}
+setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link aparece solo cuando el bot lo publica
+
+/* ============================== CUENTA (login opcional + perfil) ============================== */
+var LG = { cod: "", hasta: 0, tmr: null, enviado: 0, ocupado: false, turno: 0 };
+var PF = { foto: ls.get("foto") || "", tag: 0, saliendo: false };
+const CHECK = '<svg class="ver" viewBox="0 0 24 24" role="img" aria-label="Verificado"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.3 3.3L17 9"/></svg>';
+function avatar(el) {
+  if (PF.foto) { el.textContent = ""; el.style.backgroundImage = "url(" + PF.foto + ")"; return; }
+  el.style.backgroundImage = "";
+  el.textContent = (Array.from(String((WA && WA.n) || "").trim())[0] || "★").toUpperCase();
+}
+function pfChip() {
+  const c = $("pfc"); c.innerHTML = ""; c.classList.toggle("ok", !!WA);
+  if (!WA) { c.setAttribute("aria-label", "Iniciar sesión"); c.innerHTML = ic("user") + '<span class="nom">Entrar</span>'; return; }
+  c.setAttribute("aria-label", "Mi cuenta");
+  const a = document.createElement("span"); a.className = "ava"; avatar(a);
+  const n = document.createElement("span"); n.className = "nom"; n.textContent = WA.n || "Mi cuenta";
+  c.append(a, n); c.insertAdjacentHTML("beforeend", CHECK);
+}
+let WAJ = "";
+function aplicarWA(v) {
+  const nuevo = v && typeof v === "object" ? v : null;
+  if (nuevo) {
+    const antes = !!WA; WA = nuevo; if (nuevo.n) ls.set("pi_nombre", nuevo.n);
+    const j = JSON.stringify(nuevo);
+    if (!antes) {
+      borrarLocal("salir"); if (!ls.get("desde")) ls.set("desde", String(Date.now()));
+      if (LG.cod || LG.enviado) {
+        clearInterval(LG.tmr); LG.cod = ""; LG.enviado = 0;
+        if (abierto("mlg")) { snd("listo"); lgVista("fin"); } else toast("WhatsApp vinculado", "ok");
+      }
+    }
+    if (j !== WAJ) { WAJ = j; pfChip(); if (abierto("mpf") && !PF.saliendo) pfPintar(); }
+  } else if (WA || ls.get("salir")) pfOlvidar();
+}
+/* ---- iniciar sesión ---- */
+function lgPaso(n) { for (let i = 1; i <= 3; i++) { const li = $("ps" + i); li.classList.toggle("on", i === n); li.classList.toggle("ya", i < n); } }
+function lgVista(v) {
+  $("lg-pasos").hidden = v !== "pasos"; $("lg-aviso").hidden = v !== "aviso"; $("lg-fin").hidden = v !== "fin";
+  $("lg-t").textContent = v === "fin" ? "¡Listo, " + ((WA && WA.n) || "") + "!" : "Vincular WhatsApp";
+  $("lg-s").hidden = v === "fin";
+}
+function lgEstado() {
+  const b = $("lgir"), hay = !!LG.cod;
+  b.disabled = LG.ocupado; b.hidden = !!LG.enviado; $("lgcp").hidden = !LG.enviado;
+  if (LG.ocupado) { b.textContent = "Preparando tu código…"; $("lge").textContent = ""; return; }
+  b.textContent = hay && GLINK ? "Copiar y abrir grupo" : "Reintentar";
+  if (!hay) $("lge").textContent = "No pude preparar tu código. Revisa tu conexión.";
+  else if (!GLINK) $("lge").textContent = "El grupo aún no está listo. Reintenta en un momento.";
+  else if (LG.enviado) $("lge").textContent = Date.now() - LG.enviado > 60000
+    ? "⏳ Aún no llega. Revisa que lo enviaste en el grupo."
+    : "⏳ Esperando al bot…";
+  else $("lge").textContent = "Toca el botón: copio el texto y abro el grupo.";
+  lgPaso(LG.enviado ? 3 : 1);
+}
+async function lgCodigo() {
+  if (LG.ocupado) return;
+  LG.ocupado = true; LG.cod = ""; LG.enviado = 0; $("lgcod").value = ""; lgEstado();
+  try {
+    if (!GLINK) await leerLinkGrupo();
+    const cod = "wa_" + nuevoCodigo().slice(0, 25);
+    await auth();
+    await fb("PUT", "login/" + cod, { t: { ".sv": "timestamp" }, uid: UID });
+    LG.cod = cod; LG.hasta = Date.now() + 870000;
+    $("lgcod").value = "🔗 Vinculación Star IA\nSTAR-" + cod;
+    clearInterval(LG.tmr); LG.tmr = setInterval(lgRevisar, 2500);
   } catch (e) {}
-  chips();
-  esqueleto();
-  try {
-    await auth(); T = UID;
-    EST = await fb("GET", "estado/" + T);
-    if (!EST) { mostrarLogin(); return pintar(); }
-    ocultarLogin();
-    let c = null; try { c = JSON.parse(ls.get("cat") || "null"); } catch (e) {}
-    if (!c || Date.now() - c.t > 600000) { c = { t: Date.now(), d: await fb("GET", "catalogo") }; ls.set("cat", JSON.stringify(c)); }
-    const d = c.d || {}, b = d.bases || {};
-    CAT = (d.s || []).map(s => ({ id: s.i, tipo: s.t, img: (b[s.a] || "") + "/" + ruta(s.k), audio: s.u ? (b[s.a] || "") + "/" + ruta(s.u) : "" }));
-  } catch (e) { aviso("No pude cargar los stickers. Intenta de nuevo en un momento."); }
-  chips(); pintar();
-  $("tot").textContent = CAT.length ? "· " + CAT.length + " stickers" : "";
-  if (!EN_APP && CAT.length) snd("conectado");
+  LG.ocupado = false; lgEstado();
 }
-function pintar() {
-  parar();
-  const lista = CAT.filter(s => coincide(s, filtro));
-  $("vacio").hidden = lista.length > 0; $("g").innerHTML = "";
-  for (const s of lista) {
-    const d = document.createElement("div"); d.className = "s" + (SEL.has(s.id) ? " sel" : "");
-    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="ck">${ic("check")}</span>` + (s.audio ? `<span class="tag">${ic("vol")}</span>` : "");
-    if (s.audio) { const b = document.createElement("button"); b.className = "pl"; b.innerHTML = ic("vol"); b.setAttribute("aria-label", "Oír");
-      b.onclick = e => { e.stopPropagation(); sonar(s.audio, b); }; d.appendChild(b); }
-    d.onclick = () => { if (SEL.has(s.id)) SEL.delete(s.id); else if (SEL.size < MAX_SEL) SEL.add(s.id); else return toast(`Puedes elegir hasta ${MAX_SEL} a la vez`);
-      snd("toque"); d.classList.toggle("sel", SEL.has(s.id)); cuenta(); };
-    $("g").appendChild(d);
+function lgAbrir() {
+  const n = ls.get("pi_nombre");
+  $("lg-s").textContent = n ? "Hola de nuevo, " + n + ". Vincula tu WhatsApp otra vez." : "Opcional. El bot te etiqueta cuando tu sticker llegue al grupo.";
+  lgVista("pasos"); abrirS("mlg");
+  if (!LG.cod || Date.now() > LG.hasta) lgCodigo(); else lgEstado();
+}
+async function lgRevisar() {
+  if (!LG.cod) return;
+  if (Date.now() > LG.hasta) {            // el código vence: se renueva solo si la pantalla sigue abierta
+    clearInterval(LG.tmr); LG.cod = "";
+    if (abierto("mlg")) { await lgCodigo(); if (LG.cod) $("lge").textContent = "Tu código se renovó. Cópialo otra vez."; }
+    return;
   }
-  cuenta();
-}
-function cuenta() { const n = SEL.size; document.querySelector(".barra").hidden = !!JOB; $("enviar").disabled = !n || !EST || !!JOB; $("limpiar").hidden = !n; $("mkpack").hidden = n < 2;
-  $("cuenta").textContent = n ? `✨ ${n} de ${MAX_SEL} elegidos` : `Elige hasta ${MAX_SEL} stickers 👆`; }
-$("limpiar").onclick = () => { SEL.clear(); pintar(); };
-async function enviarIds(ids) {
-  if (!T || !EST) { modal(false, "Entra primero", VENCIDO); return false; }
-  if (JOB) { toast("Espera a que termine el envío actual", "err"); return false; }
-  const rec = jget("recien", []).filter(x => Date.now() - x[0] < 60000);
-  if (rec.reduce((a, x) => a + x[1], 0) + ids.length > LIM_MIN) {
-    const w = rec.length ? Math.max(1, Math.ceil((rec[0][0] + 60000 - Date.now()) / 1000)) : 60;
-    modal(false, "Un momento ⏳", `Puedes pedir hasta ${LIM_MIN} stickers por minuto, así todos reciben los suyos rápido. Vuelve a intentar en ${w} s.`); return false;
-  }
-  const tp = Date.now();
-  jobIniciar({ tipo: "cat", t: tp, n: ids.length, fase: "nav" });
-  jobPct(4); await new Promise(r => setTimeout(r, 700));
   try {
-    await fb("POST", "pedidos/" + T, { accion: "enviar", t: tp, ids: ids.join(",") });
-    rec.push([tp, ids.length]); ls.set("recien", JSON.stringify(rec));
-    jobFase("bot");
-    hist("enviar", { ids });
-    return true;
-  } catch (e) { jobCerrar(); modal(false, "No se pudo enviar", /40[13]/.test(e.message) ? VENCIDO : "Revisa tu conexión e inténtalo otra vez."); return false; }
+    const v = await fb("GET", "estado/" + T + "/wa");
+    if (v && typeof v === "object") aplicarWA(v);
+    else if (abierto("mlg") && LG.enviado && !$("lg-pasos").hidden) lgEstado();
+  } catch (e) {}
 }
-$("enviar").onclick = async () => {
-  $("enviar").disabled = true; snd("toque");
-  if (await enviarIds([...SEL])) { SEL.clear(); pintar(); } else cuenta();
+$("lgir").onclick = async () => {
+  snd("toque");
+  if (!LG.cod || !GLINK) return lgCodigo();
+  const ok = await copiar($("lgcod").value);
+  if (!ok) { $("lge").textContent = "No pude copiar. Mantén presionado el texto y cópialo."; return; }
+  $("lgok").href = GLINK; lgVista("aviso"); toast("Texto copiado ✅");
+};
+$("lgok").onclick = () => { LG.enviado = Date.now(); lgVista("pasos"); lgEstado(); };
+$("lgcp").onclick = async () => { toast(await copiar($("lgcod").value) ? "Texto copiado ✅" : "Mantén presionado el texto para copiarlo"); };
+/* ---- mi cuenta ---- */
+function pfTokens() {
+  const t = tkInfo();
+  $("pftk").textContent = t.n === null ? "…" : "🎟️ " + t.n + " / " + t.mx;
+  $("pfr").textContent = t.n === null ? "" : t.n >= t.mx ? "Completos" : t.s > 0 ? "Recarga en " + fmtT(t.s) : "Se recargan con el tiempo";
+}
+function pfPintar() {
+  if (!WA) return;
+  avatar($("pfa")); $("pfn").textContent = WA.n || "Mi cuenta"; $("pfck").innerHTML = CHECK;
+  $("pfnum").hidden = !WA.num; $("pfnum").textContent = WA.num ? "+" + WA.num : "";
+  if (!PF.tag) { $("pft").checked = WA.tag !== false; $("pfts").textContent = WA.tag !== false ? "Activado" : "Apagado"; }
+  $("pfs").checked = SON;
+  const desde = +ls.get("desde") || 0, h = jget("hist", []).filter(x => x.k === "crear" && x.t >= desde);
+  $("pfsn").textContent = h.length;
+  $("pfsl").textContent = h.length ? h.slice(0, 3).map(x => "✨ " + hace(x.t) + " · " + x.kb + " KB").join("\n") : "Aún no creaste ninguno";
+  pfTokens();
+}
+function pfAbrir() { $("pfver").hidden = false; $("pfconf").hidden = true; pfPintar(); abrirS("mpf"); }
+$("pfc").onclick = () => { snd("toque"); if (WA) pfAbrir(); else lgAbrir(); };
+$("pff").onclick = () => $("pffi").click();
+$("pffi").onchange = e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const im = new Image(), u = URL.createObjectURL(f);
+  im.onload = () => {
+    const c = document.createElement("canvas"), m = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = 192;
+    c.getContext("2d").drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, 192, 192);
+    URL.revokeObjectURL(u);
+    PF.foto = c.toDataURL("image/jpeg", 0.85); ls.set("foto", PF.foto); pfChip(); avatar($("pfa")); toast("Foto guardada en tu celular", "ok");
+  };
+  im.onerror = () => { URL.revokeObjectURL(u); toast("No pude abrir esa imagen", "err"); };
+  im.src = u;
+};
+$("pft").onchange = async () => {
+  const on = $("pft").checked, turno = ++LG.turno;
+  PF.tag = turno; $("pfts").textContent = "Guardando…";
+  try { await fb("POST", "pedidos/" + T, { accion: "etiqueta", t: { ".sv": "timestamp" }, on }); }
+  catch (e) { PF.tag = 0; pfPintar(); toast(/40[13]/.test(e.message) ? "Firebase no lo permitió (reglas)" : "No pude guardar. Revisa tu conexión.", "err"); return; }
+  for (let i = 0; i < 10 && turno === LG.turno; i++) {
+    await espera(2000); await sync();
+    if (turno !== LG.turno) return;
+    if (!WA) { PF.tag = 0; return; }
+    if ((WA.tag !== false) === on) { PF.tag = 0; pfPintar(); return; }
+  }
+  if (turno === LG.turno) $("pfts").textContent = "Pendiente: se aplicará cuando Star IA responda";
+};
+function pfOlvidar() {
+  WA = null; WAJ = ""; PF.foto = "";
+  ["foto", "hist", "recien", "packs", "desde", "salir", "pi_nombre"].forEach(borrarLocal);
+  cerrarS("mpf"); pfChip(); refrescar();
+}
+$("pfout").onclick = () => { $("pfver").hidden = true; $("pfconf").hidden = false; $("pfce").textContent = ""; };
+$("pfno").onclick = () => { if (!PF.saliendo) pfAbrir(); else cerrarS("mpf"); };
+$("pfsi").onclick = async () => {
+  PF.saliendo = true; $("pfsi").disabled = true; $("pfce").textContent = "Cerrando tu sesión…";
+  try {
+    await fb("POST", "pedidos/" + T, { accion: "salir", t: { ".sv": "timestamp" } });
+    ls.set("salir", "1");
+    for (let i = 0; i < 10 && WA; i++) { await espera(2000); await sync(); }
+    if (!WA) toast("Sesión cerrada", "ok");
+    else $("pfce").textContent = "Star IA no responde ahora. La sesión se cerrará cuando vuelva.";
+  } catch (e) {
+    $("pfce").textContent = /40[13]/.test(e.message) ? "Firebase no lo permitió (reglas)." : "No pude enviar el pedido. Revisa tu conexión.";
+  }
+  PF.saliendo = false; $("pfsi").disabled = false;
 };
 
-/* ======================= EDITOR: arma el sticker FINAL en el navegador ======================= */
+/* ============================== EDITOR: arma el sticker FINAL en el navegador ============================== */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
 vid.playsInline = true; vid.preload = "auto";
 let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gv = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
 let calidad = "media", volumen = 1, foco = "a", pps = 30, tkn = 0, VEL = 1, TXT = "";
-let MODE = "v", IMG = null, DUR = 0, AB = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc";
-const PAD = 18, maxT = () => MAX_SEG * VEL;
+let MODE = "v", IMG = null, DUR = 0, AB = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc", ULTW = 0;
+const PAD = 18, maxT = () => MAX_SEG * VEL, minT = () => Math.min(1, DUR || 1);
 const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH = () => MODE == "v" ? vid.videoHeight : IMG ? IMG.naturalHeight : 0;
 
 const PRESETS = [[512, 15, .72], [512, 15, .58], [512, 15, .45], [448, 15, .45], [384, 15, .42], [384, 12, .38], [320, 12, .36], [256, 10, .32]];
 const OBJETIVO = { alta: 900e3, media: 450e3, baja: 250e3 };
 
-function setPv(on) { const p = $("pv"); p.innerHTML = ic(on ? "stop" : "play"); }
+function setPv(on) { $("pv").innerHTML = ic(on ? "stop" : "play"); }
 /* el lienzo se ajusta al espacio libre: así el editor cabe en una sola pantalla */
 function fit() { const s = $("stg"), S = Math.max(80, Math.min(s.clientWidth - 20, s.clientHeight - 8)); cv.style.width = cv.style.height = S + "px"; }
-addEventListener("resize", () => { if (!$("ed").hidden) { fit(); montarTL(); marcar(); } });
+/* al girar el celular o ocultarse la barra del navegador NO se reconstruye la línea de tiempo salvo que cambie su ancho */
+let rsT = null;
+addEventListener("resize", () => {
+  if ($("ed").hidden) return; clearTimeout(rsT);
+  rsT = setTimeout(() => { fit(); if ($("tlw").clientWidth !== ULTW) montarTL(true); marcar(); }, 160);
+});
 const seek = t => { if (MODE == "v") vid.currentTime = t; else dibujar(); };
 
 /* ---------- menú horizontal de herramientas ---------- */
@@ -690,11 +945,12 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 
 /* ---------- abrir video o imagen ---------- */
 function abrir(d) {
-  DUR = d; AB = null; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
+  DUR = d; AB = null; ULTW = 0; $("anm").textContent = MODE == "i" ? "Elegir sonido" : "Sonido original";
   $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0; $("zm").value = 1; rango($("zm"));
-  $("up").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); montarTL(); marcar(); seek(0); dibujar();
+  $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); montarTL(); marcar(); seek(0); dibujar();
   if (MODE == "i") herr("aud");
 }
+function cerrarEditor() { $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
 $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
@@ -704,7 +960,7 @@ $("f").onchange = e => {
 vid.onloadedmetadata = () => {
   if (MODE != "v") return;
   if (!isFinite(vid.duration) || vid.duration > MAX_VIDEO_MIN * 60) {
-    $("ed").hidden = true; $("up").hidden = false; document.body.classList.remove("edit"); return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
+    cerrarEditor(); return modal(false, "Video muy largo", `El máximo es ${MAX_VIDEO_MIN} minutos. Recórtalo en tu galería y vuelve a elegirlo.`);
   }
   abrir(vid.duration);
 };
@@ -716,16 +972,17 @@ $("fi").onchange = e => {
   im.onerror = () => modal(false, "Imagen no válida", "Elige otra imagen (JPG, PNG o WebP).");
   im.src = URL.createObjectURL(f);
 };
-$("atras").onclick = () => { if (ocupado) return; $("ed").hidden = true; $("up").hidden = false; document.body.classList.remove("edit"); };
+$("atras").onclick = () => { if (ocupado) return; cerrarEditor(); };
 
 /* ---------- línea de tiempo con miniaturas ---------- */
-function montarTL() {
+function montarTL(conservar) {
   if (!DUR) return;
-  const d = DUR, cw = $("tlw").clientWidth - PAD * 2 || 300;
+  const wrap = $("tlw"), sl = wrap.scrollLeft, d = DUR, cw = wrap.clientWidth - PAD * 2 || 300;
+  ULTW = wrap.clientWidth;
   pps = Math.max(28, Math.min(90, cw / d));
   const ancho = d * pps, n = Math.max(1, Math.min(80, Math.ceil(ancho / 64)));
   $("tli").style.width = (ancho + PAD * 2) + "px";
-  const ths = $("ths"); ths.innerHTML = ""; ths.style.width = ancho + "px"; $("tlw").scrollLeft = 0;
+  const ths = $("ths"); ths.innerHTML = ""; ths.style.width = ancho + "px"; wrap.scrollLeft = conservar ? sl : 0;
   const tw = ancho / n, celdas = [];
   for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.style.width = tw + "px"; ths.appendChild(c); celdas.push(c); }
   if (MODE == "i") {
@@ -737,11 +994,11 @@ function montarTL() {
 async function miniaturas(celdas, tw, id) {
   const tv = document.createElement("video"); tv.muted = true; tv.playsInline = true; tv.preload = "auto"; tv.src = url;
   try {
-    await new Promise((ok, no) => { tv.onloadeddata = ok; tv.onerror = no; });
+    await Promise.race([new Promise((ok, no) => { tv.onloadeddata = ok; tv.onerror = no; }), espera(10000).then(() => { throw new Error("tiempo"); })]);
     const c = document.createElement("canvas"), W = Math.max(8, Math.ceil(tw)), H = 48; c.width = W; c.height = H; const g = c.getContext("2d"), d = tv.duration;
     for (let i = 0; i < celdas.length; i++) {
-      if (id !== tkn) return;
-      await new Promise(r => { tv.onseeked = r; tv.currentTime = Math.min(d - 0.05, (i + 0.5) * d / celdas.length); });
+      if (id !== tkn) break;
+      await Promise.race([new Promise(r => { tv.onseeked = r; tv.currentTime = Math.min(d - 0.05, (i + 0.5) * d / celdas.length); }), espera(4000)]);
       const k = Math.max(W / tv.videoWidth, H / tv.videoHeight), w = tv.videoWidth * k, h = tv.videoHeight * k;
       g.drawImage(tv, (W - w) / 2, (H - h) / 2, w, h);
       celdas[i].style.backgroundImage = `url(${c.toDataURL("image/jpeg", .55)})`;
@@ -750,30 +1007,44 @@ async function miniaturas(celdas, tw, id) {
   tv.removeAttribute("src"); tv.load();
 }
 function marcar() {
-  const d = DUR || 0;
+  const d = DUR || 0, ml = minT();
   let a = +$("a").value, b = +$("b").value;
   if (b - a > maxT()) { if (foco === "a") b = a + maxT(); else a = b - maxT(); }
-  if (b - a < 0.5) { if (foco === "a") a = b - 0.5; else b = a + 0.5; }
-  a = Math.max(0, a); b = Math.min(d, b); $("a").value = a; $("b").value = b;
+  if (b - a < ml) { if (foco === "a") a = b - ml; else b = a + ml; }
+  a = Math.max(0, a); b = Math.min(d, b); if (b - a < ml) a = Math.max(0, b - ml);
+  $("a").value = a; $("b").value = b;
   $("tr").innerHTML = `<b>${a.toFixed(1)} s</b> → <b>${b.toFixed(1)} s</b>`;
   $("trd").textContent = `dura ${((b - a) / VEL).toFixed(1)} s`;
   $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s de " + MAX_SEG;
   const w = $("win"); w.style.left = (PAD + a * pps) + "px"; w.style.width = ((b - a) * pps) + "px";
   return [a, b];
 }
+/* arrastre del recorte: los bordes se detienen en el máximo/mínimo (antes arrastraban el borde contrario) y la línea se desplaza sola al llegar a la orilla */
 (() => {
-  const w = $("win"); let m = null;
-  w.onpointerdown = e => { if (ocupado) return;
-    m = { modo: e.target.classList.contains("l") ? "l" : e.target.classList.contains("r") ? "r" : "m", x: e.clientX, a: +$("a").value, b: +$("b").value };
-    w.setPointerCapture(e.pointerId); w.style.cursor = "grabbing"; e.preventDefault(); };
-  w.onpointermove = e => { if (!m) return;
-    const d = DUR, dt = (e.clientX - m.x) / pps; let a = m.a, b = m.b;
-    if (m.modo === "l") { foco = "a"; a = Math.max(0, Math.min(m.a + dt, m.b - 0.5)); }
-    else if (m.modo === "r") { foco = "b"; b = Math.min(d, Math.max(m.b + dt, m.a + 0.5)); }
+  const w = $("win"), wrap = $("tlw"); let m = null, raf = 0;
+  function aplicar() {
+    const dt = (m.cx - m.x + wrap.scrollLeft - m.sl) / pps, d = DUR, ml = minT(), mt = maxT(); let a = m.a, b = m.b;
+    if (m.modo === "l") { foco = "a"; a = Math.min(Math.max(m.a + dt, 0, m.b - mt), m.b - ml); }
+    else if (m.modo === "r") { foco = "b"; b = Math.max(Math.min(m.b + dt, d, m.a + mt), m.a + ml); }
     else { foco = "m"; const len = m.b - m.a; a = Math.max(0, Math.min(m.a + dt, d - len)); b = a + len; }
     $("a").value = a; $("b").value = b; const [x, y] = marcar();
-    if (!ocupado) seek(m.modo === "r" ? Math.max(x, y - 0.05) : x); };
-  w.onpointerup = w.onpointercancel = () => { m = null; w.style.cursor = "grab"; };
+    if (!ocupado) seek(m.modo === "r" ? Math.max(x, y - 0.05) : x);
+  }
+  function auto() {
+    if (!m) return;
+    const r = wrap.getBoundingClientRect(), borde = 40; let v = 0;
+    if (m.cx < r.left + borde) v = -Math.ceil((r.left + borde - m.cx) / 5);
+    else if (m.cx > r.right - borde) v = Math.ceil((m.cx - (r.right - borde)) / 5);
+    if (v) { const antes = wrap.scrollLeft; wrap.scrollLeft = antes + v; if (wrap.scrollLeft !== antes) aplicar(); }
+    raf = requestAnimationFrame(auto);
+  }
+  const soltar = () => { m = null; cancelAnimationFrame(raf); w.style.cursor = "grab"; };
+  w.onpointerdown = e => { if (ocupado) return;
+    m = { modo: e.target.classList.contains("l") ? "l" : e.target.classList.contains("r") ? "r" : "m", x: e.clientX, cx: e.clientX, sl: wrap.scrollLeft, a: +$("a").value, b: +$("b").value };
+    w.setPointerCapture(e.pointerId); w.style.cursor = "grabbing"; e.preventDefault(); cancelAnimationFrame(raf); raf = requestAnimationFrame(auto); };
+  w.onpointermove = e => { if (!m) return; m.cx = e.clientX; aplicar(); };
+  w.onpointerup = w.onpointercancel = soltar;
+  w.onlostpointercapture = soltar;
   $("tli").onpointerdown = e => { if (ocupado || e.target.closest("#win")) return;
     const r = $("tli").getBoundingClientRect(); seek(Math.max(0, Math.min(DUR, (e.clientX - r.left - PAD) / pps))); };
 })();
@@ -833,8 +1104,7 @@ function pintarEn(c, S) {
   c.textAlign = "right"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
   c.lineWidth = Math.max(2, S / 128); c.strokeStyle = "rgba(0,0,0,.8)"; c.fillStyle = "rgba(255,255,255,.9)";
   const x = S - Math.max(6, S / 50), y = S - Math.max(5, S / 70);
-  const TXT_MARCA = MARCA;
-  c.strokeText(TXT_MARCA, x, y); c.fillText(TXT_MARCA, x, y);
+  c.strokeText(MARCA, x, y); c.fillText(MARCA, x, y);
 }
 function dibujar() { pintarEn(cx, 512); }
 let arr = null;
@@ -843,7 +1113,7 @@ cv.onpointermove = e => { if (!arr) return; const w = cv.getBoundingClientRect()
   if (HE == "txt" && TXT) { tx = Math.max(0, Math.min(1, arr[4] + (e.clientX - arr[0]) / w)); ty = Math.max(0, Math.min(1, arr[5] + (e.clientY - arr[1]) / w)); }
   else { ox = arr[2] + (e.clientX - arr[0]) * r; oy = arr[3] + (e.clientY - arr[1]) * r; }
   dibujar(); };
-cv.onpointerup = () => { arr = null; cv.style.cursor = HE == "txt" ? "move" : "grab"; };
+cv.onpointerup = cv.onpointercancel = () => { arr = null; cv.style.cursor = HE == "txt" ? "move" : "grab"; };
 
 /* audio: el video suena solo por el "grafo" (no por el altavoz) salvo en la vista previa */
 function audioListo() {
@@ -884,21 +1154,24 @@ async function correr(a, b, yo, fn) {
   try { src && src.stop(); } catch (e) {}
 }
 
-/* vista previa */
+/* vista previa (tocar cualquier cosa del editor la pausa; el botón Crear sigue activo) */
 $("pv").onclick = async () => {
-  if (ocupado) { if ($("pv").dataset.on) corte++; return; }
+  if ($("pv").dataset.on) { corte++; return; }
+  if (ocupado) return;
   if (MODE == "i" && !AB) return toast("Primero elige un sonido en Audio", "err");
-  ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1"; $("gen").disabled = true;
+  ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1";
   const ph = $("ph");
   try {
     await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
     ph.style.display = "block";
     await correr(a, b, yo, t => { dibujar(); ph.style.left = (PAD + t * pps) + "px"; });
+  } catch (e) {
   } finally {
     try { gan.disconnect(ac.destination); } catch (e) {} ph.style.display = "none";
-    ocupado = false; delete $("pv").dataset.on; setPv(false); $("gen").disabled = !!JOB; seek(a);
+    ocupado = false; delete $("pv").dataset.on; setPv(false); seek(a);
   }
 };
+document.addEventListener("pointerdown", e => { if ($("pv").dataset.on && e.target.closest("#cv,#stg,#tli,#win,#tools")) corte++; }, true);
 
 /* ---------- ensamblado de WebP animado ---------- */
 const ascii = (u, i) => String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]);
@@ -979,29 +1252,31 @@ async function grabar(a, b, [S, fps, q], conAudio, avance) {
   }
   return { webp: new Blob([ensamblar(frames, S)], { type: "image/webp" }), audio, cuadros: frames.length };
 }
-
 function empacar(webp, audio) {
   const h = new Uint8Array(12), dv = new DataView(h.buffer); h.set([0x53, 0x54, 0x4b, 0x32]);
   dv.setUint32(4, webp.size); dv.setUint32(8, audio ? audio.size : 0);
   return new Blob([h, webp, audio || new Blob()], { type: "video/webm" });
 }
+function prog(p) { jobPct(p * 55); $("gl").textContent = "Creando…"; }
 
-function prog(p) { jobPct(p * 55); 
-  $("gl").textContent = "Creando…"; }
-
+/* ---------- botón Crear ---------- */
 $("gen").onclick = async () => {
+  if ($("pv").dataset.on) { corte++; for (let i = 0; i < 40 && ocupado; i++) await espera(50); }   // pausa la vista previa y sigue
   if (ocupado) return;
-  if (!EST) { mostrarLogin(); return; }
+  if (!EST) return toast("Conectando… espera unos segundos", "err");
   if (JOB) return toast("Espera a que termine el envío actual", "err");
-  if (!window.MediaRecorder || SIN_WEBP) return modal(false, "Aquí no se pueden crear stickers", "Este navegador no sabe crearlos. Abre el link en Chrome (puedes copiarlo desde el aviso). Elegir stickers del almacén sí funciona aquí.");
+  const tk = tkInfo();
+  if (tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
+  if (SIN_WEBP) return modal(false, "No se puede crear aquí", "Este navegador no crea stickers. Abre el link en Chrome (puedes copiarlo desde el aviso).");
   if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
   if (!await confirmarPublico()) return;
+  if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
   MARCA_COD = codigoSticker();
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
   try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
-  await new Promise(r => setTimeout(r, 500));
+  await espera(500);
   const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
   try {
     prog(0.02);
@@ -1015,28 +1290,26 @@ $("gen").onclick = async () => {
       idx = Math.min(PRESETS.length - 1, idx + 2);
       toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
     }
-    if (res.webp.size > 1000000) throw new Error("el sticker sigue pesando más de 1 MB; baja la calidad o acorta el tramo");
+    if (res.webp.size > 1000000) throw new Error("el sticker pesa más de 1 MB; baja la calidad o acorta el tramo");
     prog(0.85);
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
     await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio, cod: MARCA_COD });
     prog(1); jobFase("bot");
-    const kb = Math.round(res.webp.size / 1024);
-    hist("crear", { kb, son: !!res.audio });
-    
+    hist("crear", { kb: Math.round(res.webp.size / 1024), son: !!res.audio });
+    setTimeout(sync, 2500);
   } catch (e) {
     jobCerrar();
     const m = String(e.message || e);
-    if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir el sticker", `El almacén rechazó la subida (código ${m.slice(7)}). Avísale al administrador.`);
-    else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? "Firebase rechazó el pedido. Avísale al administrador: faltan las reglas nuevas." : "Inténtalo de nuevo. (" + m + ")");
+    if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir", `El almacén rechazó la subida (código ${m.slice(7)}). Avisa al administrador.`);
+    else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? "Firebase rechazó el pedido. Avisa al administrador (reglas)." : "Inténtalo de nuevo. (" + m + ")");
   } finally { ocupado = false; $("gen").disabled = !!JOB; $("pv").disabled = false; $("atras").disabled = false;
     $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; seek(a);
     try { if (WL) WL.release(); } catch (e) {} WL = null; }
 };
 
-/* ---------- barra de progreso de envíos (almacén y crear) ---------- */
-let GRUPO_LINK = "", ULT_FIN = 0;
+/* ============================== BARRA DE PROGRESO ============================== */
 const jb = $("jb");
 function jobAjustar() { document.body.classList.toggle("job", !jb.hidden); document.body.style.setProperty("--jh", jb.hidden ? "0px" : (jb.offsetHeight + 16) + "px"); }
 function jobIniciar(o) {
@@ -1045,37 +1318,39 @@ function jobIniciar(o) {
   JOB.iv = setInterval(jobPintar, 250);
   jb.className = ""; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div><div class="bar"><i></i></div><div class="f"><span></span><span></span></div>';
-  $("gen").disabled = true; cuenta(); jobPintar();
+  $("gen").disabled = true; jobPintar();
 }
 function jobPintar() {
   if (!JOB) return;
   JOB.vis += (JOB.pct - JOB.vis) * 0.3; if (JOB.pct - JOB.vis < 0.5) JOB.vis = JOB.pct;
   const s = Math.round((Date.now() - JOB.t0) / 1000), pct = Math.min(100, Math.round(JOB.vis));
   const rest = pct >= 8 && pct < 100 ? Math.max(1, Math.round(s * (100 - pct) / pct)) : 0;
-  jb.querySelector(".t").textContent = JOB.tipo === "cat" ? (JOB.fase === "nav" ? "Enviando tu pedido…" : `Mandándote ${JOB.n} sticker${JOB.n > 1 ? "s" : ""} a WhatsApp ✨`) : JOB.fase === "nav" ? "Creando tu sticker ✨" : "Publicando tu sticker en el grupo";
-  jb.querySelector(".s").textContent = JOB.sub || ("Paso " + (JOB.fase === "nav" ? "1" : "2") + " de 2 · " + (JOB.fase === "nav" ? (JOB.tipo === "cat" ? "avisando a Star IA" : "no cierres la página") : "esperando el turno de Star IA"));
+  jb.querySelector(".t").textContent = JOB.fase === "nav" ? "Creando tu sticker ✨" : "Publicando en el grupo";
+  jb.querySelector(".s").textContent = JOB.sub || (JOB.fase === "nav" ? "Paso 1 de 2 · no cierres esta página" : "Paso 2 de 2 · esperando a Star IA");
   jb.querySelector(".bar i").style.width = pct + "%";
   const f = jb.querySelectorAll(".f span"); f[0].textContent = pct + " %"; f[1].textContent = s + " s" + (rest ? " · faltan ~" + rest + " s" : "");
   jobAjustar();
 }
 function jobPct(p) { if (JOB && JOB.fase === "nav") { JOB.pct = Math.max(JOB.pct, p); jobPintar(); } }
-function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, JOB.tipo === "cat" ? 6 : 55); jobPintar(); }
-function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); cuenta(); }
+function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, 55); jobPintar(); }
+function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); }
 function jobFin(k, p) {
   if (!JOB) return;
   clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now();
-  $("gen").disabled = !!ocupado; cuenta();
+  $("gen").disabled = !!ocupado;
   const s = Math.round((Date.now() - j.t0) / 1000);
   jb.className = k === "ok" ? "ok" : "err"; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div>';
-  jb.querySelector(".t").textContent = k === "ok" ? (j.tipo === "cat" ? "¡Listo! Tus stickers ya están en tu WhatsApp ✨" : "¡Listo! Tu sticker ya está en el grupo ✨")
-    : k === "tarde" ? "Star IA está muy ocupada ahora. Tu pedido sigue en la fila 🕒"
-    : ((p && p.tx) || "Algo falló, inténtalo otra vez.");
+  jb.querySelector(".t").textContent = k === "ok" ? "¡Listo! Tu sticker ya está en el grupo ✨"
+    : k === "tarde" ? "Star IA está ocupada. Tu pedido sigue en la fila 🕒"
+    : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
   jb.querySelector(".s").textContent = "Listo en " + s + " s · toca para cerrar";
-  const link = j.tipo === "cat" ? "https://wa.me/" + WA_NUM : GRUPO_LINK;
-  if (link && k !== "err") { const a = document.createElement("a"); a.className = "btn pri"; a.href = link; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = k === "tarde" ? "Ir a WhatsApp a esperar" : j.tipo === "cat" ? "Abrir mi WhatsApp" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
+  if (GLINK && k !== "err") { const a = document.createElement("a"); a.className = "btn pri"; a.href = GLINK; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = k === "tarde" ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
   snd(k === "ok" ? "listo" : "error"); jobAjustar();
+  if (k === "ok") dialogo({ k: "ok", ico: "🎉", titulo: "¡Sticker publicado!", texto: "Ya está en el grupo de Star IA.",
+    botones: [].concat(GLINK ? [{ t: "Ver en el grupo", pri: 1, href: GLINK }] : [], [{ t: "Crear otro", sec: GLINK ? 1 : 0, pri: GLINK ? 0 : 1, fn: () => { if (!$("ed").hidden) $("atras").click(); } }]) });
+  refrescar(); setTimeout(sync, 1500);
   const marca = jb.dataset.f = String(Date.now());
   setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 20000);
 }
@@ -1087,614 +1362,67 @@ async function jobPoll() {
     if (p && +p.t === JOB.t) {
       if (p.ts !== JOB.vts) { JOB.vts = p.ts; JOB.ult = Date.now(); }
       JOB.sub = p.tx || JOB.sub;
-      if (p.k === "fin") { if (p.link) GRUPO_LINK = p.link; return jobFin("ok", p); }
+      if (p.k === "fin") { if (p.link) GLINK = p.link; return jobFin("ok", p); }
       if (p.k === "err") return jobFin("err", p);
-      JOB.pct = Math.max(JOB.pct, p.k === "cola" ? (JOB.tipo === "crear" ? 58 : 5) : (JOB.tipo === "crear" ? 55 + p.p * .45 : p.p));
+      JOB.pct = Math.max(JOB.pct, p.k === "cola" ? 58 : 55 + p.p * .45);
       jobPintar();
     } else if (Date.now() - JOB.ult > 150000) jobFin("tarde");
+    else if (Date.now() - JOB.ult > 30000 && !JOB.sub) { JOB.sub = "Star IA aún no responde… si pasa de 1 minuto, el bot puede estar apagado."; jobPintar(); }
   } catch (e) {}
 }
 setInterval(jobPoll, 700);
 
-if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
+/* ============================== COMPATIBILIDAD ============================== */
+function avisoNavegador() {
+  const botones = [{ t: "Copiar link", pri: 1, keep: 1, fn: async b => { await copiar(location.href); b.textContent = "¡Copiado! Pégalo en tu navegador ✅"; } }];
+  if (ES_ANDROID) botones.push({ t: "Abrir en Chrome", href: "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end" });
+  botones.push({ t: "Seguir aquí (puede fallar)", sec: 1 });
+  dialogo({ k: "", ico: ic("globe"), titulo: "Ábrelo en tu navegador",
+    texto: ES_IOS ? "Estás dentro de otra app. Toca ⋯ o compartir y elige «Abrir en el navegador»."
+                  : "Estás dentro de otra app. Ábrelo en Chrome para que todo funcione.", botones });
+}
 
-/* cada 5 s mira los avisos del bot (por ejemplo: «tu sticker ya está en el grupo») */
-let evUlt = null, evBase = false;
-async function sondeo() {
-  if (!T || !EST || document.hidden) return;
-  try {
-    const v = await fb("GET", "estado/" + T + "/ev");
-    if (!evBase) { evBase = true; evUlt = v; return; }
-    if (v && v !== evUlt) {
-      evUlt = v; const k = String(v).split("-")[0], dt = $("dot");
-      dt.classList.remove("pulso"); void dt.offsetWidth; dt.classList.add("pulso");
-      if (JOB || Date.now() - ULT_FIN < 8000) return;   // la barra ya lo cuenta
-      let msg = null;
-      try { const mm = await fb("GET", "estado/" + T + "/msg"); if (mm && String(mm.id) === String(v).split("-")[1]) msg = mm; } catch (e) {}
-      if (msg && msg.tx) { botMsg(msg); snd(k === "ok" ? "listo" : k === "err" ? "error" : "mensaje"); }
-      else if (k === "ok") toast("¡Listo! Ya está en el grupo", "ok"); else if (k === "err") toast("Algo falló, inténtalo otra vez", "err"); else toast("Star IA recibió tu pedido");
-    }
-  } catch (e) {}
-}
-setInterval(sondeo, 3000);
-
-/* latido de la web */
-async function latidoWeb() {
-  if (!T || !EST || document.hidden) return;
-  try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: {".sv": "timestamp"} }); } catch (e) {}
-}
-setInterval(latidoWeb, 30000);
-setTimeout(latidoWeb, 3000);
-
-/* ---------- login con WhatsApp: código largo de un solo uso ---------- */
-const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
-function nuevoCodigo() { const b = new Uint8Array(28); crypto.getRandomValues(b); return Array.from(b, x => ABC[x % ABC.length]).join(""); }
-let loginTimer = null, loginTxt = "";
-const abrirWA = () => { location.href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(loginTxt); };
-function mostrarLogin() { $("ml").classList.add("on"); document.body.classList.remove("edit"); }
-function ocultarLogin() { $("ml").classList.remove("on"); clearInterval(loginTimer); }
-async function revisarLogin() {
-  try { const e = await fb("GET", "estado/" + UID); if (e) { clearInterval(loginTimer); snd("listo"); location.reload(); } } catch (x) {}
-}
-$("lb").onclick = async () => {
-  if (loginTxt) return abrirWA();
-  snd("toque"); $("lb").disabled = true; $("lp").textContent = "Preparando tu código…";
-  try {
-    const cod = nuevoCodigo();
-    await auth();
-    await fb("PUT", "login/" + cod, { t: {".sv": "timestamp"}, uid: UID });
-    loginTxt = "⭐ *ᴇɴᴛʀᴀʀ ᴀ ꜱᴛᴀʀ ɪᴀ* ⭐\n━━━━━━━━━━━━━━\n🔑 *ᴛᴜ ᴄᴏᴅɪɢᴏ ᴅᴇ ᴀᴄᴄᴇꜱᴏ*\n```STAR-" + cod + "```\n━━━━━━━━━━━━━━\n✅ ᴘʀᴇꜱɪᴏɴᴀ *ᴇɴᴠɪᴀʀ* ꜱɪɴ ᴄᴀᴍʙɪᴀʀ ɴᴀᴅᴀ";
-    $("lp").textContent = "Se abrió WhatsApp con tu código listo ✨ Solo toca Enviar y vuelve aquí. Te estoy esperando…"; $("ml").classList.add("espera");
-    $("lb").textContent = "Abrir WhatsApp otra vez"; $("lb").disabled = false;
-    clearInterval(loginTimer); loginTimer = setInterval(revisarLogin, 2000);
-    abrirWA();
-  } catch (e) { $("lb").disabled = false; $("lp").textContent = "No pude preparar el código. Revisa tu conexión e inténtalo otra vez."; }
-};
-document.addEventListener("visibilitychange", () => { if (!document.hidden && loginTxt && $("ml").classList.contains("on")) revisarLogin(); });
-/* ---------- compatibilidad: navegadores dentro de apps, WebP, celulares lentos ---------- */
-let WL = null;
-const UA = navigator.userAgent, ES_ANDROID = /Android/i.test(UA), ES_IOS = /iPhone|iPad|iPod/i.test(UA);
-const EN_OTRA_APP = !EN_APP && /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\/|Twitter|Messenger|; wv\)/i.test(UA);
-const SIN_WEBP = (() => { try { return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") !== 0; } catch (e) { return true; } })();
-const LENTO = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-if (EN_OTRA_APP) {
-  $("mbp").textContent = ES_IOS
-    ? "Estás dentro de otra app. Para que todo funcione sin errores, toca ⋯ o el ícono de compartir y elige «Abrir en el navegador»."
-    : "Estás dentro de otra app. Para que todo funcione sin errores, ábrelo en Chrome. Si no lo tienes, copia el link y pégalo en cualquier otro navegador.";
-  if (ES_ANDROID) { const h = $("mbch"); h.hidden = false;
-    h.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end"; }
-  $("mbcp").onclick = async e => { e.preventDefault(); const b = $("mbcp");
-    try { await navigator.clipboard.writeText(location.href); }
-    catch (x) { const t = document.createElement("textarea"); t.value = location.href; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (y) {} t.remove(); }
-    b.textContent = "¡Copiado! Pégalo en tu navegador ✅"; };
-  $("mbx").onclick = e => { e.preventDefault(); $("mb").classList.remove("on"); };
-  $("mb").classList.add("on");
-}
-function confirmarPublico() {
-  return new Promise(res => {
-    $("mq").classList.add("on");
-    const fin = ok => { $("mq").classList.remove("on"); res(ok); };
-    $("mqok").onclick = e => { e.preventDefault(); fin(true); };
-    $("mqno").onclick = e => { e.preventDefault(); fin(false); };
-  });
-}
-document.addEventListener("visibilitychange", () => { if (!document.hidden && ocupado && !$("pv").dataset.on) toast("Mantén esta pantalla abierta mientras se crea el sticker", "err"); });
-
-
-
-
-
-
-/* ======================= V6-PARCHE: solo Crear · tokens · login y perfil opcionales ======================= */
-var TK = null, GLINK = "", WA = null;
-const TK_MAX_DEF = 5, TK_REC_DEF = 60;
-function fmtT(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-(function () {
-  const b = document.createElement("div"); b.id = "tkbar"; b.className = "tkbar";
-  b.innerHTML = '<span id="tkn">🎟️ …</span><span id="tke" class="mut"></span>'
-    + '<a id="tkg" class="btn push" target="_blank" rel="noopener" hidden>Unirme al grupo</a>';
-  document.body.insertBefore(b, $("aviso"));
-  const top = document.querySelector("#ed .top");
-  if (top) { const m = document.createElement("div"); m.id = "tkmini"; m.className = "tkmini"; top.insertBefore(m, $("gen")); }
-  const c = document.createElement("button"); c.id = "pfc"; c.className = "pfc sin"; c.textContent = "Iniciar sesión";
-  if (EN_APP) { c.classList.add("push"); b.appendChild(c); }
-  else { const d = document.querySelector("header .der"); d.insertBefore(c, d.firstChild); }
-  const l = document.createElement("div"); l.className = "modal"; l.id = "mlg";
-  l.innerHTML = '<div role="dialog" aria-labelledby="lgt"><div class="mic acc">🔗</div><h2 id="lgt">Iniciar sesión</h2>'
-    + '<div id="lgpasos">'
-    + '<p class="mut">Solo sirve para que el bot te etiquete cuando tu sticker llegue al grupo. Sin cuenta también puedes crear.</p>'
-    + '<ol class="pasos"><li id="ps1">Copia tu código</li><li id="ps2">Pégalo y envíalo en el grupo</li><li id="ps3">Espera mi respuesta</li></ol>'
-    + '<textarea class="inp" id="lgcod" rows="3" readonly aria-label="Tu código"></textarea>'
-    + '<p class="mut" id="lge" role="status" style="margin-top:8px"></p>'
-    + '<button class="btn pri" id="lgir">Copiar y abrir WhatsApp</button>'
-    + '<button class="btn" id="lgcp" hidden>Copiar de nuevo</button></div>'
-    + '<div id="lgaviso" hidden><p><b>Pega este texto en el grupo y envíalo.</b></p>'
-    + '<p class="mut">Mantén presionado el cuadro para escribir y elige «Pegar».</p>'
-    + '<a class="btn pri" id="lgok" target="_blank" rel="noopener">Entendido, abrir grupo</a></div>'
-    + '<div id="lgfin" hidden><p class="mut">Ya estás dentro. Te etiquetaré cuando tu sticker llegue al grupo.</p></div>'
-    + '<button class="btn sec" id="lgx">Cancelar</button></div>';
-  document.body.appendChild(l);
-  const f = document.createElement("div"); f.className = "modal"; f.id = "mpf";
-  f.innerHTML = '<div role="dialog" aria-label="Mi cuenta">'
-    + '<div id="pfver"><div class="ava big" id="pfa"></div>'
-    + '<button class="lnk" id="pff">Cambiar foto</button><input type="file" id="pffi" accept="image/*" hidden>'
-    + '<h2 style="margin-top:2px"><span id="pfn"></span> <span id="pfck"></span></h2>'
-    + '<p class="mut" id="pfnum" style="margin-bottom:10px" hidden></p>'
-    + '<div class="pfl"><span>Avisarme con etiqueta<small id="pfts"></small></span><label class="sw"><input type="checkbox" id="pft" aria-label="Avisarme con etiqueta"><i></i></label></div>'
-    + '<div class="pfl"><span>Mis tokens<small id="pfr"></small></span><b id="pftk"></b></div>'
-    + '<div class="pfl"><span>Mis stickers de esta sesión</span><b id="pfsn"></b></div><div id="pfsl" class="mut"></div>'
-    + '<div class="pfl"><span>Sonidos</span><label class="sw"><input type="checkbox" id="pfs" aria-label="Sonidos"><i></i></label></div>'
-    + '<a class="btn pri" id="pfg" target="_blank" rel="noopener" hidden>Ir al grupo</a>'
-    + '<button class="btn" id="pfout">Cerrar sesión</button>'
-    + '<button class="btn sec" id="pfx" aria-label="Cerrar">✕</button></div>'
-    + '<div id="pfconf" hidden><h2>¿Cerrar sesión?</h2>'
-    + '<p class="mut">Se borran tu vínculo con WhatsApp, y tu historial y tu foto de este celular. Tus tokens no se reinician.</p>'
-    + '<p class="mut" id="pfce" role="status" style="margin-top:8px"></p>'
-    + '<button class="btn pri" id="pfsi">Sí, cerrar sesión</button>'
-    + '<button class="btn sec" id="pfno">Volver</button></div></div>';
-  document.body.appendChild(f);
-})();
-function tkCalc() {
-  const mx = TK ? (+TK.max || TK_MAX_DEF) : TK_MAX_DEF, rec = TK ? (+TK.rec || TK_REC_DEF) : TK_REC_DEF;
-  let f = TK ? +TK.f : mx;
-  if (TK) f = Math.min(mx, f + (Date.now() - (+TK.ts || Date.now())) / (rec * 1000));
-  const n = Math.floor(f + 1e-6);
-  return { n: n, mx: mx, rec: rec, falta: n >= mx ? 0 : Math.max(0, Math.ceil((n + 1 - f) * rec)) };
-}
-function tkPintar() {
-  const c = tkCalc();
-  $("tkn").textContent = "🎟️ " + c.n + " / " + c.mx + " stickers";
-  $("tke").textContent = c.n >= c.mx ? "" : (c.n > 0 ? "próximo en " : "sin tokens · próximo en ") + fmtT(c.falta);
-  $("tkbar").classList.toggle("sin", c.n < 1);
-  const m = $("tkmini"); if (m) { m.textContent = "🎟️ " + c.n + "/" + c.mx + (c.n < 1 ? " · " + fmtT(c.falta) : ""); m.classList.toggle("sin", c.n < 1); }
-}
-async function tkLeer() {
-  if (!T || !EST || document.hidden) return;
-  try { const v = await fb("GET", "estado/" + T + "/tk"); if (v && typeof v === "object") TK = v; tkPintar(); } catch (e) {}
-}
-setInterval(tkPintar, 1000);
-setInterval(tkLeer, 5000);
-function tkIntro() {
-  if (ls.get("tkintro5")) return; ls.set("tkintro5", "1");
-  const mx = tkCalc().mx;
-  modal(true, "Bienvenido a Star IA ✨", "Tienes " + mx + " tokens 🎟️: cada sticker gasta 1 y recuperas 1 cada minuto. Opcional: toca «Iniciar sesión» para que el bot te etiquete cuando tu sticker llegue al grupo. Sin cuenta, tu sticker se publica igual.");
-}
-/* el botón Crear no deja empezar sin tokens */
-(function () {
-  const g = $("gen"), viejo = g.onclick;
-  g.onclick = function () {
-    const c = tkCalc();
-    if (c.n < 1) { modal(false, "Sin tokens 🎟️", "Se acabaron por ahora. El próximo llega en " + fmtT(c.falta) + ". Mientras tanto puedes ir preparando tu siguiente video."); return; }
-    return viejo.apply(this, arguments);
-  };
-})();
-/* ---- login opcional: copiar el código, pegarlo en el grupo y esperar al bot ---- */
-var LG = { cod: "", hasta: 0, tmr: null, enviado: 0, ocupado: false, turno: 0 };
-var PF = { foto: ls.get("foto") || "", tag: 0, saliendo: false };
-const CHECK = '<svg class="ver" viewBox="0 0 24 24" role="img" aria-label="check azul"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.3 3.3L17 9"/></svg>';
-const espera = ms => new Promise(r => setTimeout(r, ms));
-const borrarLocal = k => { try { localStorage.removeItem(k); } catch (e) {} };
-const abierto = id => $(id).classList.contains("on");
-function avatar(el) {
-  if (PF.foto) { el.textContent = ""; el.style.backgroundImage = "url(" + PF.foto + ")"; return; }
-  el.style.backgroundImage = "";
-  el.textContent = (Array.from(String((WA && WA.n) || "").trim())[0] || "★").toUpperCase();
-}
-function pfChip() {
-  const c = $("pfc"); c.textContent = ""; c.classList.toggle("sin", !WA);
-  if (!WA) { c.textContent = "Iniciar sesión"; return; }
-  const a = document.createElement("span"); a.className = "ava"; avatar(a);
-  const n = document.createElement("span"); n.className = "nom"; n.textContent = WA.n || "Mi cuenta";
-  c.append(a, n); c.insertAdjacentHTML("beforeend", CHECK);
-}
-function lgPaso(n) { for (let i = 1; i <= 3; i++) { const li = $("ps" + i); li.classList.toggle("on", i === n); li.classList.toggle("ya", i < n); } }
-function lgVista(v) {
-  $("lgpasos").hidden = v !== "pasos"; $("lgaviso").hidden = v !== "aviso"; $("lgfin").hidden = v !== "fin";
-  $("lgt").textContent = v === "fin" ? "¡Listo, " + ((WA && WA.n) || "") + "!" : "Iniciar sesión";
-  $("lgx").textContent = v === "fin" ? "Continuar" : "Cancelar";
-}
-function lgEstado() {
-  const b = $("lgir"), hay = !!LG.cod;
-  b.disabled = LG.ocupado; b.hidden = !!LG.enviado; $("lgcp").hidden = !LG.enviado;
-  if (LG.ocupado) { b.textContent = "Preparando tu código…"; $("lge").textContent = ""; return; }
-  b.textContent = hay && GLINK ? "Copiar y abrir WhatsApp" : "Reintentar";
-  if (!hay) $("lge").textContent = "No pude preparar tu código. Revisa tu conexión y reintenta.";
-  else if (!GLINK) $("lge").textContent = "El grupo todavía no está listo. Reintenta en un momento.";
-  else if (LG.enviado) $("lge").textContent = Date.now() - LG.enviado > 60000
-    ? "⏳ Todavía no llega. Revisa que enviaste el texto en el grupo. Si ya lo hiciste, Star IA puede estar apagada."
-    : "⏳ Esperando al bot… recuerda pegar el texto en el grupo y enviarlo.";
-  else $("lge").textContent = "Toca el botón de abajo: copio el texto y abro el grupo.";
-  lgPaso(LG.enviado ? 3 : 1);
-}
-async function lgCodigo() {
-  if (LG.ocupado) return;
-  LG.ocupado = true; LG.cod = ""; LG.enviado = 0; $("lgcod").value = ""; lgEstado();
-  try {
-    if (!GLINK) await leerLinkGrupo();
-    const cod = "wa_" + nuevoCodigo().slice(0, 25);
-    await auth();
-    await fb("PUT", "login/" + cod, { t: {".sv": "timestamp"}, uid: UID });
-    LG.cod = cod; LG.hasta = Date.now() + 870000;
-    $("lgcod").value = "🔗 Vinculación Star IA\nSTAR-" + cod;
-    clearInterval(LG.tmr); LG.tmr = setInterval(lgRevisar, 2500);
-  } catch (e) {}
-  LG.ocupado = false; lgEstado();
-}
-function lgAbrir() {
-  lgVista("pasos"); $("mlg").classList.add("on");
-  if (!LG.cod || Date.now() > LG.hasta) lgCodigo(); else lgEstado();
-}
-async function lgRevisar() {
-  if (!LG.cod) return;
-  if (Date.now() > LG.hasta) {            // el código vence: se renueva solo si la pantalla sigue abierta
-    clearInterval(LG.tmr); LG.cod = "";
-    if (abierto("mlg")) { await lgCodigo(); if (LG.cod) $("lge").textContent = "Tu código se renovó. Cópialo otra vez."; }
-    return;
-  }
-  try {
-    const v = await fb("GET", "estado/" + T + "/wa");
-    if (v && typeof v === "object" && LG.cod) lgListo(v);
-    else if (abierto("mlg") && LG.enviado && !$("lgpasos").hidden) lgEstado();
-  } catch (e) {}
-}
-function lgListo(v) {
-  clearInterval(LG.tmr); LG.cod = ""; LG.enviado = 0;
-  WA = v; borrarLocal("salir"); ls.set("desde", String(Date.now()));
-  pfChip(); snd("listo"); lgVista("fin"); $("mlg").classList.add("on");
-}
-async function lgCopiar() {
-  const t = $("lgcod");
-  try { await navigator.clipboard.writeText(t.value); return true; }
-  catch (e) { try { t.focus(); t.select(); return document.execCommand("copy"); } catch (x) { return false; } }
-}
-$("lgir").onclick = async () => {
-  snd("toque");
-  if (!LG.cod || !GLINK) return lgCodigo();
-  const ok = await lgCopiar();
-  $("lgok").href = GLINK; lgVista("aviso");
-  if (!ok) { lgVista("pasos"); $("lge").textContent = "No pude copiar solo: mantén presionado el texto, cópialo y toca el botón otra vez."; return; }
-  toast("Texto copiado ✅", "ok");
-};
-$("lgok").onclick = () => { LG.enviado = Date.now(); lgVista("pasos"); lgEstado(); };
-$("lgcp").onclick = async () => { toast(await lgCopiar() ? "Texto copiado ✅" : "Mantén presionado el texto para copiarlo"); };
-$("lgx").onclick = () => { $("mlg").classList.remove("on"); };
-document.addEventListener("visibilitychange", () => { if (!document.hidden && LG.cod) lgRevisar(); });
-/* ---- panel de perfil ---- */
-function pfTokens() {
-  const c = tkCalc();
-  $("pftk").textContent = "🎟️ " + c.n + " / " + c.mx;
-  $("pfr").textContent = c.n >= c.mx ? "Están completos" : "Recargas 1 en " + fmtT(c.falta);
-}
-function pfPintar() {
-  if (!WA) return;
-  avatar($("pfa")); $("pfn").textContent = WA.n || "Mi cuenta"; $("pfck").innerHTML = CHECK;
-  $("pfnum").hidden = !WA.num; $("pfnum").textContent = WA.num ? "+" + WA.num : "";
-  if (!PF.tag) { $("pft").checked = WA.tag !== false; $("pfts").textContent = WA.tag !== false ? "Activado" : "Apagado"; }
-  $("pfs").checked = SON;
-  $("pfg").hidden = !GLINK; if (GLINK) $("pfg").href = GLINK;
-  const desde = +ls.get("desde") || 0, h = jget("hist", []).filter(x => x.k === "crear" && x.t >= desde);
-  $("pfsn").textContent = h.length;
-  $("pfsl").textContent = h.length ? h.slice(0, 3).map(x => "✨ " + hace(x.t) + " · " + x.kb + " KB").join("\n") : "Todavía no creaste ninguno.";
-  $("pfsl").style.whiteSpace = "pre-line";
-  pfTokens();
-}
-function pfAbrir() { $("pfver").hidden = false; $("pfconf").hidden = true; pfPintar(); $("mpf").classList.add("on"); }
-setInterval(() => { if (WA && abierto("mpf")) pfTokens(); }, 1000);
-$("pfc").onclick = () => { snd("toque"); if (WA) pfAbrir(); else lgAbrir(); };
-$("pfx").onclick = () => $("mpf").classList.remove("on");
-$("pfs").onchange = () => { SON = $("pfs").checked; ls.set("snd", SON ? "1" : "0"); pintarSnd(); if (SON) snd("toque"); };
-$("bs").addEventListener("click", () => { $("pfs").checked = SON; });
-$("pff").onclick = () => $("pffi").click();
-$("pffi").onchange = e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  const im = new Image(), u = URL.createObjectURL(f);
-  im.onload = () => {
-    const c = document.createElement("canvas"), m = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = 192;
-    c.getContext("2d").drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, 192, 192);
-    URL.revokeObjectURL(u);
-    PF.foto = c.toDataURL("image/jpeg", 0.85); ls.set("foto", PF.foto); pfChip(); avatar($("pfa")); toast("Foto guardada en tu celular", "ok");
-  };
-  im.onerror = () => { URL.revokeObjectURL(u); toast("No pude abrir esa imagen", "err"); };
-  im.src = u;
-};
-$("pft").onchange = async () => {
-  const on = $("pft").checked, turno = ++LG.turno;
-  PF.tag = turno; $("pfts").textContent = "Guardando…";
-  try { await fb("POST", "pedidos/" + T, { accion: "etiqueta", t: {".sv": "timestamp"}, on: on }); }
-  catch (e) {
-    PF.tag = 0; pfPintar(); toast(/40[13]/.test(e.message) ? "Firebase no lo permitió: faltan las reglas nuevas" : "No pude guardar, revisa tu conexión", "err"); return;
-  }
-  for (let i = 0; i < 10 && turno === LG.turno; i++) {
-    await espera(2000);
-    try {
-      const v = await fb("GET", "estado/" + T + "/wa");
-      if (turno !== LG.turno) return;
-      if (!v) { PF.tag = 0; pfOlvidar(); return; }
-      if ((v.tag !== false) === on) { WA = v; PF.tag = 0; pfPintar(); return; }
-    } catch (e) {}
-  }
-  if (turno === LG.turno) $("pfts").textContent = "Pendiente: se aplicará cuando Star IA responda";
-};
-/* ---- cerrar sesión ---- */
-function pfOlvidar() {
-  WA = null; PF.foto = "";
-  ["foto", "hist", "recien", "packs", "desde", "salir"].forEach(borrarLocal);
-  $("mpf").classList.remove("on"); pfChip();
-}
-async function pfComprobarSalida() {
-  if (!ls.get("salir")) return false;
-  try { const v = await fb("GET", "estado/" + T + "/wa"); if (!v) { pfOlvidar(); return true; } } catch (e) {}
-  return false;
-}
-$("pfout").onclick = () => { $("pfver").hidden = true; $("pfconf").hidden = false; $("pfce").textContent = ""; };
-$("pfno").onclick = () => { if (!PF.saliendo) pfAbrir(); else $("mpf").classList.remove("on"); };
-$("pfsi").onclick = async () => {
-  PF.saliendo = true; $("pfsi").disabled = true; $("pfce").textContent = "Cerrando tu sesión…";
-  try {
-    await fb("POST", "pedidos/" + T, { accion: "salir", t: {".sv": "timestamp"} });
-    ls.set("salir", "1");
-    let listo = false;
-    for (let i = 0; i < 10 && !listo; i++) { await espera(2000); listo = await pfComprobarSalida(); }
-    if (listo) toast("Sesión cerrada", "ok");
-    else $("pfce").textContent = "Star IA no responde ahora. Tu pedido quedó enviado y la sesión se cerrará cuando vuelva.";
-  } catch (e) {
-    $("pfce").textContent = /40[13]/.test(e.message) ? "Firebase no lo permitió: faltan las reglas nuevas." : "No pude enviar el pedido. Revisa tu conexión.";
-  }
-  PF.saliendo = false; $("pfsi").disabled = false;
-};
-setInterval(() => { if (WA && EST && !document.hidden && !PF.saliendo) pfComprobarSalida(); }, 20000);
-async function leerLinkGrupo() {
-  try {
-    const g = await fb("GET", "config/grupo");
-    if (typeof g === "string" && /^https?:/.test(g)) { GLINK = g; GRUPO_LINK = g; const a = $("tkg"); if (a) { a.href = g; a.hidden = false; } return true; }
-  } catch (e) {}
-  return false;
-}
-/* ---- acceso automático (sin login) ---- */
-function prepararAcceso(on) {
-  const m = $("ml");
-  if (on) {
-    m.querySelector("h2").textContent = "Preparando tu acceso…";
-    $("lp").textContent = "Un momento, Star IA te está dando tu espacio para crear ✨";
-    $("lb").hidden = true; const s = m.querySelector(".lgs"); if (s) s.hidden = true;
-    m.classList.add("espera", "on");
-  } else m.classList.remove("on");
-}
+/* ============================== ARRANQUE ============================== */
+function bootMsg(t, p) { $("bt").textContent = t; $("bp").textContent = p; $("boot").classList.add("on"); }
+function bootOff() { $("boot").classList.remove("on"); }
 async function registrarAnonimo() {
   const cod = nuevoCodigo();
-  await fb("PUT", "login/" + cod, { t: {".sv": "timestamp"}, uid: UID });
+  await fb("PUT", "login/" + cod, { t: { ".sv": "timestamp" }, uid: UID });
   for (let i = 0; i < 45; i++) {
-    await new Promise(r => setTimeout(r, 1500));
+    await espera(1500);
     try { EST = await fb("GET", "estado/" + T); } catch (e) {}
     if (EST) return true;
   }
   return false;
 }
-/* si el bot tarda en contestar, avisa en la barra en vez de quedarse mudo en 55 % */
-async function jobPoll() {
-  if (!JOB || JOB.fase !== "bot" || !T) return;
-  try {
-    const p = await fb("GET", "estado/" + T + "/prog");
-    if (p && +p.t === JOB.t) {
-      if (p.ts !== JOB.vts) { JOB.vts = p.ts; JOB.ult = Date.now(); }
-      JOB.sub = p.tx || JOB.sub;
-      if (p.k === "fin") { if (p.link) GRUPO_LINK = p.link; return jobFin("ok", p); }
-      if (p.k === "err") return jobFin("err", p);
-      JOB.pct = Math.max(JOB.pct, p.k === "cola" ? (JOB.tipo === "crear" ? 58 : 5) : (JOB.tipo === "crear" ? 55 + p.p * .45 : p.p));
-      jobPintar();
-    } else if (Date.now() - JOB.ult > 150000) jobFin("tarde");
-    else if (Date.now() - JOB.ult > 30000 && !JOB.sub) { JOB.sub = "Star IA todavía no responde… si pasa de 1 minuto, el bot puede estar apagado o fuera del grupo."; jobPintar(); }
-  } catch (e) {}
-}
-/* reemplaza a la cargar() original (la última función con este nombre es la que vale) */
 async function cargar() {
-  let espera = false;
+  let esperando = false;
   const vigilante = setTimeout(() => {
-    if (espera) { espera = false; prepararAcceso(false); aviso("Star IA tardó demasiado en responder. Recarga la página en un momento."); }
+    if (esperando) { esperando = false; bootOff(); aviso("Star IA tardó demasiado en responder."); }
   }, 85000);
   try {
     await auth(); T = UID;
     if (!tok || !UID) throw new Error("sin sesión anónima de Firebase");
     EST = await fb("GET", "estado/" + T);
     if (!EST) {
-      espera = true; prepararAcceso(true);
+      esperando = true; bootMsg("Preparando tu acceso…", "Star IA te está dando tu espacio para crear ✨");
       const ok = await registrarAnonimo();
-      espera = false; prepararAcceso(false);
-      if (!ok) { aviso("Star IA está ocupada o apagada ahora. Recarga la página en un momento."); return; }
+      esperando = false;
+      if (!ok) { bootOff(); aviso("Star IA está ocupada o apagada. Inténtalo en un momento."); return; }
     }
     await leerLinkGrupo();
-    try { const v = await fb("GET", "estado/" + T + "/tk"); if (v && typeof v === "object") TK = v; } catch (e) {}
-    try { const v = await fb("GET", "estado/" + T + "/wa"); if (v && typeof v === "object") WA = v; } catch (e) {}
-    await pfComprobarSalida(); pfChip(); tkPintar(); tab(2); tkIntro();
+    if (EST.tk && typeof EST.tk === "object") TK = EST.tk;
+    if (EST.wa && typeof EST.wa === "object") aplicarWA(EST.wa); else aplicarWA(null);
+    pfChip(); refrescar(); bootOff(); tkIntro();
+    if (EN_OTRA_APP) setTimeout(avisoNavegador, 600);
+    sync();
   } catch (e) {
-    espera = false; prepararAcceso(false);
+    esperando = false; bootOff();
     const m = String((e && e.message) || e);
-    aviso(/HTTP 40[13]/.test(m)
-      ? "Firebase rechazó el acceso (" + m + "). Pega reglas_firebase.json en Firebase > Realtime Database > Reglas."
-      : "No pude conectar (" + m + "). Intenta de nuevo en un momento.");
+    aviso(/HTTP 40[13]/.test(m) ? "Acceso rechazado por Firebase (" + m + "). Revisa las reglas de la base de datos." : "No pude conectar (" + m + ").");
   } finally { clearTimeout(vigilante); }
 }
+pfChip();
 cargar();
-setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link aparece solo cuando el bot lo publica
-</script>
-<style id="sI-act">
-.tkinfo-bg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
-.tkinfo-bg.on{display:flex}
-.tkinfo{background:var(--card,#1b1b22);color:var(--txt,#eee);border-radius:20px;max-width:360px;width:100%;padding:18px 18px 16px;position:relative;font-size:14px;box-shadow:0 10px 40px #0008}
-.tkinfo h3{margin:0 0 10px;font-size:17px}
-.tkinfo .fila{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ffffff18}
-.tkinfo .x{position:absolute;top:8px;right:12px;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
-.tkinfo .pie{opacity:.75;font-size:12.5px;margin:10px 0 0}
-.tkinfo .btn-log{margin-top:12px;width:100%}
-.brand img,img.logo{background:transparent!important;border:0!important;box-shadow:none!important;mix-blend-mode:screen}
-</style>
-<script id="sI-act-js">
-(function(){
-  const bg = document.createElement("div");
-  bg.className = "tkinfo-bg"; bg.id = "tkinfo";
-  bg.innerHTML = '<div class="tkinfo" role="dialog" aria-label="Tus tickets">' +
-    '<button class="x" aria-label="Cerrar">×</button><h3>Tus tickets</h3>' +
-    '<div class="fila"><span>Sin WhatsApp (anónimo)</span><b>8 tickets · 1 cada 10 min</b></div>' +
-    '<div class="fila"><span>Con WhatsApp vinculado</span><b>15 tickets · 1 cada 5 min</b></div>' +
-    '<div class="fila"><span>Seguirme en TikTok</span><b><a href="https://www.tiktok.com/@starking_hxp" target="_blank" rel="noopener">Ir a TikTok</a></b></div>' +
-    '<p class="pie">Los tickets se recargan solos con el tiempo. Vincula tu WhatsApp para subir tu límite.</p>' +
-    '<button class="btn pri btn-log" id="tkinfo-login">Iniciar sesión con WhatsApp</button></div>';
-  document.body.appendChild(bg);
-  bg.addEventListener("click", function(e){
-    if (e.target === bg || e.target.classList.contains("x")) bg.classList.remove("on");
-  });
-  document.getElementById("tkinfo-login").onclick = function(){
-    bg.classList.remove("on");
-    if (typeof mostrarLogin === "function") mostrarLogin();
-  };
-  document.addEventListener("click", function(e){
-    const t = e.target;
-    if (t && t.closest && t.closest(".tkbar,.tkmini")) bg.classList.add("on");
-  }, true);
-})();
-</script>
-<style id="pi-v9">
-#pfg,#tkinfo-login,#tkbar,#tkmini{display:none!important}
-.lgo{background:none!important;border:0!important;box-shadow:none!important}
-.lgo img{mix-blend-mode:screen;border:0!important;border-radius:50%}
-.s:hover{transform:translateY(-3px);border-color:var(--acc)}.s:active{transform:scale(.94)}
-#pfver{position:relative}#pfx{position:absolute;top:0;right:0;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:0}#pfx::after{content:"✕";font-size:16px}
-#pfout{width:100%;margin-top:14px;background:#3a1020!important;color:#ff9db0!important;border:1px solid #6b2038}
-#ml>div,#mlg>div,#mpf>div{background:linear-gradient(170deg,#1d1140,var(--card) 60%)!important;border:1px solid var(--acc)!important;border-radius:28px!important;box-shadow:0 20px 60px #000c}
-#lb{width:100%;border-radius:999px}
-#toast{border:1px solid var(--acc);border-radius:18px;padding:14px 18px}
-#piabre{display:block;width:calc(100% - 24px);margin:10px 12px;padding:14px;border:0;border-radius:18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--acc2),var(--hot))}
-#pib{position:relative;border:0;width:40px;height:40px;border-radius:13px;background:var(--card2);color:#fff}
-#pib i{position:absolute;top:-4px;right:-4px;background:#ff3d68;border-radius:9px;min-width:18px;font:700 11px/18px sans-serif}
-#pim{position:fixed;inset:0;z-index:9999;background:#000c;display:none;place-items:center;padding:16px}#pim.on{display:grid}
-#pim>div{width:100%;max-width:360px;max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;color:var(--txt)}
-.pih{display:flex;justify-content:space-between;align-items:center}.pih button{border:0;width:36px;height:36px;border-radius:50%;background:var(--card2);color:#fff}
-.pin{text-align:center;font-size:44px;font-weight:800;margin:8px 0 0}.pis{text-align:center;color:var(--mut);margin:0 0 12px}
-.pir{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:16px;padding:12px;margin:8px 0}.pir span{flex:1}.pir small{display:block;color:var(--mut)}
-.pir button,#pio{border:0;border-radius:999px;padding:9px 14px;font-weight:700;color:#fff;background:var(--acc2)}#pio{width:100%;padding:14px;margin-top:8px;background:linear-gradient(90deg,#16a870,#22c58b)}
-</style>
-<script>
-(function () {
-  const TT = "https://www.tiktok.com/@starking_hxp";
-  const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
-  const pon = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const login = () => typeof WA !== "undefined" && !!WA;
-  const datos = () => (typeof TK !== "undefined" && TK) || null;
-  const pedir = a => fb("POST", "pedidos/" + T, {accion: a, t: {".sv": "timestamp"}}).then(() => setTimeout(tkLeer, 2500))
-    .catch(() => toast("No se pudo, inténtalo otra vez", "err"));
-  const m = document.createElement("div"); m.id = "pim"; document.body.appendChild(m);
-  let vista = "", firma = "";
-  const cab = t => '<div class="pih"><h2>' + t + '</h2><button data-a="x" aria-label="Cerrar">✕</button></div>';
-  const fila = (ok, ico, t, s, a, b) => '<div class="pir"><b>' + (ok ? "✅" : "❌") + '</b><span>' + ico + " " + t + '<small>' + s + '</small></span>' + (ok || !a ? "" : '<button data-a="' + a + '">' + b + '</button>') + '</div>';
-  function pintar(forzar) {
-    if (!vista) return;
-    if (vista === "buzon") {
-      if (!forzar) return;
-      m.innerHTML = '<div>' + cab("🔔 Notificaciones") + '<div id="pil"></div></div>';
-      const c = m.querySelector("#pil"), av = lee("pi_buzon");
-      if (!av.length) c.textContent = "Todavía no tienes notificaciones.";
-      av.forEach(a => { const d = document.createElement("div"); d.className = "pir";
-        d.textContent = (a.k === "err" ? "⚠️ " : "✅ ") + a.t + " · " + new Date(a.f).toLocaleString([], {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); c.appendChild(d); });
-      return;
-    }
-    const d = datos(), n = d ? Math.floor(+d.f) : "…", mx = d ? +d.max : "…", tt = !!(d && d.tt);
-    const s = d && d.listo ? Math.max(0, Math.ceil((d.listo - Date.now()) / 1000)) : -1;
-    const reloj = s > 0 ? "⏳ Recarga en " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : s === 0 ? "🎁 ¡Tu recarga está lista!" : "Tienes todos tus tickets";
-    const f = [n, mx, tt, login(), s === 0, s > 0].join();
-    if (forzar || f !== firma) {
-      firma = f;
-      m.innerHTML = '<div>' + cab("🎟️ Tus stickers") + '<p class="pin">' + n + ' / ' + mx + '</p><p class="pis" id="pic"></p>'
-        + (s === 0 ? '<button id="pio" data-a="obtener">Obtener tickets</button>' : "")
-        + fila(true, "👤", "Anónimo", "2 tickets")
-        + fila(login(), "🔑", "Login", "+5 tickets", "login", "Iniciar sesión")
-        + fila(tt, "🎵", "Seguidor de TikTok", "+3 tickets", "seguir", "Seguir") + '</div>';
-    }
-    m.querySelector("#pic").textContent = reloj;
-  }
-  function abrir(v) {
-    vista = v; m.classList.add("on");
-    if (v === "buzon") { pon("pi_visto", Date.now()); marca(); } else pedir("obtener");
-    pintar(true);
-  }
-  m.onclick = e => {
-    const b = e.target.closest("[data-a]"), a = b && b.dataset.a;
-    if (e.target === m || a === "x") { vista = ""; m.classList.remove("on"); }
-    else if (a === "login") { vista = ""; m.classList.remove("on"); lgAbrir(); }
-    else if (a === "seguir") { window.open(TT, "_blank", "noopener"); b.disabled = true; pedir("seguir"); }
-    else if (a === "obtener") { b.disabled = true; b.textContent = "Obteniendo…"; pedir("obtener"); }
-  };
-  const campana = document.createElement("button"); campana.id = "pib"; campana.setAttribute("aria-label", "Notificaciones");
-  const son = document.getElementById("bs"); if (son) son.before(campana); else document.body.prepend(campana);
-  const principal = document.createElement("button"); principal.id = "piabre"; principal.textContent = "🎟️ Tus stickers";
-  const barra = document.getElementById("tkbar"); if (barra) barra.after(principal); else document.body.prepend(principal);
-  function marca() { const n = lee("pi_buzon").filter(a => a.f > (+lee("pi_visto") || 0)).length; campana.innerHTML = "🔔" + (n ? "<i>" + n + "</i>" : ""); }
-  campana.onclick = () => abrir("buzon"); principal.onclick = () => abrir("tk");
-  if (typeof toast === "function") { const antes = toast;
-    toast = function (t, k) { if (k) { pon("pi_buzon", [{t: String(t), k: k, f: Date.now()}].concat(lee("pi_buzon")).slice(0, 20)); marca(); } antes(t, k); }; }
-  marca(); setInterval(() => pintar(false), 1000);
-})();
-</script>
-<style id="pi-v13">
-#pist,#pitk{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:700 12px sans-serif;background:var(--card2);color:var(--txt)}
-#pibarra{display:flex;gap:8px;justify-content:center;padding:8px}
-body.edit #pibarra{position:fixed;top:64px;right:8px;z-index:50;padding:0}body.edit #pist{display:none}
-#pim>div{padding:22px}.pin{width:130px;height:130px;margin:10px auto!important;border-radius:50%;display:grid;place-items:center;font-size:34px!important;border:8px solid var(--acc)}
-.pir{display:grid!important;grid-template-columns:24px 1fr auto;min-height:66px;border:1px solid var(--line)}
-#pial{position:fixed;inset:0;z-index:10000;background:#000c;display:grid;place-items:center;padding:20px}
-#pial>div{position:relative;width:100%;max-width:330px;background:var(--card);border:2px solid var(--acc);border-radius:26px;padding:30px 20px 22px;text-align:center;color:var(--txt)}
-#pial .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--card2);color:#fff}
-#pial b{display:block;font-size:44px}#pial p{font-size:16px;line-height:1.5}
-#pial .o{border:0;border-radius:99px;padding:11px 22px;margin:4px;font-weight:700;color:#fff;background:var(--acc2)}
-</style>
-<script>
-(function () {
-  const g = i => document.getElementById(i);
-  function alerta(ico, texto, botones) {
-    if (g("pial")) g("pial").remove();
-    const d = document.createElement("div"); d.id = "pial";
-    d.innerHTML = '<div role="alertdialog"><button class="x" aria-label="Cerrar">✕</button><b>' + ico + '</b><p></p></div>';
-    d.querySelector("p").textContent = texto;
-    d.querySelector(".x").onclick = () => d.remove();
-    (botones || []).forEach(([t, fn]) => { const b = document.createElement("button"); b.className = "o"; b.textContent = t; b.onclick = () => { d.remove(); fn(); }; d.firstChild.appendChild(b); });
-    document.body.appendChild(d);
-  }
-  const barra = document.createElement("div"); barra.id = "pibarra";
-  barra.innerHTML = '<span id="pist">🟡 Verificando sistema…</span><button id="pitk">🎟️ …</button>';
-  const boton = g("piabre"); if (boton) boton.before(barra); else document.body.prepend(barra);
-  g("pitk").onclick = () => { if (g("piabre")) g("piabre").click(); };
-  let vivo = null, visto = 0; const inicio = Date.now();
-  async function revisar() {
-    if (typeof T === "undefined" || !T || !EST || document.hidden) return;
-    try {
-      const e = await fb("GET", "estado/" + T);
-      if (!e) return;
-      if (e.vivo && vivo !== null && e.vivo !== vivo) visto = Date.now();
-      vivo = e.vivo || 0;
-      const n = e.nota;
-      if (n && String(n.id) !== localStorage.getItem("pi_nota")) {
-        localStorage.setItem("pi_nota", n.id); toast(n.tx, "err"); alerta("🔔", n.tx);
-      }
-    } catch (x) {}
-  }
-  setInterval(revisar, 7000);
-  setInterval(() => {
-    g("pist").textContent = Date.now() - visto < 60000 ? "🟢 Sistema conectado" : Date.now() - inicio < 60000 ? "🟡 Verificando sistema…" : "🔴 Bot sin conexión";
-    if (typeof TK !== "undefined" && TK) g("pitk").textContent = "🎟️ " + Math.floor(TK.f) + " / " + TK.max;
-    if (typeof WA !== "undefined" && WA && WA.n) localStorage.setItem("pi_nombre", WA.n);
-  }, 1000);
-  /* editor: tocar pausa la vista previa y el botón de crear no se apaga */
-  const pv = g("pv"), gen = g("gen");
-  const pausar = () => { if (pv && pv.dataset.on) { pv.click(); ocupado = false; } };
-  document.addEventListener("pointerdown", e => { if (e.target.closest("#cv,#stg,#tli,#win,#tools,#gen")) pausar(); }, true);
-  if (pv && gen) new MutationObserver(() => { if (gen.disabled && pv.dataset.on) gen.disabled = false; }).observe(gen, {attributes: true, attributeFilter: ["disabled"]});
-  if (typeof jobFin === "function") { const fin = jobFin;
-    jobFin = function (k, p) { const creo = typeof JOB !== "undefined" && JOB && JOB.tipo === "crear"; fin(k, p); if (k === "ok" && creo) alerta("🎉", "¡Tu sticker ya está en el grupo!"); }; }
-  if (typeof lgAbrir === "function") { const abrir = lgAbrir;
-    lgAbrir = function () {
-      const n = localStorage.getItem("pi_nombre");
-      if (!n || (typeof WA !== "undefined" && WA)) return abrir();
-      alerta("👋", "Vas a iniciar sesión otra vez. ¿Eres " + n + "?", [["Sí, soy yo", abrir], ["No", () => { localStorage.removeItem("pi_nombre"); abrir(); }]]);
-    }; }
-})();
 </script>
 </body></html>
