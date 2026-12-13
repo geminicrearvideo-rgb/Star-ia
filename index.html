@@ -375,6 +375,16 @@ button:focus-visible,a:focus-visible,label:focus-within,canvas:focus-visible{out
 #anm{overflow:hidden;text-overflow:ellipsis}
 #aq{flex:0 0 46px}
 @media (max-width:390px){#acut svg,#adel svg{display:none}}
+/* cabecera centrada: logo y título arriba, botones abajo */
+.appbar{position:relative;flex-direction:column;justify-content:center;gap:14px;padding-top:calc(18px + var(--st));padding-bottom:16px}
+.appbar .brand{flex-direction:column;gap:6px;text-align:center}
+.appbar .brand .tx{display:block}
+.appbar .brand .lgo{width:64px;height:64px}
+.appbar .brand h1{font-size:26px}
+.appbar .brand p{display:block}
+.appbar .acts{justify-content:center;gap:14px}
+@media (max-width:399px){.appbar .pfc .nom{display:inline}.appbar .pfc .ver{display:inline}.appbar .pfc.ok{padding:0 10px 0 4px}}
+body.app .appbar .brand{display:none}
 </style>
 </head><body>
 
