@@ -455,6 +455,26 @@ body:not(.edit){background:radial-gradient(500px 340px at 50% 90px,#7a14d955,#00
 :root:not([data-t=dia]) :is(.fl,.act .ic){border-color:#bfb4d8;filter:brightness(.85)}
 :root:not([data-t=dia]) :is(.corona,.orbita,.lgw::before,.appbar .brand p,.tik){filter:brightness(.82)}
 :root:not([data-t=dia]) .appbar .brand p{color:#dcd4f2}
+/* imagen del ticket */
+.hero .tkbig{position:absolute;right:28px;top:34px;width:50px;height:50px;color:var(--hot);opacity:.9;animation:flota 3.8s ease-in-out infinite;--g:-8deg;pointer-events:none}
+.hero .row>.st{align-self:flex-start}
+body:not(.con-tk) .hero .tkbig{display:none}
+body.con-tk .fx i{background:none;box-shadow:none}body.con-tk .fx i svg{width:100px;height:100px}
+body.con-tk .sh-h .mi svg{width:40px;height:40px}
+/* nitidez: sin filtros ni desenfoques, colores vivos */
+:root:not([data-t=dia]){--txt:#ece6ff;--mut:#b3a6dc;--hot:#d63cff;--acc:#9d22ff;--line:#53209c}
+:root:not([data-t=dia]) :is(.corona,.orbita,.lgw::before,.appbar .brand p,.tik,.fl,.act .ic){filter:none}
+:root:not([data-t=dia]) .orbita{filter:none}
+.corona{filter:none}
+:root:not([data-t=dia]) .appbar .brand h1,:root[data-t=dia] .appbar .brand h1{transform:none;background-image:linear-gradient(180deg,#f4f1ff 45%,#b4aad6 56%,#ece7ff 72%);filter:drop-shadow(0 3px 0 #35087a)}
+:root:not([data-t=dia]) .appbar .brand h1 b,:root[data-t=dia] .appbar .brand h1 b{animation:none;background:linear-gradient(180deg,#f36bff,#c01cff 55%,#8a10f5);-webkit-background-clip:text;background-clip:text}
+:root[data-t=dia] .appbar .brand h1{background-image:linear-gradient(180deg,#43148f,#14032f);filter:none}
+.appbar .brand .lgo img{mix-blend-mode:normal}
+:root:not([data-t=dia]) .appbar .pfc{background:linear-gradient(100deg,#5a12e0,#b014e6,#e32f9d);border-color:#e27dff;box-shadow:0 4px 0 #2d0770}
+:root:not([data-t=dia]) :is(.appbar .ibtn,.act,.hero){border-color:#a02ee0;box-shadow:0 4px 10px #0008}
+:root:not([data-t=dia]) .hero{background:linear-gradient(150deg,#30106e,#16082f 70%)}
+.sheet-bg,#jb,.appbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero .tkbig{opacity:1}
 </style>
 </head><body>
 
@@ -534,6 +554,7 @@ body:not(.edit){background:radial-gradient(500px 340px at 50% 90px,#7a14d955,#00
         <div class="eyebrow">Tus tickets <button class="qbtn" id="hq" aria-label="¿Por qué hay tickets?">?</button></div>
         <div class="num"><b id="hn">–</b><span id="hm"></span></div>
       </div>
+      <svg class="i tkbig" aria-hidden="true"><use href="#i-ticket"/></svg>
       <span class="st wait" id="pist">Conectando…</span>
     </div>
     <div class="meter"><i id="hbar"></i></div>
@@ -812,6 +833,10 @@ const SIN_WEBP = (() => { try { return document.createElement("canvas").toDataUR
 const LENTO = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 if (EN_APP) document.body.classList.add("app");
 $("tik").href = TIKTOK;
+/* si existe img/ticket.png, reemplaza el icono de ticket en toda la web */
+const imTk = new Image();
+imTk.onload = () => { document.querySelector("#i-ticket").innerHTML = '<image href="img/ticket.png" width="24" height="24"/>'; document.body.classList.add("con-tk"); };
+imTk.src = "img/ticket.png";
 $("mx").textContent = MAX_VIDEO_MIN; $("ms").textContent = MAX_SEG;
 $("pie").textContent = "Star IA · versión " + VERSION;
 $("pfv").textContent = "Star IA · versión " + VERSION;
