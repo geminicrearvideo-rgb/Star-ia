@@ -1553,58 +1553,85 @@ setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link 
   }, true);
 })();
 </script>
-<style id="pi-v8">
-#pfg,#tkinfo-login{display:none!important}
-#pfver{position:relative}
-#pfx{position:absolute;top:0;right:0;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:0}
-#pfx::after,#pix::after{content:"✕";font-size:16px}
-#pfout{width:100%;margin-top:12px}
-.s:hover{transform:translateY(-3px);border-color:var(--acc)}
-.s:active{transform:scale(.94)}
-#toast{border:1px solid var(--acc);border-radius:18px;padding:14px 18px;box-shadow:0 10px 30px #0009}
-#pim{position:fixed;inset:0;z-index:9999;background:#000b;display:none;place-items:center;padding:16px}
-#pim.on{display:grid}
-#pim>div{position:relative;width:100%;max-width:350px;max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;color:var(--txt)}
-#pix{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--card2);color:var(--txt)}
-.pir{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:12px;margin:8px 0}
-.pir span{flex:1}.pir .btn{padding:8px 12px}
+<style id="pi-v9">
+#pfg,#tkinfo-login,#tkbar,#tkmini{display:none!important}
+.lgo{background:none!important;border:0!important;box-shadow:none!important}
+.lgo img{mix-blend-mode:screen;border:0!important;border-radius:50%}
+.s:hover{transform:translateY(-3px);border-color:var(--acc)}.s:active{transform:scale(.94)}
+#pfver{position:relative}#pfx{position:absolute;top:0;right:0;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:0}#pfx::after{content:"✕";font-size:16px}
+#pfout{width:100%;margin-top:14px;background:#3a1020!important;color:#ff9db0!important;border:1px solid #6b2038}
+#ml>div,#mlg>div,#mpf>div{background:linear-gradient(170deg,#1d1140,var(--card) 60%)!important;border:1px solid var(--acc)!important;border-radius:28px!important;box-shadow:0 20px 60px #000c}
+#lb{width:100%;border-radius:999px}
+#toast{border:1px solid var(--acc);border-radius:18px;padding:14px 18px}
+#piabre{display:block;width:calc(100% - 24px);margin:10px 12px;padding:14px;border:0;border-radius:18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--acc2),var(--hot))}
+#pib{position:relative;border:0;width:40px;height:40px;border-radius:13px;background:var(--card2);color:#fff}
+#pib i{position:absolute;top:-4px;right:-4px;background:#ff3d68;border-radius:9px;min-width:18px;font:700 11px/18px sans-serif}
+#pim{position:fixed;inset:0;z-index:9999;background:#000c;display:none;place-items:center;padding:16px}#pim.on{display:grid}
+#pim>div{width:100%;max-width:360px;max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;color:var(--txt)}
+.pih{display:flex;justify-content:space-between;align-items:center}.pih button{border:0;width:36px;height:36px;border-radius:50%;background:var(--card2);color:#fff}
+.pin{text-align:center;font-size:44px;font-weight:800;margin:8px 0 0}.pis{text-align:center;color:var(--mut);margin:0 0 12px}
+.pir{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:16px;padding:12px;margin:8px 0}.pir span{flex:1}.pir small{display:block;color:var(--mut)}
+.pir button,#pio{border:0;border-radius:999px;padding:9px 14px;font-weight:700;color:#fff;background:var(--acc2)}#pio{width:100%;padding:14px;margin-top:8px;background:linear-gradient(90deg,#16a870,#22c58b)}
 </style>
 <script>
 (function () {
   const TT = "https://www.tiktok.com/@starking_hxp";
   const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
   const pon = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const hayWA = () => typeof WA !== "undefined" && !!WA;
-  const m = document.createElement("div"); m.id = "pim";
-  document.body.appendChild(m);
-  function fila(ok, texto, boton) { return '<div class="pir"><b>' + (ok ? "✅" : "❌") + '</b><span>' + texto + '</span>' + (ok ? "" : boton || "") + '</div>'; }
-  function abrir() {
-    const tt = lee("pi_tt") === 1;
-    m.innerHTML = '<div><button id="pix" aria-label="Cerrar"></button><h2>Mi cuenta</h2>'
-      + fila(true, hayWA() ? "Estás en Star IA" : "Modo anónimo")
-      + fila(hayWA(), "WhatsApp vinculado", '<button class="btn pri" id="piv">Vincular</button>')
-      + fila(tt, "Seguidor de TikTok", '<a class="btn pri" id="pit" target="_blank" rel="noopener">Seguir</a>')
-      + '<h3>📬 Buzón</h3><div id="pib"></div></div>';
-    const caja = m.querySelector("#pib"), av = lee("pi_buzon");
-    if (!av.length) caja.textContent = "Todavía no tienes avisos.";
-    av.forEach(a => { const d = document.createElement("div"); d.className = "pir";
-      d.textContent = (a.k === "err" ? "⚠️ " : "✅ ") + a.t + " · " + new Date(a.f).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); caja.appendChild(d); });
-    m.querySelector("#pix").onclick = () => m.classList.remove("on");
-    const v = m.querySelector("#piv"); if (v) v.onclick = () => { m.classList.remove("on"); lgAbrir(); };
-    const t = m.querySelector("#pit"); if (t) { t.href = TT; t.onclick = () => { pon("pi_tt", 1); setTimeout(abrir, 800); }; }
-    m.classList.add("on");
+  const login = () => typeof WA !== "undefined" && !!WA;
+  const datos = () => (typeof TK !== "undefined" && TK) || null;
+  const pedir = a => fb("POST", "pedidos/" + T, {accion: a, t: {".sv": "timestamp"}}).then(() => setTimeout(tkLeer, 2500))
+    .catch(() => toast("No se pudo, inténtalo otra vez", "err"));
+  const m = document.createElement("div"); m.id = "pim"; document.body.appendChild(m);
+  let vista = "", firma = "";
+  const cab = t => '<div class="pih"><h2>' + t + '</h2><button data-a="x" aria-label="Cerrar">✕</button></div>';
+  const fila = (ok, ico, t, s, a, b) => '<div class="pir"><b>' + (ok ? "✅" : "❌") + '</b><span>' + ico + " " + t + '<small>' + s + '</small></span>' + (ok || !a ? "" : '<button data-a="' + a + '">' + b + '</button>') + '</div>';
+  function pintar(forzar) {
+    if (!vista) return;
+    if (vista === "buzon") {
+      if (!forzar) return;
+      m.innerHTML = '<div>' + cab("🔔 Notificaciones") + '<div id="pil"></div></div>';
+      const c = m.querySelector("#pil"), av = lee("pi_buzon");
+      if (!av.length) c.textContent = "Todavía no tienes notificaciones.";
+      av.forEach(a => { const d = document.createElement("div"); d.className = "pir";
+        d.textContent = (a.k === "err" ? "⚠️ " : "✅ ") + a.t + " · " + new Date(a.f).toLocaleString([], {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); c.appendChild(d); });
+      return;
+    }
+    const d = datos(), n = d ? Math.floor(+d.f) : "…", mx = d ? +d.max : "…", tt = !!(d && d.tt);
+    const s = d && d.listo ? Math.max(0, Math.ceil((d.listo - Date.now()) / 1000)) : -1;
+    const reloj = s > 0 ? "⏳ Recarga en " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : s === 0 ? "🎁 ¡Tu recarga está lista!" : "Tienes todos tus tickets";
+    const f = [n, mx, tt, login(), s === 0, s > 0].join();
+    if (forzar || f !== firma) {
+      firma = f;
+      m.innerHTML = '<div>' + cab("🎟️ Tus stickers") + '<p class="pin">' + n + ' / ' + mx + '</p><p class="pis" id="pic"></p>'
+        + (s === 0 ? '<button id="pio" data-a="obtener">Obtener tickets</button>' : "")
+        + fila(true, "👤", "Anónimo", "2 tickets")
+        + fila(login(), "🔑", "Login", "+5 tickets", "login", "Iniciar sesión")
+        + fila(tt, "🎵", "Seguidor de TikTok", "+3 tickets", "seguir", "Seguir") + '</div>';
+    }
+    m.querySelector("#pic").textContent = reloj;
   }
+  function abrir(v) {
+    vista = v; m.classList.add("on");
+    if (v === "buzon") { pon("pi_visto", Date.now()); marca(); } else pedir("obtener");
+    pintar(true);
+  }
+  m.onclick = e => {
+    const b = e.target.closest("[data-a]"), a = b && b.dataset.a;
+    if (e.target === m || a === "x") { vista = ""; m.classList.remove("on"); }
+    else if (a === "login") { vista = ""; m.classList.remove("on"); lgAbrir(); }
+    else if (a === "seguir") { window.open(TT, "_blank", "noopener"); b.disabled = true; pedir("seguir"); }
+    else if (a === "obtener") { b.disabled = true; b.textContent = "Obteniendo…"; pedir("obtener"); }
+  };
+  const campana = document.createElement("button"); campana.id = "pib"; campana.setAttribute("aria-label", "Notificaciones");
+  const son = document.getElementById("bs"); if (son) son.before(campana); else document.body.prepend(campana);
+  const principal = document.createElement("button"); principal.id = "piabre"; principal.textContent = "🎟️ Tus stickers";
+  const barra = document.getElementById("tkbar"); if (barra) barra.after(principal); else document.body.prepend(principal);
+  function marca() { const n = lee("pi_buzon").filter(a => a.f > (+lee("pi_visto") || 0)).length; campana.innerHTML = "🔔" + (n ? "<i>" + n + "</i>" : ""); }
+  campana.onclick = () => abrir("buzon"); principal.onclick = () => abrir("tk");
   if (typeof toast === "function") { const antes = toast;
-    toast = function (t, k) { if (k) pon("pi_buzon", [{t: String(t), k: k, f: Date.now()}].concat(lee("pi_buzon")).slice(0, 15)); antes(t, k); }; }
-  document.addEventListener("click", e => {
-    if (e.target.closest("#pinivel") || (!hayWA() && e.target.closest("#pfc"))) { e.preventDefault(); e.stopPropagation(); abrir(); }
-  }, true);
-  setInterval(() => {
-    const c = document.getElementById("pfc");
-    if (c && !hayWA() && c.textContent !== "Mi cuenta") c.textContent = "Mi cuenta";
-    const p = document.getElementById("pfver");
-    if (p && !document.getElementById("pinivel")) p.insertAdjacentHTML("beforeend", '<button class="btn" id="pinivel" style="width:100%;margin-top:8px">📬 Mi nivel y buzón</button>');
-  }, 500);
+    toast = function (t, k) { if (k) { pon("pi_buzon", [{t: String(t), k: k, f: Date.now()}].concat(lee("pi_buzon")).slice(0, 20)); marca(); } antes(t, k); }; }
+  marca(); setInterval(() => pintar(false), 1000);
 })();
 </script>
 </body></html>
