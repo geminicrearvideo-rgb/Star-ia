@@ -590,11 +590,10 @@ input[type=range]:disabled{opacity:.35}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "15.1";
+const VERSION = "15.2";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
-const SOPORTE = "";   // número de soporte con código de país (ej. 51999999999) para «Enviar revisión»; vacío = botón de adorno
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200;
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
@@ -787,9 +786,10 @@ function banTick() {
   const perm = !!(BAN && BAN.perm);
   if (perm && $("banfull").hidden) document.querySelectorAll(".sheet-bg.on").forEach(x => x.classList.remove("on"));
   $("banfull").hidden = !perm; document.body.style.overflow = perm ? "hidden" : "";
-  if (perm) { $("bfid").textContent = String(UID || "").slice(-8).toUpperCase(); $("bfm").hidden = !BAN.motivo; $("bfm").textContent = "Motivo: " + BAN.motivo; }
+  if (perm) { const rv = Date.now() - (+ls.get("pi_rev") || 0) < 3600000; $("bfrev").disabled = rv; $("bfrev").textContent = rv ? "Revisión enviada ✓" : "Enviar revisión"; $("bfid").textContent = String(UID || "").slice(-8).toUpperCase(); $("bfm").hidden = !BAN.motivo; $("bfm").textContent = "Motivo: " + BAN.motivo; }
   if (BAN && !$("ed").hidden && !ocupado && !JOB) { cerrarEditor(); toast("Tu cuenta está suspendida", "err"); }
   const on = !!BAN;
+  $("f").disabled = on; $("fi").disabled = on;
   $("ban").hidden = !on; $("hero").hidden = on;
   document.querySelector(".pick").classList.toggle("lock", on); document.querySelector(".how").classList.toggle("lock", on);
   if (!on) return;
@@ -812,9 +812,17 @@ $("hq").onclick = () => { snd("toque"); abrirS("mhq"); };
 $("tkq").onclick = () => { cerrarS("mtk"); abrirS("mhq"); };
 $("hqok").onclick = () => cerrarS("mhq");
 $("bfver").textContent = "Star IA · versión " + VERSION;
-$("bfrev").onclick = () => {
-  if (SOPORTE) { location.href = "https://wa.me/" + SOPORTE + "?text=" + encodeURIComponent("Hola, pido revisar mi cuenta de Star IA. Código: " + String(UID || "").slice(-8).toUpperCase()); return; }
-  toast("Muy pronto podrás enviar tu revisión desde aquí");
+$("bfrev").onclick = async () => {
+  const b = $("bfrev");
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = "Enviando…";
+  try {
+    await fb("POST", "pedidos/" + T, { accion: "revision", t: { ".sv": "timestamp" }, msg: "Pide revisar su cuenta" + (BAN && BAN.motivo ? " (" + BAN.motivo + ")" : "") });
+    ls.set("pi_rev", String(Date.now())); b.textContent = "Revisión enviada ✓"; toast("Revisión enviada", "ok");
+  } catch (e) {
+    b.disabled = false; b.textContent = "Enviar revisión";
+    toast(/40[13]/.test(e.message) ? "Firebase no lo permitió (reglas)" : "No pude enviarla. Revisa tu conexión.", "err");
+  }
 };
 
 /* ---------- volver a entrar con la cuenta recordada (sin código) ---------- */
@@ -1602,7 +1610,7 @@ async function cargar() {
     if (EST.tk && typeof EST.tk === "object") TK = EST.tk;
     if (EST.wa && typeof EST.wa === "object") aplicarWA(EST.wa); else aplicarWA(null);
     BAN = normBan(EST);
-    pfChip(); refrescar(); bootOff(); tkIntro();
+    pfChip(); refrescar(); bootOff(); tkIntro(); latidoWeb();
     if (EN_OTRA_APP) setTimeout(avisoNavegador, 600);
     sync();
   } catch (e) {
