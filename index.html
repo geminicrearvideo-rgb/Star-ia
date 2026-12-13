@@ -1146,6 +1146,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && oc
 
 
 
+
 /* ======================= V5-PARCHE: sin login obligatorio · solo Crear · tokens · aviso opcional ======================= */
 var TK = null, GLINK = "", WA = null, WATMR = null, WAT0 = 0;
 const TK_MAX_DEF = 5, TK_REC_DEF = 60;
@@ -1260,20 +1261,31 @@ async function registrarAnonimo() {
 }
 /* reemplaza a la cargar() original (la última función con este nombre es la que vale) */
 async function cargar() {
+  let espera = false;
+  const vigilante = setTimeout(() => {
+    if (espera) { espera = false; prepararAcceso(false); aviso("Star IA tardó demasiado en responder. Recarga la página en un momento."); }
+  }, 85000);
   try {
     await auth(); T = UID;
+    if (!tok || !UID) throw new Error("sin sesión anónima de Firebase");
     EST = await fb("GET", "estado/" + T);
     if (!EST) {
-      prepararAcceso(true);
+      espera = true; prepararAcceso(true);
       const ok = await registrarAnonimo();
-      prepararAcceso(false);
+      espera = false; prepararAcceso(false);
       if (!ok) { aviso("Star IA está ocupada o apagada ahora. Recarga la página en un momento."); return; }
     }
     try { const g = await fb("GET", "config/grupo"); if (typeof g === "string" && /^https?:/.test(g)) { GLINK = g; GRUPO_LINK = g; const a = $("tkg"); a.href = g; a.hidden = false; } } catch (e) {}
     try { const v = await fb("GET", "estado/" + T + "/tk"); if (v && typeof v === "object") TK = v; } catch (e) {}
     try { const v = await fb("GET", "estado/" + T + "/wa"); if (v && typeof v === "object") WA = v; } catch (e) {}
     waPintar(); tkPintar(); tab(2); tkIntro();
-  } catch (e) { aviso("No pude conectar. Intenta de nuevo en un momento."); }
+  } catch (e) {
+    espera = false; prepararAcceso(false);
+    const m = String((e && e.message) || e);
+    aviso(/HTTP 40[13]/.test(m)
+      ? "Firebase rechazó el acceso (" + m + "). Pega reglas_firebase.json en Firebase > Realtime Database > Reglas."
+      : "No pude conectar (" + m + "). Intenta de nuevo en un momento.");
+  } finally { clearTimeout(vigilante); }
 }
 cargar();
 </script></body></html>
