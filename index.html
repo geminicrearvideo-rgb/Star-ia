@@ -520,7 +520,7 @@ function modal(ok, titulo, texto, vista) {
 }
 $("mc").onclick = e => { e.preventDefault(); $("m").classList.remove("on"); };
 function listo(txt) { toast(txt, "ok"); }
-const VENCIDO = "Tu sesión no es válida. Entra otra vez con WhatsApp.";
+const VENCIDO = "Tu sesión se cerró. Vuelve a entrar con WhatsApp.";
 
 /* globito del bot (lo que te avisa cuando tu sticker ya está en el grupo) */
 let bt = null;
@@ -982,7 +982,7 @@ function prog(p) { jobPct(p * 55);
 
 $("gen").onclick = async () => {
   if (ocupado) return;
-  if (!EST) return modal(false, "Entra primero", VENCIDO);
+  if (!EST) { mostrarLogin(); return; }
   if (JOB) return toast("Espera a que termine el envío actual", "err");
   if (!window.MediaRecorder || SIN_WEBP) return modal(false, "Aquí no se pueden crear stickers", "Este navegador no sabe crearlos. Abre el link en Chrome (puedes copiarlo desde el aviso). Elegir stickers del almacén sí funciona aquí.");
   if (MODE == "i" && !AB) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
@@ -1507,4 +1507,41 @@ async function cargar() {
 }
 cargar();
 setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link aparece solo cuando el bot lo publica
-</script></body></html>
+</script>
+<style id="sI-act">
+.tkinfo-bg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.tkinfo-bg.on{display:flex}
+.tkinfo{background:var(--card,#1b1b22);color:var(--txt,#eee);border-radius:20px;max-width:360px;width:100%;padding:18px 18px 16px;position:relative;font-size:14px;box-shadow:0 10px 40px #0008}
+.tkinfo h3{margin:0 0 10px;font-size:17px}
+.tkinfo .fila{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ffffff18}
+.tkinfo .x{position:absolute;top:8px;right:12px;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
+.tkinfo .pie{opacity:.75;font-size:12.5px;margin:10px 0 0}
+.tkinfo .btn-log{margin-top:12px;width:100%}
+.brand img,img.logo{background:transparent!important;border:0!important;box-shadow:none!important;mix-blend-mode:screen}
+</style>
+<script id="sI-act-js">
+(function(){
+  const bg = document.createElement("div");
+  bg.className = "tkinfo-bg"; bg.id = "tkinfo";
+  bg.innerHTML = '<div class="tkinfo" role="dialog" aria-label="Tus tickets">' +
+    '<button class="x" aria-label="Cerrar">×</button><h3>Tus tickets</h3>' +
+    '<div class="fila"><span>Sin WhatsApp (anónimo)</span><b>8 tickets · 1 cada 10 min</b></div>' +
+    '<div class="fila"><span>Con WhatsApp vinculado</span><b>15 tickets · 1 cada 5 min</b></div>' +
+    '<div class="fila"><span>Seguirme en TikTok</span><b>próximamente</b></div>' +
+    '<p class="pie">Los tickets se recargan solos con el tiempo. Vincula tu WhatsApp para subir tu límite.</p>' +
+    '<button class="btn pri btn-log" id="tkinfo-login">Iniciar sesión con WhatsApp</button></div>';
+  document.body.appendChild(bg);
+  bg.addEventListener("click", function(e){
+    if (e.target === bg || e.target.classList.contains("x")) bg.classList.remove("on");
+  });
+  document.getElementById("tkinfo-login").onclick = function(){
+    bg.classList.remove("on");
+    if (typeof mostrarLogin === "function") mostrarLogin();
+  };
+  document.addEventListener("click", function(e){
+    const t = e.target;
+    if (t && t.closest && t.closest(".tkbar,.tkmini")) bg.classList.add("on");
+  }, true);
+})();
+</script>
+</body></html>
