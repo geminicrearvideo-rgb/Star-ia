@@ -208,12 +208,14 @@ header h1{background:linear-gradient(110deg,#e9d8ff 0%,#c9a4ff 40%,#fff 50%,#c9a
 #ml .lgs{display:block;margin-top:12px;font-size:12px;color:var(--mut)}
 #ml.espera .lgs{display:none}
 @media (prefers-reduced-motion:reduce){.lgo::after,header h1,#ml .lgo.big{animation:none!important}}
-</style><style id="v4css">/* V4-PARCHE */
+</style><style id="v5css">/* V5-PARCHE */
 :root{--nav:env(safe-area-inset-bottom,0px)}
 nav,#p1,#p3,#p4{display:none!important}
 body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
-.tkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:700}
-.tkbar .btn{margin-left:auto;padding:8px 12px;font-size:13px}
+.tkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:700}
+.tkbar .btn{padding:8px 12px;font-size:13px}
+.tkbar .btn.on{background:#12351d;color:var(--ok)}
+.tkbar .push{margin-left:auto}
 .tkbar.sin{border-color:var(--bad)}
 .tkmini{font-size:12px;font-weight:800;background:var(--card2);border-radius:12px;padding:6px 9px;white-space:nowrap}
 .tkmini.sin{color:var(--bad)}
@@ -1142,16 +1144,29 @@ function confirmarPublico() {
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ocupado && !$("pv").dataset.on) toast("Mantén esta pantalla abierta mientras se crea el sticker", "err"); });
 
-/* ======================= V4-PARCHE: sin login, sin almacén, con tokens ======================= */
-var TK = null, GLINK = "";
+
+
+/* ======================= V5-PARCHE: sin login obligatorio · solo Crear · tokens · aviso opcional ======================= */
+var TK = null, GLINK = "", WA = null, WATMR = null, WAT0 = 0;
 const TK_MAX_DEF = 5, TK_REC_DEF = 60;
 function fmtT(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 (function () {
   const b = document.createElement("div"); b.id = "tkbar"; b.className = "tkbar";
-  b.innerHTML = '<span id="tkn">🎟️ …</span><span id="tke" class="mut"></span><a id="tkg" class="btn" target="_blank" rel="noopener" hidden>Unirme al grupo</a>';
+  b.innerHTML = '<span id="tkn">🎟️ …</span><span id="tke" class="mut"></span>'
+    + '<button id="walb" class="btn push">🔔 Activar aviso</button>'
+    + '<a id="tkg" class="btn" target="_blank" rel="noopener" hidden>Unirme al grupo</a>';
   document.body.insertBefore(b, $("aviso"));
   const top = document.querySelector("#ed .top");
   if (top) { const m = document.createElement("div"); m.id = "tkmini"; m.className = "tkmini"; top.insertBefore(m, $("gen")); }
+  const w = document.createElement("div"); w.className = "modal"; w.id = "mwa"; w.style.zIndex = "65";
+  w.innerHTML = '<div><div class="mic acc">🔔</div><h2>Activa tu aviso</h2>'
+    + '<p class="mut">Es opcional. Así Star IA te <b>etiqueta sin escribir nada</b> cuando salga tu sticker en el grupo.</p>'
+    + '<p class="mut" style="margin-top:8px">1) Copia tu código · 2) Entra al grupo y pégalo · 3) Envíalo y vuelve aquí.</p>'
+    + '<input class="inp" id="wacod" readonly style="margin-top:10px;text-align:center">'
+    + '<a class="btn pri" href="#" id="wacp">Copiar código</a>'
+    + '<a class="btn" href="#" id="wagr" target="_blank" rel="noopener">Abrir el grupo</a>'
+    + '<a class="btn sec" href="#" id="wacl">Cerrar</a></div>';
+  document.body.appendChild(w);
 })();
 function tkCalc() {
   const mx = TK ? (+TK.max || TK_MAX_DEF) : TK_MAX_DEF, rec = TK ? (+TK.rec || TK_REC_DEF) : TK_REC_DEF;
@@ -1174,8 +1189,9 @@ async function tkLeer() {
 setInterval(tkPintar, 1000);
 setInterval(tkLeer, 5000);
 function tkIntro() {
-  if (ls.get("tkintro")) return; ls.set("tkintro", "1");
-  modal(true, "Tienes " + tkCalc().mx + " tokens 🎟️", "Cada sticker que creas gasta 1 token. Cuando se acaben, espera un poquito: recuperas 1 cada minuto (hasta " + tkCalc().mx + "). Así todos podemos crear sin esperar mucho.");
+  if (ls.get("tkintro5")) return; ls.set("tkintro5", "1");
+  const mx = tkCalc().mx;
+  modal(true, "Bienvenido a Star IA ✨", "Tienes " + mx + " tokens 🎟️: cada sticker gasta 1 y recuperas 1 cada minuto. 🔔 Opcional: toca «Activar aviso» para que el bot te etiquete (sin escribir nada) cuando salga tu sticker en el grupo. Si no lo activas, tu sticker se publica igual.");
 }
 /* el botón Crear no deja empezar sin tokens */
 (function () {
@@ -1186,6 +1202,43 @@ function tkIntro() {
     return viejo.apply(this, arguments);
   };
 })();
+/* ---- aviso opcional: pegar un código en el grupo ---- */
+function waPintar() {
+  const b = $("walb");
+  if (WA) { b.textContent = "🔔 Aviso activo ✅"; b.classList.add("on"); } else { b.textContent = "🔔 Activar aviso"; b.classList.remove("on"); }
+}
+async function waRevisar() {
+  if (Date.now() - WAT0 > 900000) { clearInterval(WATMR); return; }
+  try {
+    const v = await fb("GET", "estado/" + T + "/wa");
+    if (v && typeof v === "object") {
+      WA = v; clearInterval(WATMR); $("mwa").classList.remove("on"); waPintar();
+      modal(true, "¡Aviso activado!", "Hola " + (v.n || "") + ", ya quedaste registrado. Te etiquetaremos (sin escribir nada) cuando salga tu sticker en el grupo.");
+    }
+  } catch (e) {}
+}
+async function waLogin() {
+  if (WA) return toast("Tu aviso ya está activo ✅");
+  if (!GLINK) return modal(false, "El grupo aún no está listo", "Star IA todavía no publicó el link del grupo. Inténtalo en un momento.");
+  try {
+    const cod = "wa_" + nuevoCodigo().slice(0, 25);
+    await auth();
+    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
+    $("wacod").value = "STAR-" + cod; $("wagr").href = GLINK;
+    try { await navigator.clipboard.writeText($("wacod").value); toast("Código copiado ✅", "ok"); } catch (e) {}
+    $("mwa").classList.add("on");
+    WAT0 = Date.now(); clearInterval(WATMR); WATMR = setInterval(waRevisar, 2500);
+  } catch (e) { toast("No pude preparar tu código, intenta otra vez", "err"); }
+}
+$("walb").onclick = waLogin;
+$("wacp").onclick = async e => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText($("wacod").value); }
+  catch (x) { $("wacod").select(); try { document.execCommand("copy"); } catch (y) {} }
+  toast("Código copiado ✅", "ok");
+};
+$("wacl").onclick = e => { e.preventDefault(); $("mwa").classList.remove("on"); };
+/* ---- acceso automático (sin login) ---- */
 function prepararAcceso(on) {
   const m = $("ml");
   if (on) {
@@ -1218,7 +1271,8 @@ async function cargar() {
     }
     try { const g = await fb("GET", "config/grupo"); if (typeof g === "string" && /^https?:/.test(g)) { GLINK = g; GRUPO_LINK = g; const a = $("tkg"); a.href = g; a.hidden = false; } } catch (e) {}
     try { const v = await fb("GET", "estado/" + T + "/tk"); if (v && typeof v === "object") TK = v; } catch (e) {}
-    tkPintar(); tab(2); tkIntro();
+    try { const v = await fb("GET", "estado/" + T + "/wa"); if (v && typeof v === "object") WA = v; } catch (e) {}
+    waPintar(); tkPintar(); tab(2); tkIntro();
   } catch (e) { aviso("No pude conectar. Intenta de nuevo en un momento."); }
 }
 cargar();
