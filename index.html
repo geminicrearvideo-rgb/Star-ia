@@ -1634,4 +1634,67 @@ setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link 
   marca(); setInterval(() => pintar(false), 1000);
 })();
 </script>
+<style id="pi-v13">
+#pist,#pitk{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:700 12px sans-serif;background:var(--card2);color:var(--txt)}
+#pibarra{display:flex;gap:8px;justify-content:center;padding:8px}
+body.edit #pibarra{position:fixed;top:64px;right:8px;z-index:50;padding:0}body.edit #pist{display:none}
+#pim>div{padding:22px}.pin{width:130px;height:130px;margin:10px auto!important;border-radius:50%;display:grid;place-items:center;font-size:34px!important;border:8px solid var(--acc)}
+.pir{display:grid!important;grid-template-columns:24px 1fr auto;min-height:66px;border:1px solid var(--line)}
+#pial{position:fixed;inset:0;z-index:10000;background:#000c;display:grid;place-items:center;padding:20px}
+#pial>div{position:relative;width:100%;max-width:330px;background:var(--card);border:2px solid var(--acc);border-radius:26px;padding:30px 20px 22px;text-align:center;color:var(--txt)}
+#pial .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--card2);color:#fff}
+#pial b{display:block;font-size:44px}#pial p{font-size:16px;line-height:1.5}
+#pial .o{border:0;border-radius:99px;padding:11px 22px;margin:4px;font-weight:700;color:#fff;background:var(--acc2)}
+</style>
+<script>
+(function () {
+  const g = i => document.getElementById(i);
+  function alerta(ico, texto, botones) {
+    if (g("pial")) g("pial").remove();
+    const d = document.createElement("div"); d.id = "pial";
+    d.innerHTML = '<div role="alertdialog"><button class="x" aria-label="Cerrar">✕</button><b>' + ico + '</b><p></p></div>';
+    d.querySelector("p").textContent = texto;
+    d.querySelector(".x").onclick = () => d.remove();
+    (botones || []).forEach(([t, fn]) => { const b = document.createElement("button"); b.className = "o"; b.textContent = t; b.onclick = () => { d.remove(); fn(); }; d.firstChild.appendChild(b); });
+    document.body.appendChild(d);
+  }
+  const barra = document.createElement("div"); barra.id = "pibarra";
+  barra.innerHTML = '<span id="pist">🟡 Verificando sistema…</span><button id="pitk">🎟️ …</button>';
+  const boton = g("piabre"); if (boton) boton.before(barra); else document.body.prepend(barra);
+  g("pitk").onclick = () => { if (g("piabre")) g("piabre").click(); };
+  let vivo = null, visto = 0; const inicio = Date.now();
+  async function revisar() {
+    if (typeof T === "undefined" || !T || !EST || document.hidden) return;
+    try {
+      const e = await fb("GET", "estado/" + T);
+      if (!e) return;
+      if (e.vivo && vivo !== null && e.vivo !== vivo) visto = Date.now();
+      vivo = e.vivo || 0;
+      const n = e.nota;
+      if (n && String(n.id) !== localStorage.getItem("pi_nota")) {
+        localStorage.setItem("pi_nota", n.id); toast(n.tx, "err"); alerta("🔔", n.tx);
+      }
+    } catch (x) {}
+  }
+  setInterval(revisar, 7000);
+  setInterval(() => {
+    g("pist").textContent = Date.now() - visto < 60000 ? "🟢 Sistema conectado" : Date.now() - inicio < 60000 ? "🟡 Verificando sistema…" : "🔴 Bot sin conexión";
+    if (typeof TK !== "undefined" && TK) g("pitk").textContent = "🎟️ " + Math.floor(TK.f) + " / " + TK.max;
+    if (typeof WA !== "undefined" && WA && WA.n) localStorage.setItem("pi_nombre", WA.n);
+  }, 1000);
+  /* editor: tocar pausa la vista previa y el botón de crear no se apaga */
+  const pv = g("pv"), gen = g("gen");
+  const pausar = () => { if (pv && pv.dataset.on) { pv.click(); ocupado = false; } };
+  document.addEventListener("pointerdown", e => { if (e.target.closest("#cv,#stg,#tli,#win,#tools,#gen")) pausar(); }, true);
+  if (pv && gen) new MutationObserver(() => { if (gen.disabled && pv.dataset.on) gen.disabled = false; }).observe(gen, {attributes: true, attributeFilter: ["disabled"]});
+  if (typeof jobFin === "function") { const fin = jobFin;
+    jobFin = function (k, p) { const creo = typeof JOB !== "undefined" && JOB && JOB.tipo === "crear"; fin(k, p); if (k === "ok" && creo) alerta("🎉", "¡Tu sticker ya está en el grupo!"); }; }
+  if (typeof lgAbrir === "function") { const abrir = lgAbrir;
+    lgAbrir = function () {
+      const n = localStorage.getItem("pi_nombre");
+      if (!n || (typeof WA !== "undefined" && WA)) return abrir();
+      alerta("👋", "Vas a iniciar sesión otra vez. ¿Eres " + n + "?", [["Sí, soy yo", abrir], ["No", () => { localStorage.removeItem("pi_nombre"); abrir(); }]]);
+    }; }
+})();
+</script>
 </body></html>
