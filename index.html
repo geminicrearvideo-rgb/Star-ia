@@ -436,6 +436,8 @@ const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 let WA_NUM = "51952102023";
 const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, MAX_SEL = 5, LIM_MIN = 5;   // MAX_SEL y LIM_MIN = stickers del almacén por minuto (igual que PRIV_MAX_STICKERS en web_pedidos.py)
 const MARCA = "Creado por Star IA";
+let MARCA_COD = "";   // código 123-456 del sticker que se está creando
+function nuevoCodigo() { const r = () => String(Math.floor(Math.random() * 1000)).padStart(3, "0"); return r() + "-" + r(); }
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
 /* ================================ */
@@ -822,7 +824,8 @@ function pintarEn(c, S) {
   c.textAlign = "right"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
   c.lineWidth = Math.max(2, S / 128); c.strokeStyle = "rgba(0,0,0,.8)"; c.fillStyle = "rgba(255,255,255,.9)";
   const x = S - Math.max(6, S / 50), y = S - Math.max(5, S / 70);
-  c.strokeText(MARCA, x, y); c.fillText(MARCA, x, y);
+  const TXT_MARCA = MARCA_COD ? MARCA + " · " + MARCA_COD : MARCA;
+  c.strokeText(TXT_MARCA, x, y); c.fillText(TXT_MARCA, x, y);
 }
 function dibujar() { pintarEn(cx, 512); }
 let arr = null;
@@ -986,6 +989,7 @@ $("gen").onclick = async () => {
   if (!await confirmarPublico()) return;
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
+  MARCA_COD = nuevoCodigo();
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
   try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
   await new Promise(r => setTimeout(r, 500));
@@ -1007,7 +1011,7 @@ $("gen").onclick = async () => {
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
-    await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio });
+    await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio, cod: MARCA_COD });
     prog(1); jobFase("bot");
     const kb = Math.round(res.webp.size / 1024);
     hist("crear", { kb, son: !!res.audio });
