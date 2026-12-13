@@ -1108,7 +1108,7 @@ setInterval(sondeo, 3000);
 /* latido de la web */
 async function latidoWeb() {
   if (!T || !EST || document.hidden) return;
-  try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: Date.now() }); } catch (e) {}
+  try { await fb("POST", "pedidos/" + T, { accion: "latido", web: true, t: {".sv": "timestamp"} }); } catch (e) {}
 }
 setInterval(latidoWeb, 30000);
 setTimeout(latidoWeb, 3000);
@@ -1129,7 +1129,7 @@ $("lb").onclick = async () => {
   try {
     const cod = nuevoCodigo();
     await auth();
-    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
+    await fb("PUT", "login/" + cod, { t: {".sv": "timestamp"}, uid: UID });
     loginTxt = "⭐ *ᴇɴᴛʀᴀʀ ᴀ ꜱᴛᴀʀ ɪᴀ* ⭐\n━━━━━━━━━━━━━━\n🔑 *ᴛᴜ ᴄᴏᴅɪɢᴏ ᴅᴇ ᴀᴄᴄᴇꜱᴏ*\n```STAR-" + cod + "```\n━━━━━━━━━━━━━━\n✅ ᴘʀᴇꜱɪᴏɴᴀ *ᴇɴᴠɪᴀʀ* ꜱɪɴ ᴄᴀᴍʙɪᴀʀ ɴᴀᴅᴀ";
     $("lp").textContent = "Se abrió WhatsApp con tu código listo ✨ Solo toca Enviar y vuelve aquí. Te estoy esperando…"; $("ml").classList.add("espera");
     $("lb").textContent = "Abrir WhatsApp otra vez"; $("lb").disabled = false;
@@ -1300,7 +1300,7 @@ async function lgCodigo() {
     if (!GLINK) await leerLinkGrupo();
     const cod = "wa_" + nuevoCodigo().slice(0, 25);
     await auth();
-    await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
+    await fb("PUT", "login/" + cod, { t: {".sv": "timestamp"}, uid: UID });
     LG.cod = cod; LG.hasta = Date.now() + 870000;
     $("lgcod").value = "🔗 Vinculación Star IA\nSTAR-" + cod;
     clearInterval(LG.tmr); LG.tmr = setInterval(lgRevisar, 2500);
@@ -1387,7 +1387,7 @@ $("pffi").onchange = e => {
 $("pft").onchange = async () => {
   const on = $("pft").checked, turno = ++LG.turno;
   PF.tag = turno; $("pfts").textContent = "Guardando…";
-  try { await fb("POST", "pedidos/" + T, { accion: "etiqueta", t: Date.now(), on: on }); }
+  try { await fb("POST", "pedidos/" + T, { accion: "etiqueta", t: {".sv": "timestamp"}, on: on }); }
   catch (e) {
     PF.tag = 0; pfPintar(); toast(/40[13]/.test(e.message) ? "Firebase no lo permitió: faltan las reglas nuevas" : "No pude guardar, revisa tu conexión", "err"); return;
   }
@@ -1418,7 +1418,7 @@ $("pfno").onclick = () => { if (!PF.saliendo) pfAbrir(); else $("mpf").classList
 $("pfsi").onclick = async () => {
   PF.saliendo = true; $("pfsi").disabled = true; $("pfce").textContent = "Cerrando tu sesión…";
   try {
-    await fb("POST", "pedidos/" + T, { accion: "salir", t: Date.now() });
+    await fb("POST", "pedidos/" + T, { accion: "salir", t: {".sv": "timestamp"} });
     ls.set("salir", "1");
     let listo = false;
     for (let i = 0; i < 10 && !listo; i++) { await espera(2000); listo = await pfComprobarSalida(); }
@@ -1449,7 +1449,7 @@ function prepararAcceso(on) {
 }
 async function registrarAnonimo() {
   const cod = nuevoCodigo();
-  await fb("PUT", "login/" + cod, { t: Date.now(), uid: UID });
+  await fb("PUT", "login/" + cod, { t: {".sv": "timestamp"}, uid: UID });
   for (let i = 0; i < 45; i++) {
     await new Promise(r => setTimeout(r, 1500));
     try { EST = await fb("GET", "estado/" + T); } catch (e) {}
