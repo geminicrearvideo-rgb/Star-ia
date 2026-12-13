@@ -6,7 +6,7 @@
 <title>Star IA · Stickers</title>
 <style>
 /* ============ BASE ============ */
-:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#9a8fc4;--bad:#ff5c8a;--ok:#3ddc97;--warn:#ffc857;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:env(safe-area-inset-bottom,0px);--gx:max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--PAD:18px;--jh:0px}
+:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#9a8fc4;--bad:#ff5c8a;--ok:#3ddc97;--warn:#ffc857;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:env(safe-area-inset-bottom,0px);--gx:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--PAD:18px;--jh:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -21,17 +21,17 @@ svg.i{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ============ BARRA SUPERIOR ============ */
-.appbar{position:sticky;top:0;z-index:20;margin:0 calc(var(--gx) * -1) 14px;padding:calc(10px + var(--st)) var(--gx) 10px;background:#07030fe8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.appbar{position:sticky;top:0;z-index:20;margin:0 calc(var(--gx) * -1) 20px;padding:calc(14px + var(--st)) var(--gx) 14px;min-height:70px;background:#07030fe8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.lgo{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;background:#a35cff22}
+.lgo{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;background:#a35cff22}
 .lgo img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:screen}
 .lgo svg{display:none;color:var(--hot)}
 .lgo.nolg img{display:none}.lgo.nolg svg{display:block}
 .brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.05;background:linear-gradient(100deg,#fff 20%,#c9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand p{margin:2px 0 0;font-size:11.5px;color:var(--mut);white-space:nowrap}
-.acts{display:flex;align-items:center;gap:6px}
-.ibtn,.tkpill,.pfc{height:40px;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:20px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;position:relative}
-.ibtn{width:40px;padding:0}
+.acts{display:flex;align-items:center;gap:8px}
+.ibtn,.tkpill,.pfc{height:42px;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:20px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;position:relative}
+.ibtn{width:42px;padding:0}
 .tkpill{padding:0 12px}
 .pfc{padding:0 12px;border-color:var(--acc);max-width:44vw}
 .pfc.ok{padding:0 10px 0 4px;border-color:var(--line)}
@@ -50,7 +50,7 @@ body.app .brand{display:none}
 body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ============ INICIO ============ */
-.hero{position:relative;border-radius:24px;padding:18px 18px 16px;background:linear-gradient(150deg,#2a1260,#160b30 65%);border:1px solid #3a2270;box-shadow:0 14px 40px #0008;overflow:hidden}
+.hero{position:relative;border-radius:24px;padding:22px 20px 18px;background:linear-gradient(150deg,#2a1260,#160b30 65%);border:1px solid #3a2270;box-shadow:0 14px 40px #0008;overflow:hidden}
 .hero::before{content:"";position:absolute;right:-40px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#d35cff44,transparent 70%);pointer-events:none}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative}
 .eyebrow{font-size:12px;font-weight:700;color:#b9aae6;text-transform:uppercase;letter-spacing:.6px}
@@ -66,8 +66,8 @@ body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webki
 .meter i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--hot));transition:width .5s}
 .hero.sin .meter i{background:var(--bad)}
 .hero .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#d6ccf7;position:relative}
-.pick{display:grid;gap:10px;margin-top:14px}
-.act{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.15s}
+.pick{display:grid;gap:12px;margin-top:16px}
+.act{display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.15s}
 .act:active{transform:scale(.98);border-color:var(--acc)}
 .act .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:26px;flex:none;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 22px #6a4bff44}
 .act.alt .ic{background:linear-gradient(135deg,#ff5cb8,var(--hot))}
@@ -76,7 +76,7 @@ body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webki
 .act .tx small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
 .act .go{margin-left:auto;color:var(--mut)}
 .act input{display:none}
-.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:16px 0 0}
+.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:20px 0 0}
 .how li{background:var(--bg2);border:1px solid #1d1138;border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;color:var(--mut)}
 .how em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:var(--card2);color:var(--hot);font-weight:800;font-size:12px}
 .how b{display:block;color:var(--txt);font-size:13px;margin-bottom:2px}
@@ -183,6 +183,50 @@ textarea.inp{resize:none}
 #jb.ok .t{color:var(--ok)}
 body.job #ed{bottom:calc(var(--nav) + var(--jh))}
 
+/* ============ v15: ayuda, baneo, avisos, perfil, resultado ============ */
+.eyebrow{display:flex;align-items:center;gap:8px}
+.qbtn{position:relative;width:22px;height:22px;border-radius:50%;border:1px solid #6a52b0;background:#ffffff14;color:#e3d6ff;font:800 12px/1 system-ui,sans-serif;padding:0;text-transform:none}
+.qbtn::after{content:"";position:absolute;inset:-10px}
+.lnk{display:inline-block}
+.ban{text-align:center;border-radius:24px;padding:26px 18px 20px;background:linear-gradient(160deg,#3a0f2a,#1a0b2e 70%);border:1px solid #7a2347;box-shadow:0 14px 40px #000a}
+.ban .bico{font-size:46px;line-height:1}
+.ban h2{margin:10px 0 4px;font-size:21px}
+.ban p{margin:0;color:#e0bccb;font-size:14px;line-height:1.4}
+.bclk{display:flex;justify-content:center;gap:8px;margin:16px 0 2px}
+.bclk div{min-width:64px;padding:10px 6px;border-radius:16px;background:#0007;border:1px solid #6b2038}
+.bclk b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.05}
+.bclk small{color:#c79ab0;font-size:11px}
+.ban .bmot{margin-top:12px;background:#0005;border-radius:12px;padding:9px 12px;font-size:13px}
+.ban .bfoot{margin-top:12px;font-size:12px;color:var(--mut)}
+.pick.lock,.how.lock{opacity:.38;filter:grayscale(.7)}
+.pick.lock .act{cursor:not-allowed}
+/* avisos */
+.bz{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:16px;padding:12px;margin-top:8px;font-size:14px;line-height:1.35}
+.bz.err{border-left-color:var(--bad)}
+.bz .bi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#3ddc9722;flex:none;font-size:17px}
+.bz.err .bi{background:#ff5c8a22}
+.bz small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.empty{text-align:center;padding:26px 10px 10px;color:var(--mut);font-size:14px}
+.empty b{display:block;font-size:44px;margin-bottom:6px}
+/* perfil */
+.pfh{margin:0 -20px 6px;padding:20px 20px 10px;text-align:center;background:linear-gradient(180deg,#4a1d9455,transparent)}
+.ava.big{box-shadow:0 0 0 3px var(--acc),0 8px 26px #a35cff55}
+.pfname{margin:2px 0 2px;font-size:21px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.tiles>div{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
+.tiles b{display:block;font-size:26px;line-height:1.1}
+.tiles small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.reav{display:grid;place-items:center;margin:6px 0 0}
+/* resultado al crear */
+#jb.wait{border-color:var(--warn)}
+#jb.ok{background:linear-gradient(160deg,#0f3a2a,#1a0f36 70%)}
+#jb .jr{display:flex;gap:12px;align-items:center;padding-right:34px}
+#jb .jc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;background:#2a1a50;flex:none}
+#jb.ok .jc{background:linear-gradient(135deg,#16a870,#3ddc97);color:#fff;animation:pop .5s}
+#jb.err .jc{background:#ff5c8a33;color:var(--bad)}
+#jb .jx{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:14px}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
 /* ============ EDITOR (interfaz sin cambios) ============ */
 #ed{position:fixed;left:0;right:0;top:0;bottom:var(--nav);z-index:4;display:flex;flex-direction:column;background:#07030f}
 body.app #ed{background:#0a0515}
@@ -281,7 +325,6 @@ input[type=range]:disabled{opacity:.35}
     <div class="tx"><h1>Star IA</h1><p>Stickers con sonido</p></div>
   </div>
   <div class="acts">
-    <button class="tkpill" id="tkpill" aria-label="Mis tickets"><svg class="i"><use href="#i-ticket"/></svg><b id="tkp">…</b></button>
     <button class="ibtn" id="pib" aria-label="Avisos"><svg class="i"><use href="#i-bell"/></svg><i id="pibn" hidden></i></button>
     <button class="ibtn" id="bs" aria-label="Sonidos"></button>
     <button class="pfc" id="pfc" aria-label="Iniciar sesión"></button>
@@ -297,13 +340,27 @@ input[type=range]:disabled{opacity:.35}
   <section class="hero" id="hero">
     <div class="row">
       <div>
-        <div class="eyebrow">Tus tickets</div>
+        <div class="eyebrow">Tus tickets <button class="qbtn" id="hq" aria-label="¿Por qué hay tickets?">?</button></div>
         <div class="num"><b id="hn">–</b><span id="hm"></span></div>
       </div>
       <span class="st wait" id="pist">Conectando…</span>
     </div>
     <div class="meter"><i id="hbar"></i></div>
     <div class="foot"><span id="hcap">Cargando…</span><button class="btn sm" id="hver">Ver tickets</button></div>
+  </section>
+
+  <section class="ban" id="ban" hidden>
+    <div class="bico" id="bico">⛔</div>
+    <h2 id="bt2">Cuenta suspendida</h2>
+    <p id="bsub"></p>
+    <div class="bclk" id="bclk">
+      <div id="bkdw"><b id="bkd">0</b><small>días</small></div>
+      <div><b id="bkh">00</b><small>horas</small></div>
+      <div><b id="bkm">00</b><small>min</small></div>
+      <div><b id="bks">00</b><small>seg</small></div>
+    </div>
+    <p class="bmot" id="bmot" hidden></p>
+    <p class="bfoot">Puedes ver tus avisos y tu perfil. Crear stickers vuelve al terminar.</p>
   </section>
 
   <div class="pick">
@@ -403,6 +460,7 @@ input[type=range]:disabled{opacity:.35}
   <div class="row2"><span class="ri">🔑</span><span class="rt"><b>WhatsApp vinculado</b><small>+5 tickets</small></span><span id="tkl"></span></div>
   <div class="row2"><span class="ri">🎵</span><span class="rt"><b>Seguir en TikTok</b><small>+3 tickets</small></span><span id="tkt"></span></div>
   <p class="foot">Se recargan solos con el tiempo.</p>
+  <button class="lnk" id="tkq" style="display:block;margin:4px auto 0">¿Por qué hay tickets?</button>
 </div></div>
 
 <!-- ===== Hoja: avisos ===== -->
@@ -438,23 +496,52 @@ input[type=range]:disabled{opacity:.35}
 <!-- ===== Hoja: mi cuenta ===== -->
 <div class="sheet-bg" id="mpf"><div class="sheet" role="dialog" aria-label="Mi cuenta">
   <button class="sx" data-x aria-label="Cerrar">✕</button>
-  <div id="pfver" style="text-align:center">
-    <div class="ava big" id="pfa"></div>
-    <button class="lnk" id="pff">Cambiar foto</button><input type="file" id="pffi" accept="image/*" hidden>
-    <h2 style="margin:0 0 2px;font-size:20px"><span id="pfn"></span> <span id="pfck"></span></h2>
-    <p class="mut" id="pfnum" style="margin:0 0 10px" hidden></p>
+  <div id="pfver">
+    <div class="pfh">
+      <div class="ava big" id="pfa"></div>
+      <button class="lnk" id="pff">Cambiar foto</button><input type="file" id="pffi" accept="image/*" hidden>
+      <h2 class="pfname"><span id="pfn"></span> <span id="pfck"></span></h2>
+      <p class="mut" id="pfnum" style="margin:0" hidden></p>
+    </div>
+    <div class="tiles">
+      <div><b id="pftk">–</b><small id="pfr">Tickets</small></div>
+      <div><b id="pfsn">0</b><small>Stickers creados</small></div>
+    </div>
     <div class="pfl"><span>Avisarme con etiqueta<small id="pfts"></small></span><label class="sw"><input type="checkbox" id="pft" aria-label="Avisarme con etiqueta"><i></i></label></div>
-    <div class="pfl"><span>Mis tickets<small id="pfr"></small></span><b id="pftk"></b></div>
-    <div class="pfl"><span>Mis stickers<small id="pfsl" style="white-space:pre-line"></small></span><b id="pfsn"></b></div>
+    <div class="pfl"><span>Últimos stickers<small id="pfsl" style="white-space:pre-line"></small></span></div>
     <div class="pfl"><span>Sonidos</span><label class="sw"><input type="checkbox" id="pfs" aria-label="Sonidos"><i></i></label></div>
     <button class="btn bad wide" id="pfout">Cerrar sesión</button>
     <p class="foot" id="pfv"></p>
   </div>
   <div id="pfconf" hidden style="text-align:center">
     <div class="dlg"><div class="ico bad">⏻</div><h2>¿Cerrar sesión?</h2>
-    <p>Se borra tu vínculo con WhatsApp, tu foto y tu historial de este celular.</p>
+    <p>Tu cuenta queda guardada en este celular. Podrás volver a entrar con un toque.</p>
     <p class="note" id="pfce" role="status"></p>
     <div class="bs"><button class="btn pri" id="pfsi">Sí, cerrar sesión</button><button class="btn sec" id="pfno">Volver</button></div></div>
+  </div>
+</div></div>
+
+<!-- ===== Hoja: por qué hay tickets ===== -->
+<div class="sheet-bg" id="mhq"><div class="sheet" role="dialog" aria-label="Ayuda sobre tickets">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div class="sh-h"><span class="mi">❓</span><div><h2>¿Por qué hay tickets?</h2><p>Para que Star IA funcione bien.</p></div></div>
+  <div class="row2"><span class="ri">🆓</span><span class="rt"><b>Star IA es gratis</b><small>Y la usan muchas personas a la vez.</small></span></div>
+  <div class="row2"><span class="ri">🛡️</span><span class="rt"><b>Evita saturar el sistema</b><small>Cada sticker gasta 1 ticket.</small></span></div>
+  <div class="row2"><span class="ri">⚖️</span><span class="rt"><b>Espera justa</b><small>Todos esperan parecido.</small></span></div>
+  <div class="row2"><span class="ri">🔄</span><span class="rt"><b>Se recargan solos</b><small>Vincula WhatsApp para tener más.</small></span></div>
+  <button class="btn pri wide" id="hqok">Entendido</button>
+</div></div>
+
+<!-- ===== Hoja: volver a entrar ===== -->
+<div class="sheet-bg" id="mre"><div class="sheet" role="dialog" aria-label="Volver a entrar">
+  <button class="sx" data-x aria-label="Cerrar">✕</button>
+  <div class="dlg">
+    <div class="reav"><div class="ava big" id="rea"></div></div>
+    <h2 id="ren" style="margin-top:12px"></h2>
+    <p id="renum" hidden></p>
+    <p class="note" style="margin-top:12px">¿Quieres volver a entrar con esta cuenta?</p>
+    <p class="note" id="ree" role="status"></p>
+    <div class="bs"><button class="btn pri" id="reok">Continuar</button><button class="btn sec" id="reno">Cancelar</button><button class="lnk" id="reotro">Entrar con otro WhatsApp</button></div>
   </div>
 </div></div>
 
@@ -480,7 +567,7 @@ input[type=range]:disabled{opacity:.35}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "14.0";
+const VERSION = "15.0";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -524,7 +611,7 @@ console.log("Star IA web v" + VERSION);
 if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
 
 /* ---------- estado global ---------- */
-let T = null, UID = null, EST = null, TK = null, WA = null, GLINK = "", JOB = null, WL = null;
+let T = null, UID = null, EST = null, TK = null, WA = null, GLINK = "", JOB = null, WL = null, BAN = null;
 let tok = null, tokExp = 0;
 
 /* ============================== SONIDOS ============================== */
@@ -616,10 +703,10 @@ function bzMarca() {
 }
 function bzPintar() {
   const c = $("bzl"), av = bzGet(); c.innerHTML = ""; $("bzc").hidden = !av.length;
-  if (!av.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Todavía no tienes avisos."; c.appendChild(p); return; }
+  if (!av.length) { c.innerHTML = '<div class="empty"><b>🔔</b>Todo tranquilo.<br>Aquí verás tus avisos.</div>'; return; }
   av.forEach(a => {
-    const d = document.createElement("div"); d.className = "bz";
-    const i = document.createElement("span"); i.textContent = a.k === "err" ? "⚠️" : "✅";
+    const d = document.createElement("div"); d.className = "bz" + (a.k === "err" ? " err" : "");
+    const i = document.createElement("span"); i.className = "bi"; i.textContent = a.k === "err" ? "⚠️" : "✅";
     const x = document.createElement("div"); x.textContent = a.t;
     const s = document.createElement("small"); s.textContent = hace(a.f); x.appendChild(s);
     d.append(i, x); c.appendChild(d);
@@ -651,10 +738,71 @@ async function fb(met, ruta, datos) {
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r.json();
 }
-const pedir = a => fb("POST", "pedidos/" + T, { accion: a, t: { ".sv": "timestamp" } }).then(() => setTimeout(sync, 2500))
+const pedir = a => BAN ? (toast("Tu cuenta está suspendida", "err"), Promise.resolve()) : fb("POST", "pedidos/" + T, { accion: a, t: { ".sv": "timestamp" } }).then(() => setTimeout(sync, 2500))
   .catch(() => toast("No se pudo. Inténtalo otra vez.", "err"));
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
 function nuevoCodigo() { const b = new Uint8Array(28); crypto.getRandomValues(b); return Array.from(b, x => ABC[x % ABC.length]).join(""); }
+
+/* ============================== BANEO (suspensión temporal o permanente) ============================== */
+/* Lee estado/<uid>/ban  →  { tipo: "perm" | "temp", hasta: <ms o s>, motivo: "..." }  (también acepta baneo / suspension / bloqueo) */
+function normBan(e) {
+  let v = e && (e.ban || e.baneo || e.suspension || e.bloqueo);
+  if (!v) return null;
+  if (typeof v !== "object") v = { tipo: String(v) };
+  if (v.activo === false) return null;
+  const tipo = String(v.tipo || v.t || v.type || "").toLowerCase();
+  const ms = x => { x = +x; return x ? (x < 1e11 ? x * 1000 : x) : 0; };
+  let hasta = ms(v.hasta || v.until || v.exp || v.fin);
+  if (!hasta && (v.dur || v.seg) && (v.ts || v.desde)) hasta = ms(v.ts || v.desde) + (+v.dur || +v.seg) * 1000;
+  const perm = /perm|def|siempre|forever/.test(tipo) || v.perm === true;
+  if (!perm && hasta && hasta <= Date.now()) return null;
+  return { perm, hasta: perm ? 0 : hasta, motivo: String(v.motivo || v.razon || v.tx || v.r || "") };
+}
+function banTick() {
+  if (BAN && !BAN.perm && BAN.hasta && BAN.hasta <= Date.now()) { BAN = null; toast("Tu suspensión terminó. ¡Ya puedes crear!", "ok"); setTimeout(sync, 800); }
+  const on = !!BAN;
+  $("ban").hidden = !on; $("hero").hidden = on;
+  document.querySelector(".pick").classList.toggle("lock", on); document.querySelector(".how").classList.toggle("lock", on);
+  if (!on) return;
+  const tmp = !BAN.perm && BAN.hasta > 0;
+  $("bico").textContent = BAN.perm ? "⛔" : "⏳";
+  $("bt2").textContent = BAN.perm ? "Cuenta suspendida" : "Suspensión temporal";
+  $("bsub").textContent = BAN.perm ? "Tu acceso fue bloqueado de forma permanente." : tmp ? "Volverás a crear stickers en:" : "Tu acceso está en pausa por ahora.";
+  $("bclk").hidden = !tmp;
+  $("bmot").hidden = !BAN.motivo; $("bmot").textContent = "Motivo: " + BAN.motivo;
+  if (tmp) {
+    const s = Math.max(0, Math.ceil((BAN.hasta - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    $("bkdw").hidden = d < 1; $("bkd").textContent = d;
+    $("bkh").textContent = String(h).padStart(2, "0"); $("bkm").textContent = String(m).padStart(2, "0"); $("bks").textContent = String(x).padStart(2, "0");
+  }
+}
+document.querySelectorAll(".act").forEach(l => l.addEventListener("click", e => { if (BAN) { e.preventDefault(); toast("Tu cuenta está suspendida", "err"); } }));
+
+/* ---------- ayuda: por qué hay tickets ---------- */
+$("hq").onclick = () => { snd("toque"); abrirS("mhq"); };
+$("tkq").onclick = () => { cerrarS("mtk"); abrirS("mhq"); };
+$("hqok").onclick = () => cerrarS("mhq");
+
+/* ---------- volver a entrar con la cuenta recordada (sin código) ---------- */
+function reAbrir(cu) {
+  avatar($("rea"), cu.n); $("ren").textContent = cu.n;
+  $("renum").hidden = !cu.num; $("renum").textContent = cu.num ? "+" + cu.num : "";
+  $("ree").textContent = ""; $("reok").disabled = false; $("reok").textContent = "Continuar como " + cu.n;
+  abrirS("mre");
+}
+$("reok").onclick = async () => {
+  const b = $("reok"); b.disabled = true; b.textContent = "Entrando…"; $("ree").textContent = "";
+  try {
+    borrarLocal("salir");
+    await fb("POST", "pedidos/" + T, { accion: "reentrar", t: { ".sv": "timestamp" } });
+    for (let i = 0; i < 8 && !WA; i++) { await espera(1500); await sync(); }
+    if (WA) { cerrarS("mre"); snd("listo"); toast("Sesión iniciada", "ok"); return; }
+    $("ree").textContent = "Star IA no respondió. Prueba otra vez o entra con un código.";
+  } catch (e) { $("ree").textContent = "No pude enviar el pedido. Revisa tu conexión."; }
+  b.disabled = false; b.textContent = "Reintentar";
+};
+$("reno").onclick = () => cerrarS("mre");
+$("reotro").onclick = () => { cerrarS("mre"); lgAbrir(true); };
 
 /* ============================== TICKETS ============================== */
 function tkInfo() {
@@ -670,10 +818,9 @@ function tkCaption(t) {
 }
 let obtHasta = 0, segHasta = 0, PEDIDO_OB = 0;
 function refrescar() {
+  banTick();
   const t = tkInfo(), sin = t.n !== null && t.n < 1;
   /* barra, inicio y editor */
-  $("tkp").textContent = t.n === null ? "…" : t.n + "/" + t.mx;
-  $("tkpill").classList.toggle("sin", sin);
   $("tkmini").textContent = "🎟️ " + (t.n === null ? "…" : t.n + "/" + t.mx); $("tkmini").classList.toggle("sin", sin);
   $("hn").textContent = t.n === null ? "–" : t.n; $("hm").textContent = t.n === null ? "" : "de " + t.mx;
   $("hbar").style.width = (t.mx ? Math.min(100, t.n / t.mx * 100) : 0) + "%";
@@ -691,20 +838,21 @@ function refrescar() {
     if (TK && TK.tt) q.innerHTML = '<span class="ok">✓</span>';
     else { const b = document.createElement("button"); b.className = "btn pri"; const esp = Date.now() < segHasta;
       b.textContent = esp ? "Verificando…" : "Seguir"; b.disabled = esp;
-      b.onclick = () => { window.open(TIKTOK, "_blank", "noopener"); segHasta = Date.now() + 25000; pedir("seguir"); refrescar(); }; q.appendChild(b); }
+      b.onclick = () => { if (BAN) return toast("Tu cuenta está suspendida", "err"); window.open(TIKTOK, "_blank", "noopener"); segHasta = Date.now() + 25000; pedir("seguir"); refrescar(); }; q.appendChild(b); }
   }
   if (abierto("mpf") && WA) pfTokens();
   /* estado del bot */
-  const ok = Date.now() - visto < 60000, verif = Date.now() - inicio < 60000, p = $("pist");
+  const ok = Date.now() - visto < 90000, verif = Date.now() - inicio < 30000, p = $("pist");
   const cl = "st " + (ok ? "ok" : verif ? "wait" : "bad"); if (!p.className.startsWith(cl)) p.className = cl;
   p.textContent = ok ? "Bot conectado" : verif ? "Conectando…" : "Bot sin conexión";
 }
 function abrirTickets() {
+  if (BAN) return toast("Tu cuenta está suspendida", "err");
   snd("toque"); abrirS("mtk"); refrescar();
   if (T && EST && Date.now() - PEDIDO_OB > 20000) { PEDIDO_OB = Date.now(); pedir("obtener"); }
 }
-$("tkpill").onclick = abrirTickets; $("hver").onclick = abrirTickets; $("tkmini").onclick = abrirTickets;
-$("tkob").onclick = () => { obtHasta = Date.now() + 4000; refrescar(); pedir("obtener"); };
+$("hver").onclick = abrirTickets; $("tkmini").onclick = abrirTickets;
+$("tkob").onclick = () => { if (BAN) return toast("Tu cuenta está suspendida", "err"); obtHasta = Date.now() + 4000; refrescar(); pedir("obtener"); };
 setInterval(refrescar, 1000);
 
 function tkIntro() {
@@ -713,7 +861,7 @@ function tkIntro() {
 }
 
 /* ============================== SINCRONIZACIÓN CON EL BOT ============================== */
-let SYNC = false, vivo = null, visto = 0, evUlt = null, evBase = false, ULT_FIN = 0; const inicio = Date.now();
+let SYNC = false, vivo = null, visto = +ls.get("pi_bot") || 0, evUlt = null, evBase = false, ULT_FIN = 0; const inicio = Date.now();
 async function sync() {
   if (!T || !EST || SYNC) return; SYNC = true;
   try {
@@ -722,8 +870,12 @@ async function sync() {
     EST = e;                                   // renueva también los enlaces de subida
     if (e.tk && typeof e.tk === "object") TK = e.tk;
     aplicarWA(e.wa);
-    if (e.vivo && vivo !== null && e.vivo !== vivo) visto = Date.now();
-    vivo = e.vivo || 0;
+    BAN = normBan(e);
+    if (e.vivo) {   // el bot late: vale un cambio del valor o una hora reciente; se recuerda al recargar
+      const nv = +e.vivo, nm = nv > 1e9 ? (nv < 1e11 ? nv * 1000 : nv) : 0;
+      if ((nm && Math.abs(Date.now() - nm) < 120000) || (vivo !== null && e.vivo !== vivo)) { visto = Date.now(); ls.set("pi_bot", String(visto)); }
+      vivo = e.vivo;
+    }
     const n = e.nota;
     if (n && String(n.id) !== ls.get("pi_nota")) { ls.set("pi_nota", String(n.id)); bzAdd(n.tx, "err"); dialogo({ ico: "🔔", titulo: "Aviso", texto: n.tx }); }
     const v = e.ev;
@@ -758,10 +910,10 @@ setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link 
 var LG = { cod: "", hasta: 0, tmr: null, enviado: 0, ocupado: false, turno: 0 };
 var PF = { foto: ls.get("foto") || "", tag: 0, saliendo: false };
 const CHECK = '<svg class="ver" viewBox="0 0 24 24" role="img" aria-label="Verificado"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.3 3.3L17 9"/></svg>';
-function avatar(el) {
+function avatar(el, nombre) {
   if (PF.foto) { el.textContent = ""; el.style.backgroundImage = "url(" + PF.foto + ")"; return; }
   el.style.backgroundImage = "";
-  el.textContent = (Array.from(String((WA && WA.n) || "").trim())[0] || "★").toUpperCase();
+  el.textContent = (Array.from(String(nombre || (WA && WA.n) || "").trim())[0] || "★").toUpperCase();
 }
 function pfChip() {
   const c = $("pfc"); c.innerHTML = ""; c.classList.toggle("ok", !!WA);
@@ -775,10 +927,10 @@ let WAJ = "";
 function aplicarWA(v) {
   const nuevo = v && typeof v === "object" ? v : null;
   if (nuevo) {
-    const antes = !!WA; WA = nuevo; if (nuevo.n) ls.set("pi_nombre", nuevo.n);
+    const antes = !!WA; WA = nuevo; if (nuevo.n) { ls.set("pi_nombre", nuevo.n); ls.set("pi_cuenta", JSON.stringify({ n: nuevo.n, num: nuevo.num || "" })); }
     const j = JSON.stringify(nuevo);
     if (!antes) {
-      borrarLocal("salir"); if (!ls.get("desde")) ls.set("desde", String(Date.now()));
+      cerrarS("mre"); borrarLocal("salir"); if (!ls.get("desde")) ls.set("desde", String(Date.now()));
       if (LG.cod || LG.enviado) {
         clearInterval(LG.tmr); LG.cod = ""; LG.enviado = 0;
         if (abierto("mlg")) { snd("listo"); lgVista("fin"); } else toast("WhatsApp vinculado", "ok");
@@ -821,7 +973,9 @@ async function lgCodigo() {
   } catch (e) {}
   LG.ocupado = false; lgEstado();
 }
-function lgAbrir() {
+function lgAbrir(forzar) {
+  const cu = jget("pi_cuenta", null);
+  if (!forzar && cu && cu.n) return reAbrir(cu);
   const n = ls.get("pi_nombre");
   $("lg-s").textContent = n ? "Hola de nuevo, " + n + ". Vincula tu WhatsApp otra vez." : "Opcional. El bot te etiqueta cuando tu sticker llegue al grupo.";
   lgVista("pasos"); abrirS("mlg");
@@ -852,7 +1006,7 @@ $("lgcp").onclick = async () => { toast(await copiar($("lgcod").value) ? "Texto 
 /* ---- mi cuenta ---- */
 function pfTokens() {
   const t = tkInfo();
-  $("pftk").textContent = t.n === null ? "…" : "🎟️ " + t.n + " / " + t.mx;
+  $("pftk").textContent = t.n === null ? "…" : t.n + " / " + t.mx;
   $("pfr").textContent = t.n === null ? "" : t.n >= t.mx ? "Completos" : t.s > 0 ? "Recarga en " + fmtT(t.s) : "Se recargan con el tiempo";
 }
 function pfPintar() {
@@ -895,8 +1049,8 @@ $("pft").onchange = async () => {
   if (turno === LG.turno) $("pfts").textContent = "Pendiente: se aplicará cuando Star IA responda";
 };
 function pfOlvidar() {
-  WA = null; WAJ = ""; PF.foto = "";
-  ["foto", "hist", "recien", "packs", "desde", "salir", "pi_nombre"].forEach(borrarLocal);
+  WA = null; WAJ = "";   // la cuenta queda recordada (nombre, foto) para volver a entrar con un toque
+  ["recien", "packs", "desde", "salir"].forEach(borrarLocal);
   cerrarS("mpf"); pfChip(); refrescar();
 }
 $("pfout").onclick = () => { $("pfver").hidden = true; $("pfconf").hidden = false; $("pfce").textContent = ""; };
@@ -1263,6 +1417,7 @@ function prog(p) { jobPct(p * 55); $("gl").textContent = "Creando…"; }
 $("gen").onclick = async () => {
   if ($("pv").dataset.on) { corte++; for (let i = 0; i < 40 && ocupado; i++) await espera(50); }   // pausa la vista previa y sigue
   if (ocupado) return;
+  if (BAN) return toast("Tu cuenta está suspendida", "err");
   if (!EST) return toast("Conectando… espera unos segundos", "err");
   if (JOB) return toast("Espera a que termine el envío actual", "err");
   const tk = tkInfo();
@@ -1338,21 +1493,20 @@ function jobFin(k, p) {
   if (!JOB) return;
   clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now();
   $("gen").disabled = !!ocupado;
-  const s = Math.round((Date.now() - j.t0) / 1000);
-  jb.className = k === "ok" ? "ok" : "err"; jb.hidden = false;
-  jb.innerHTML = '<div class="t"></div><div class="s"></div>';
-  jb.querySelector(".t").textContent = k === "ok" ? "¡Listo! Tu sticker ya está en el grupo ✨"
-    : k === "tarde" ? "Star IA está ocupada. Tu pedido sigue en la fila 🕒"
-    : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
-  jb.querySelector(".s").textContent = "Listo en " + s + " s · toca para cerrar";
-  if (GLINK && k !== "err") { const a = document.createElement("a"); a.className = "btn pri"; a.href = GLINK; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = k === "tarde" ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
-  snd(k === "ok" ? "listo" : "error"); jobAjustar();
-  if (k === "ok") dialogo({ k: "ok", ico: "🎉", titulo: "¡Sticker publicado!", texto: "Ya está en el grupo de Star IA.",
-    botones: [].concat(GLINK ? [{ t: "Ver en el grupo", pri: 1, href: GLINK }] : [], [{ t: "Crear otro", sec: GLINK ? 1 : 0, pri: GLINK ? 0 : 1, fn: () => { if (!$("ed").hidden) $("atras").click(); } }]) });
-  refrescar(); setTimeout(sync, 1500);
+  const s = Math.round((Date.now() - j.t0) / 1000), ok = k === "ok", tarde = k === "tarde";
+  jb.className = ok ? "ok" : tarde ? "wait" : "err"; jb.hidden = false;
+  jb.innerHTML = '<button class="jx" aria-label="Cerrar">✕</button><div class="jr"><span class="jc"></span><div><div class="t"></div><div class="s"></div></div></div>';
+  jb.querySelector(".jc").textContent = ok ? "✓" : tarde ? "🕒" : "!";
+  jb.querySelector(".t").textContent = ok ? "¡Sticker publicado!" : tarde ? "Star IA está ocupada" : "No se pudo completar";
+  jb.querySelector(".s").textContent = ok ? "Ya está en el grupo · listo en " + s + " s" : tarde ? "Tu pedido sigue en la fila 🕒" : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
+  jb.querySelector(".jx").onclick = ev => { ev.stopPropagation(); jb.hidden = true; jobAjustar(); };
+  if (GLINK && !k.startsWith("err")) { const a = document.createElement("a"); a.className = "btn pri"; a.href = GLINK; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = tarde ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
+  if (ok && !$("ed").hidden) { const c = document.createElement("button"); c.className = "btn"; c.textContent = "Crear otro";
+    c.onclick = ev => { ev.stopPropagation(); jb.hidden = true; jobAjustar(); $("atras").click(); }; jb.appendChild(c); }
+  snd(ok ? "listo" : "error"); jobAjustar(); refrescar(); setTimeout(sync, 1500);
   const marca = jb.dataset.f = String(Date.now());
-  setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 20000);
+  setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 30000);
 }
 jb.onclick = e => { if (!JOB && !e.target.closest("a")) { jb.hidden = true; jobAjustar(); } };
 async function jobPoll() {
@@ -1413,6 +1567,7 @@ async function cargar() {
     await leerLinkGrupo();
     if (EST.tk && typeof EST.tk === "object") TK = EST.tk;
     if (EST.wa && typeof EST.wa === "object") aplicarWA(EST.wa); else aplicarWA(null);
+    BAN = normBan(EST);
     pfChip(); refrescar(); bootOff(); tkIntro();
     if (EN_OTRA_APP) setTimeout(avisoNavegador, 600);
     sync();
