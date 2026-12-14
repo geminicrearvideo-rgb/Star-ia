@@ -1959,7 +1959,7 @@ $("gen").onclick = async () => {
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
-    await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: +((b - a) / VEL).toFixed(2), sonido: !!res.audio, cod: MARCA_COD });
+    await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: Math.min(12, +((b - a) / VEL).toFixed(2)), sonido: !!res.audio, cod: MARCA_COD });
     prog(1); jobFase("bot"); sucio = false;
     hist("crear", { kb: Math.round(res.webp.size / 1024), son: !!res.audio });
     setTimeout(sync, 2500);
@@ -2320,7 +2320,7 @@ async function loteUno(it) {                              // sube y publica UN s
   LOTE.sub = "Subiendo…";
   const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(it.webp, it.audio) });
   if (!up.ok) throw new Error("SUBIDA:" + up.status);
-  await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: it.seg, sonido: !!it.audio, cod: it.cod });
+  await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: Math.min(12, it.seg), sonido: !!it.audio, cod: it.cod });
   LOTE.sub = "Esperando a Star IA…"; lpRender();
   let ult = Date.now(), vts = 0;
   for (;;) {
