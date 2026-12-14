@@ -6,7 +6,7 @@
 <title>Star IA · Stickers</title>
 <style>
 /* ============ BASE ============ */
-:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#9a8fc4;--bad:#ff5c8a;--ok:#3ddc97;--warn:#ffc857;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:env(safe-area-inset-bottom,0px);--gx:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--PAD:18px;--jh:0px}
+:root{--bg:#07030f;--bg2:#0d0719;--card:#130b26;--card2:#1a1033;--deep:#0a0514;--line:#261748;--acc:#a35cff;--acc2:#6a4bff;--hot:#d35cff;--txt:#ece6ff;--mut:#9a8fc4;--bad:#ff5c8a;--ok:#3ddc97;--warn:#ffc857;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:env(safe-area-inset-bottom,0px);--gx:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--PAD:18px;--jh:0px;--lh:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -239,6 +239,22 @@ body.job #ed{bottom:calc(var(--nav) + var(--jh))}
 .reav{display:grid;place-items:center;margin:6px 0 0}
 /* resultado al crear */
 #jb.wait{border-color:var(--warn)}
+/* v16.6: panel del lote (listos / enviando / terminado) */
+#lp{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + var(--jh) + 8px);z-index:69;max-width:520px;margin:0 auto;background:#1a0f36f5;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid var(--acc);border-radius:18px;padding:11px 13px;box-shadow:0 10px 30px #000a}
+#lp[hidden]{display:none}
+#lp.ok{border-color:var(--ok)}#lp.err{border-color:var(--bad)}#lp.wait{border-color:var(--warn)}
+#lp .t{font-size:14.5px;font-weight:800;padding-right:30px}#lp.ok .t{color:var(--ok)}
+#lp .s{font-size:12px;color:var(--mut);margin:3px 0 8px;word-break:break-word}
+#lp .bar{height:11px;border-radius:6px;background:#2a1a50;overflow:hidden}
+#lp .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--hot),var(--acc2));background-size:200% 100%;transition:width .3s}
+#lp.go .bar i{animation:sh 1.6s linear infinite}
+#lp.ok .bar i{background:var(--ok)}#lp.err .bar i{background:var(--bad)}
+#lp .f{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--mut)}
+#lp .row{display:flex;gap:8px;margin-top:9px}#lp .row .btn{flex:1;padding:10px}#lp .row .btn.sm{flex:none}
+#lp .lx{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:14px}
+body.lpon #ed{bottom:calc(var(--nav) + var(--jh) + var(--lh))}
+body.lpon #alm,body.lpon #home{padding-bottom:calc(var(--lh) + 12px)}
+
 #jb.ok{background:linear-gradient(160deg,#0f3a2a,#1a0f36 70%)}
 #jb .jr{display:flex;gap:12px;align-items:center;padding-right:34px}
 #jb .jc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;background:#2a1a50;flex:none}
@@ -327,7 +343,7 @@ input[type=range]:disabled{opacity:.35}
 :root[data-t=dia] :is(.st,.meter){background-color:#ffffffb0}
 :root[data-t=dia] .meter{background-color:var(--track)}
 :root[data-t=dia] .qbtn{background:#fff;color:var(--hot);border-color:var(--line)}
-:root[data-t=dia] :is(.sheet,.toast,.bot,#jb,#jb.ok){background:#fff;color:var(--txt)}
+:root[data-t=dia] :is(.sheet,.toast,.bot,#jb,#jb.ok,#lp,#lp.ok){background:#fff;color:var(--txt)}
 :root[data-t=dia] .boot{background:#f5f2fff7}
 :root[data-t=dia] .sheet-bg{background:#2a126066}
 :root[data-t=dia] .pie{color:var(--mut)}
@@ -336,7 +352,7 @@ input[type=range]:disabled{opacity:.35}
 :root[data-t=dia] .sheet::before{background:var(--line)}
 :root[data-t=dia] :is(.tkpill,.pfc).sin{color:var(--bad)}
 .sx{color:var(--txt)}.ring{background:conic-gradient(var(--hot) calc(var(--p)*1%),var(--track) 0)}
-.spin{border-color:var(--track);border-top-color:var(--hot)}.sw i,#jb .bar{background:var(--track)}
+.spin{border-color:var(--track);border-top-color:var(--hot)}.sw i,#jb .bar,#lp .bar{background:var(--track)}
 button:focus-visible,a:focus-visible,label:focus-within,canvas:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 
 /* inicio: la tarjeta de tickets es un boleto con talón troquelado */
@@ -493,7 +509,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 :root:not([data-t=dia]) .appbar .pfc{background:linear-gradient(100deg,#5a12e0,#b014e6,#e32f9d);border-color:#e27dff;box-shadow:0 4px 0 #2d0770}
 :root:not([data-t=dia]) :is(.appbar .ibtn,.act,.hero){border-color:#a02ee0;box-shadow:0 4px 10px #0008}
 :root:not([data-t=dia]) .hero{background:linear-gradient(150deg,#30106e,#16082f 70%)}
-.sheet-bg,#jb,.appbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet-bg,#jb,#lp,.appbar{-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero .tkbig{opacity:1}
 </style>
 </head><body>
@@ -615,7 +631,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <p class="pie" id="pie"></p>
 </main>
 
-<button class="btn pri" id="loteSig" hidden style="position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40"></button>
+<button class="btn pri" id="loteSig" hidden style="position:fixed;right:12px;bottom:calc(84px + var(--lh) + env(safe-area-inset-bottom,0px));z-index:40"></button>
 <section id="alm" hidden>
   <div class="alm-top">
     <button class="mini" id="almAtras" aria-label="Volver"><svg class="i"><use href="#i-back"/></svg></button>
@@ -829,11 +845,18 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 </div>
 
 <div id="jb" hidden></div>
+<div id="lp" hidden>
+  <button class="lx" id="lpX" type="button" aria-label="Cerrar" hidden>✕</button>
+  <div class="t"></div><div class="s"></div>
+  <div class="bar"><i></i></div>
+  <div class="f"><span></span><span></span></div>
+  <div class="row"><button class="btn pri" id="lpEnv" type="button" hidden></button><button class="btn sm" id="lpDesc" type="button" hidden>Descartar</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "16.5";
+const VERSION = "16.6";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1871,15 +1894,19 @@ $("gen").onclick = async () => {
   if (BAN) return toast("Tu cuenta está suspendida", "err");
   if (!EST) return toast("Conectando… espera unos segundos", "err");
   if (JOB) return toast("Espera a que termine el envío actual", "err");
+  if (LOTE.env) return toast("Espera: se está enviando el lote", "err");
+  const LT = ADMIN && LOTE.act;      // modo lote: aquí solo se convierte y se guarda; se envía todo junto después
   const tk = tkInfo();
-  if (tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
+  if (!LT && tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
   if (SIN_WEBP) return modal(false, "No se puede crear aquí", ES_IOS ? "En iPhone y iPad el navegador no tiene la función para generar el sticker. No es un error de la página. Puedes crear desde un celular Android o desde una laptop." : "Este navegador no puede crear stickers. Prueba desde un celular Android o desde una laptop.");
   if (MODE == "i" && !hayNuevo()) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
-  if (!await confirmarPublico()) return;
+  if (!LT && !await confirmarPublico()) return;
   if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
   snd("rec");
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
+  if (LT) { JOB.sub = "Sticker " + (LOTE.items.length + 1) + " · se guarda para enviarlo con los demás"; jobPintar(); }
   MARCA_COD = codigoSticker();
+  let sigue = false;
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
   try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
   await espera(500);
@@ -1897,6 +1924,11 @@ $("gen").onclick = async () => {
       toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
     }
     if (res.webp.size > 1000000) throw new Error("el sticker pesa más de 1 MB; baja la calidad o acorta el tramo");
+    if (LT) {
+      LOTE.items.push({ webp: res.webp, audio: res.audio, seg: +((b - a) / VEL).toFixed(2), cod: MARCA_COD, kb: Math.round(res.webp.size / 1024) });
+      jobCerrar(); sucio = false; sigue = true; snd("listo"); toast("Guardado ✅ (" + LOTE.items.length + " listos)", "ok");
+      return;
+    }
     prog(0.85);
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
     const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
@@ -1911,8 +1943,12 @@ $("gen").onclick = async () => {
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir", `El almacén rechazó la subida (código ${m.slice(7)}). Avisa al administrador.`);
     else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? "Firebase rechazó el pedido. Avisa al administrador (reglas)." : "Inténtalo de nuevo. (" + m + ")");
   } finally { ocupado = false; $("gen").disabled = !!JOB; $("pv").disabled = false; $("atras").disabled = false;
-    $("gen").classList.remove("busy"); $("gl").textContent = "Crear sticker"; seek(a);
+    $("gen").classList.remove("busy"); $("gl").textContent = glTxt(); seek(a);
     try { if (WL) WL.release(); } catch (e) {} WL = null; }
+  if (sigue) {                                   // lote: pasa al siguiente sticker, o muestra «Enviar todos»
+    cerrarEditor(); lpRender();
+    if (ALM.cola.length) await almSiguiente(); else toast("Listos todos. Toca «Enviar todos».", "ok");
+  }
 };
 
 /* ============================== BARRA DE PROGRESO ============================== */
@@ -2110,7 +2146,10 @@ function almCargarEnEditor(imgBlob, audBlob) {
 }
 async function almUsar() {
   if (!ALM.sel.length) return;
-  ALM.cola = ALM.sel.slice(1); const s = ALM.sel[0]; ALM.sel = [];
+  ALM.cola = ALM.sel.slice(1); const s = ALM.sel[0];
+  if (ALM.sel.length > 1) LOTE.act = true;
+  ALM.sel = [];
+  lpRender();
   await almAbrirUno(s);
 }
 async function almSiguiente() {
@@ -2135,7 +2174,8 @@ async function admRevisar() {
   if (typeof UID !== "undefined" && UID) { try { ADMIN = (await fb("GET", "estado/" + UID + "/admin")) === true; } catch (e) { ADMIN = false; } }
   $("admAlm").hidden = !ADMIN;
   const d = $("dev"); if (d) d.textContent = d.textContent.replace(" · admin", "") + (ADMIN ? " · admin" : "");
-  if (!ADMIN) ALM.cola = [];
+  if (!ADMIN) { ALM.cola = []; if (!LOTE.env) { LOTE.act = false; LOTE.items = []; LOTE.fall = []; LOTE.fin = ""; } }
+  lpRender();
 }
 setTimeout(admRevisar, 2000); setInterval(admRevisar, 15000);
 async function almEnviar() {
@@ -2144,8 +2184,10 @@ async function almEnviar() {
   if (n !== null && n < 1) return toast("Sin tickets", "err");
   b.disabled = true;
   try {
-    await fb("POST", "pedidos/" + T, { accion: "enviar", ids: ids.join(","), t: { ".sv": "timestamp" } });
-    ALM.sel = []; almPintar(); toast("Pedido enviado. El bot los publica uno por uno.", "ok"); setTimeout(sync, 2500);
+    const lid = Date.now();
+    await fb("POST", "pedidos/" + T, { accion: "enviar", ids: ids.join(",") + "@" + lid, t: { ".sv": "timestamp" } });
+    ALMENV = { id: lid, n: ids.length, ok: 0, err: 0, fin: false, tx: "Esperando a Star IA…", pct: 0, t0: Date.now(), ult: Date.now(), vts: 0, ini: false };
+    ALM.sel = []; almPintar(); lpRender(); toast("Pedido enviado. El bot los publica uno por uno.", "ok"); setTimeout(sync, 2500);
   } catch (e) { toast("No se pudo enviar. Inténtalo otra vez.", "err"); b.disabled = false; }
 }
 function abrirVideoLote(f) {
@@ -2155,7 +2197,9 @@ function abrirVideoLote(f) {
 }
 $("almVids").onchange = e => {
   const l = [...e.target.files].slice(0, 20); e.target.value = ""; if (!l.length) return;
-  ALM.cola = l.slice(1); abrirVideoLote(l[0]);
+  ALM.cola = l.slice(1);
+  if (l.length > 1) LOTE.act = true;
+  lpRender(); abrirVideoLote(l[0]);
 };
 $("almEnv").onclick = almEnviar;
 $("loteSig").onclick = () => { if (ocupado) return; if (!$("ed").hidden) cerrarEditor(); almSiguiente(); };
@@ -2163,6 +2207,8 @@ setInterval(() => {
   const b = $("loteSig");
   b.hidden = !(ADMIN && ALM.cola.length && !ocupado && $("alm").hidden);
   b.textContent = "Siguiente del lote (" + ALM.cola.length + ")";
+  if (!ocupado && !JOB && $("gl").textContent !== glTxt()) $("gl").textContent = glTxt();
+  if (!LOTE.env && !(ALMENV && !ALMENV.fin) && !LOTE.fin) lpRender();
 }, 700);
 $("admAlm").onclick = almAbrir;
 $("almAtras").onclick = almVolver;
@@ -2171,6 +2217,120 @@ $("almPrev").onclick = () => { ALM.pag--; almPintar(); };
 $("almNext").onclick = () => { ALM.pag++; almPintar(); };
 $("almUsar").onclick = almUsar;
 $("almSig").onclick = almSiguiente;
+
+/* ============================== v16.6: LOTE (enviar todos + progreso) ============================== */
+const LOTE = { act: false, items: [], fall: [], env: false, tot: 0, ok: 0, err: 0, sub: "", fin: "", t0: 0 };
+let ALMENV = null;                          // seguimiento del «Enviar al grupo» del almacén (lo cuenta el bot)
+const lp = $("lp");
+const glTxt = () => ADMIN && LOTE.act && !LOTE.env ? "Guardar y seguir" : "Crear sticker";
+function lpAjustar() { document.body.classList.toggle("lpon", !lp.hidden); document.body.style.setProperty("--lh", lp.hidden ? "0px" : (lp.offsetHeight + 16) + "px"); }
+function lpVer(o) {
+  lp.className = (o.cls || "") + (o.go ? " go" : ""); lp.hidden = false;
+  lp.querySelector(".t").textContent = o.t; lp.querySelector(".s").textContent = o.s;
+  lp.querySelector(".bar i").style.width = Math.max(0, Math.min(100, o.pct || 0)) + "%";
+  const f = lp.querySelectorAll(".f span"); f[0].textContent = o.f0 || ""; f[1].textContent = o.f1 || "";
+  const e = $("lpEnv"); e.hidden = !o.env; if (o.env) { e.textContent = o.env; e.disabled = !!o.envOff; }
+  $("lpDesc").hidden = !o.desc; $("lpX").hidden = !o.x;
+  lpAjustar();
+}
+function lpRender() {
+  const seg = t0 => Math.round((Date.now() - t0) / 1000) + " s";
+  if (ALMENV) {                                           // 1) envío del almacén (cuenta el bot)
+    const A = ALMENV, h = A.ok + A.err;
+    if (!A.fin) return lpVer({ go: 1, t: "Enviando del almacén", s: A.tx, pct: A.pct, f0: A.ini ? A.ok + " enviados" + (A.err ? " · " + A.err + " fallaron" : "") + " de " + A.n : "En la fila de Star IA", f1: seg(A.t0) });
+    const mal = A.err > 0 || A.n === 0;
+    return lpVer({ cls: mal ? "err" : "ok", t: mal ? (A.ok ? "Lote enviado con fallos" : "No se pudo enviar") : "¡Lote enviado!", s: A.tx, pct: A.n ? 100 * h / A.n : 0, f0: A.ok + " de " + A.n + " enviados", f1: A.err ? A.err + " fallaron" : "", x: 1 });
+  }
+  if (LOTE.env) {                                         // 2) envío de los stickers editados (lo cuenta la web)
+    const h = LOTE.ok + LOTE.err;
+    return lpVer({ go: 1, t: "Enviando " + Math.min(h + 1, LOTE.tot) + " de " + LOTE.tot + " · faltan " + Math.max(0, LOTE.tot - h), s: LOTE.sub || "Preparando…", pct: 100 * h / LOTE.tot, f0: "✅ " + LOTE.ok + (LOTE.err ? "   ❌ " + LOTE.err : ""), f1: seg(LOTE.t0) + " · no cierres esta página" });
+  }
+  if (LOTE.fin) {                                         // 3) terminado
+    const mal = LOTE.err > 0, falta = LOTE.fall.length || LOTE.items.length;
+    return lpVer({ cls: mal ? "err" : "ok", t: mal ? LOTE.ok + " de " + LOTE.tot + " enviados · " + LOTE.err + " sin enviar" : "¡" + LOTE.ok + " de " + LOTE.tot + " enviados!", s: LOTE.fin,
+      pct: 100 * (LOTE.ok + LOTE.err) / Math.max(1, LOTE.tot), f0: "✅ " + LOTE.ok + (LOTE.err ? "   ❌ " + LOTE.err : ""), f1: "",
+      env: falta ? "Reintentar " + falta : "", desc: falta, x: 1 });
+  }
+  if (ADMIN && LOTE.act) {                                // 4) reuniendo stickers
+    const n = LOTE.items.length, pend = ALM.cola.length + ($("ed").hidden ? 0 : 1), total = n + pend;
+    return lpVer({ t: n + " sticker" + (n === 1 ? "" : "s") + " listo" + (n === 1 ? "" : "s") + (pend ? " · faltan " + pend + " por editar" : ""),
+      s: pend ? "Edita cada uno y toca «Guardar y seguir». Al final los envías todos juntos." : (n ? "Ya editaste todos. Envíalos al grupo." : "Elige stickers para editar."),
+      pct: total ? 100 * n / total : 0, f0: n + " de " + total + " editados", f1: "cuestan 1 ticket cada uno",
+      env: n ? "Enviar todos (" + n + ")" : "", envOff: ocupado, desc: 1 });
+  }
+  lp.hidden = true; lpAjustar();
+}
+async function lpPoll() {                                 // lee lo que va publicando el bot del lote del almacén
+  if (!ALMENV || ALMENV.fin || !T) return;
+  try {
+    const p = await fb("GET", "estado/" + T + "/prog"), A = ALMENV;
+    if (A && p && +p.t === A.id) {
+      A.ini = true; A.ult = Date.now(); A.tx = p.tx || A.tx; A.pct = +p.p || 0;
+      if (p.n !== undefined) { A.n = +p.n; A.ok = +p.ok || 0; A.err = +p.err || 0; }
+      if (p.k === "fin" || p.k === "err") { A.fin = true; snd(A.err || !A.n ? "error" : "listo"); refrescar(); setTimeout(sync, 1500); }
+    } else if (A && !A.ini && Date.now() - A.ult > 90000) A.tx = "Star IA aún no responde… si pasa de 2 minutos, el bot puede estar apagado.";
+  } catch (e) {}
+  lpRender();
+}
+setInterval(lpPoll, 900);
+setInterval(() => { if (ALMENV && !ALMENV.fin || LOTE.env) lpRender(); }, 1000);
+
+async function loteUno(it) {                              // sube y publica UN sticker, y espera a que el bot termine
+  const tJob = Date.now(), sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
+  LOTE.sub = "Subiendo…";
+  const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(it.webp, it.audio) });
+  if (!up.ok) throw new Error("SUBIDA:" + up.status);
+  await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: it.seg, sonido: !!it.audio, cod: it.cod });
+  LOTE.sub = "Esperando a Star IA…"; lpRender();
+  let ult = Date.now(), vts = 0;
+  for (;;) {
+    await espera(800);
+    let p = null; try { p = await fb("GET", "estado/" + T + "/prog"); } catch (e) {}
+    if (p && +p.t === tJob) {
+      if (p.ts !== vts) { vts = p.ts; ult = Date.now(); }
+      LOTE.sub = p.tx || LOTE.sub; lpRender();
+      if (p.k === "fin") return "ok";
+      if (p.k === "err") { LOTE.sub = p.tx || "Falló"; return /tokens|ticket/i.test(p.tx || "") ? "tk" : "err"; }
+    } else if (Date.now() - ult > 150000) { LOTE.sub = "Star IA no respondió"; return "err"; }
+  }
+}
+async function loteEnviar() {
+  if (LOTE.env || ocupado || !LOTE.items.length) return;
+  if (BAN) return toast("Tu cuenta está suspendida", "err");
+  if (!EST) return toast("Conectando… espera unos segundos", "err");
+  const tk = tkInfo(), n = LOTE.items.length;
+  if (tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
+  if (!await confirmarPublico()) return;
+  if (tk.n !== null && tk.n < n) toast("Tienes " + tk.n + " ticket" + (tk.n === 1 ? "" : "s") + ": se enviarán los que alcancen", "err");
+  LOTE.env = true; LOTE.tot = n; LOTE.ok = LOTE.err = 0; LOTE.fall = []; LOTE.fin = ""; LOTE.t0 = Date.now(); LOTE.sub = "";
+  if (!$("ed").hidden) cerrarEditor();
+  try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
+  lpRender();
+  let corte = "";
+  while (LOTE.items.length) {
+    const it = LOTE.items[0];
+    let r = "err";
+    try { r = await loteUno(it); } catch (e) { LOTE.sub = String(e.message || e).startsWith("SUBIDA:") ? "El almacén rechazó la subida" : "No se pudo enviar"; }
+    LOTE.items.shift();
+    if (r === "ok") LOTE.ok++; else { LOTE.err++; LOTE.fall.push(it); }
+    refrescar(); setTimeout(sync, 800); lpRender();
+    if (r === "tk") { corte = "Se acabaron los tickets. Los que faltan quedan guardados: reintenta cuando tengas más."; LOTE.fall.push(...LOTE.items.splice(0)); break; }
+  }
+  try { if (WL) WL.release(); } catch (e) {} WL = null;
+  LOTE.env = false;
+  LOTE.items = LOTE.fall; LOTE.fall = [];                 // lo que falló se queda para reintentar
+  LOTE.err = LOTE.items.length;
+  LOTE.fin = corte || (LOTE.err ? "Los que fallaron siguen guardados: toca «Reintentar»." : "Todos están en el grupo.");
+  if (!LOTE.items.length) { LOTE.act = false; }
+  snd(LOTE.err ? "error" : "listo"); setTimeout(sync, 1500); lpRender();
+}
+$("lpEnv").onclick = () => { if (LOTE.fin) { LOTE.fin = ""; LOTE.fall = []; } loteEnviar(); };
+$("lpDesc").onclick = () => {
+  if (!confirm("¿Descartar los " + LOTE.items.length + " stickers que ya editaste? No se enviarán.")) return;
+  LOTE.act = false; LOTE.items = []; LOTE.fall = []; LOTE.fin = ""; ALM.cola = []; lpRender(); almPintar(); $("gl").textContent = glTxt();
+};
+$("lpX").onclick = () => { if (ALMENV && ALMENV.fin) ALMENV = null; else if (LOTE.fin) { LOTE.fin = ""; if (!LOTE.items.length) LOTE.act = false; } lpRender(); };
+addEventListener("beforeunload", e => { if (LOTE.items.length || LOTE.env) { e.preventDefault(); e.returnValue = ""; } });
 
 pfChip();
 cargar();
