@@ -643,6 +643,9 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <p class="mut">Toca para seleccionar. Se editan uno por uno; cada uno cuesta 1 ticket al crear.</p>
   <div class="alm-bot"><button class="btn pri wide" id="almUsar" disabled>Editar selección</button>
     <button class="btn wide" id="almEnv" style="margin-top:8px" disabled>Enviar al grupo</button>
+    <label class="mut" style="display:block;margin-top:8px">Prueba (solo admin): duración máxima del sticker
+      <select id="almLargo" class="inp" style="width:100%;margin-top:4px"><option value="10">Normal · 10 s</option><option value="30">30 s</option><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
+    <p class="mut" id="almLargoAv" hidden style="color:var(--warn)">⚠ Prueba: se envía al grupo pero NO se guarda en el almacén. Tarda (se graba en tiempo real) y puede pesar varios MB; WhatsApp puede rechazarlo o no animarlo. Mejor desde PC.</p>
     <label class="btn wide" style="margin-top:8px">Elegir varios videos de mi galería<input type="file" id="almVids" accept="video/*" multiple hidden></label>
     <button class="btn wide" id="almSig" hidden style="margin-top:8px"></button></div>
 </section>
@@ -856,11 +859,11 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "16.6";
+const VERSION = "16.7";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
-const MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200;
+let MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, LARGO = false;   // LARGO: prueba de admin con stickers de más de 10 s
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
@@ -1407,6 +1410,7 @@ const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("vide
 vid.playsInline = true; vid.preload = "auto";
 let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gv = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
 let calidad = "media", volumen = 1, foco = "a", pps = 30, tkn = 0, VEL = 1, TXT = "";
+let ANIM = null, ANI_T = 0;   // ANIM: cuadros de un sticker animado del almacén
 let MODE = "v", IMG = null, DUR = 0, AUD = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc", ULTW = 0;
 const PAD = 18, maxT = () => MAX_SEG * VEL, minT = () => Math.min(1, DUR || 1);
 const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH = () => MODE == "v" ? vid.videoHeight : IMG ? IMG.naturalHeight : 0;
@@ -1423,7 +1427,7 @@ addEventListener("resize", () => {
   if ($("ed").hidden) return; clearTimeout(rsT);
   rsT = setTimeout(() => { fit(); if ($("tlw").clientWidth !== ULTW) montarTL(true); marcar(); }, 160);
 });
-const seek = t => { if (MODE == "v") vid.currentTime = t; else dibujar(); };
+const seek = t => { if (MODE == "v") vid.currentTime = t; else { if (ANIM) ANI_T = t; dibujar(); } };
 
 /* ---------- menú horizontal de herramientas ---------- */
 function herr(n) { HE = n; [...$("tools").children].forEach(b => b.classList.toggle("on", b.dataset.t == n));
@@ -1442,7 +1446,7 @@ $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
   if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(f); MODE = "v"; VFILE = f; vid.src = url;
+  animLimpiar(); url = URL.createObjectURL(f); MODE = "v"; VFILE = f; vid.src = url;
 };
 vid.onloadedmetadata = () => {
   if (MODE != "v") return;
@@ -1455,7 +1459,7 @@ vid.onseeked = () => dibujar();
 $("fi").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   const im = new Image();
-  im.onload = () => { IMG = im; MODE = "i"; vid.removeAttribute("src"); abrir(3); toast("Ahora elige el sonido en Audio"); };
+  im.onload = () => { animLimpiar(); IMG = im; MODE = "i"; vid.removeAttribute("src"); abrir(3); toast("Ahora elige el sonido en Audio"); };
   im.onerror = () => modal(false, "Imagen no válida", "Elige otra imagen (JPG, PNG o WebP).");
   im.src = URL.createObjectURL(f);
 };
@@ -1664,7 +1668,7 @@ $("fa").onchange = async e => {
 };
 $("aq").onclick = () => {
   if (!propio() || ocupado) return; SEL = -1;
-  if (MODE == "i") { if (AUD.editado) AUD = nuevoAud(AUD.buf, 0, true, AUD.name); else { AUD = null; DUR = 3; CUR = 0; $("a").value = 0; $("b").value = 3; montarTL(); marcar(); return toast("Sonido quitado"); } }
+  if (MODE == "i") { if (AUD.editado) AUD = nuevoAud(AUD.buf, 0, true, AUD.name); else { AUD = null; DUR = ANIM ? Math.min(ANIM.total, MAX_VIDEO_MIN * 60) : 3; CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); return toast("Sonido quitado"); } }
   else if (AUD.editado) AUD = nuevoAud(AUD.buf, AUD.nuevo ? +$("a").value : 0, AUD.nuevo, AUD.name);
   else AUD = ORIG ? nuevoAud(ORIG, 0, false) : null;
   pintarAudio(); toast("Audio restaurado");
@@ -1675,13 +1679,33 @@ $("vel").onclick = e => { const b = e.target.closest("button"); if (!b || ocupad
 rango($("vol")); rango($("tsz")); setPv(false);
 
 /* dibuja el contenido (zoom, giro, texto y marca de agua) en un lienzo de lado S */
+function animCuadro() {                                   // cuadro del sticker animado según ANI_T (en bucle)
+  const t = ANIM.total > 0 ? ANI_T % ANIM.total : 0; let r = ANIM.fr[0];
+  for (const f of ANIM.fr) { if (f.t0 <= t) r = f; else break; }
+  return r.b;
+}
+function animLimpiar() { if (ANIM) { try { ANIM.fr.forEach(f => f.b.close && f.b.close()); } catch (e) {} } ANIM = null; ANI_T = 0; }
+async function animDecodificar(blob) {                    // abre un WebP animado cuadro por cuadro (si el navegador puede)
+  if (!("ImageDecoder" in window)) return null;
+  const d = new ImageDecoder({ data: await blob.arrayBuffer(), type: "image/webp" });
+  try {
+    await d.tracks.ready; const n = Math.min(300, d.tracks.selectedTrack.frameCount || 0);
+    if (n < 2) return null;
+    const fr = []; let t = 0;
+    for (let i = 0; i < n; i++) {
+      const r = await d.decode({ frameIndex: i }), vf = r.image;
+      fr.push({ b: await createImageBitmap(vf), t0: t }); t += Math.max(0.02, (vf.duration || 66000) / 1e6); vf.close();
+    }
+    return { fr, total: t };
+  } finally { try { d.close(); } catch (e) {} }
+}
 function pintarEn(c, S) {
   c.clearRect(0, 0, S, S);
   const sw = SW(), sh = SH();
   if (sw) {
     const r = rot % 180 ? [sh, sw] : [sw, sh], k = S / Math.max(r[0], r[1]) * zoom, f = S / 512, w = sw * k, h = sh * k;
     c.save(); c.translate(S / 2 + ox * f, S / 2 + oy * f); c.rotate(rot * Math.PI / 180); if (flip) c.scale(-1, 1);
-    c.drawImage(MODE == "v" ? vid : IMG, -w / 2, -h / 2, w, h); c.restore();
+    c.drawImage(MODE == "v" ? vid : ANIM ? animCuadro() : IMG, -w / 2, -h / 2, w, h); c.restore();
   }
   if (TXT) {
     let fs = Math.floor(S / 8 * tsz); c.font = `bold ${fs}px Arial, sans-serif`;
@@ -1775,6 +1799,7 @@ async function correr(a, b, yo, fn) {
     const al = (_, meta) => {
       const t = MODE == "i" ? a + (performance.now() - t0) / 1000 * VEL : (meta ? meta.mediaTime : vid.currentTime);
       if (t >= b || (MODE == "v" && vid.ended) || corte != yo) { clearTimeout(lim); return res(); }
+      if (ANIM) ANI_T = t - a;
       fn(t); sig();
     };
     const sig = () => MODE == "v" && vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
@@ -1788,7 +1813,7 @@ async function correr(a, b, yo, fn) {
 $("pv").onclick = async () => {
   if ($("pv").dataset.on) { corte++; return; }
   if (ocupado) return;
-  if (MODE == "i" && !hayNuevo()) return toast("Primero elige un sonido en Audio", "err");
+  if (MODE == "i" && !ANIM && !hayNuevo()) return toast("Primero elige un sonido en Audio", "err");
   ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1";
     try {
     await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
@@ -1840,18 +1865,18 @@ function ensamblar(frames, lado) {
 async function estimar(a, b) {
   const pos = [0.1, 0.35, 0.6, 0.85].map(p => a + (b - a) * p), suma = PRESETS.map(() => 0);
   for (const t of pos) {
-    await buscar(t);
+    await buscar(t); if (ANIM) ANI_T = t - a;
     const bl = await Promise.all(PRESETS.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
     bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Este navegador no puede crear stickers. Prueba desde un celular Android o una laptop."); suma[i] += x.size; });
   }
-  return PRESETS.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
+  return PRESETS.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" && !ANIM ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
 }
 
 /* ---------- grabar: toma cuadros y (si hay) el audio ---------- */
 const MIME_AUDIO = () => ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm", "audio/mp4"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
 async function grabar(a, b, [S, fps, q], conAudio, avance) {
   await audioListo();
-  const c = lienzo(S), c2 = c.getContext("2d"), paso = MODE == "i" ? (b - a) / 2 : VEL / fps, muestras = [], pend = [], buf = new Uint8Array(analiza.fftSize);
+  const c = lienzo(S), c2 = c.getContext("2d"), paso = MODE == "i" && !ANIM ? (b - a) / 2 : VEL / fps, muestras = [], pend = [], buf = new Uint8Array(analiza.fftSize);
   let rec = null, partes = [], pico = 0, ultimo = -1;
   if (conAudio) {
     const mime = MIME_AUDIO();
@@ -1899,7 +1924,7 @@ $("gen").onclick = async () => {
   const tk = tkInfo();
   if (!LT && tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
   if (SIN_WEBP) return modal(false, "No se puede crear aquí", ES_IOS ? "En iPhone y iPad el navegador no tiene la función para generar el sticker. No es un error de la página. Puedes crear desde un celular Android o desde una laptop." : "Este navegador no puede crear stickers. Prueba desde un celular Android o desde una laptop.");
-  if (MODE == "i" && !hayNuevo()) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
+  if (MODE == "i" && !ANIM && !hayNuevo()) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
   if (!LT && !await confirmarPublico()) return;
   if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
   snd("rec");
@@ -1910,7 +1935,7 @@ $("gen").onclick = async () => {
   ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
   try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
   await espera(500);
-  const [a, b] = marcar(), con = $("snd").checked, obj = OBJETIVO[calidad] || OBJETIVO.media;
+  const [a, b] = marcar(), con = $("snd").checked, obj = LARGO ? OBJETIVO.alta : (OBJETIVO[calidad] || OBJETIVO.media);
   try {
     prog(0.02);
     const est = await estimar(a, b);
@@ -1919,11 +1944,12 @@ $("gen").onclick = async () => {
     let res = null;
     for (let intento = 0; intento < 3; intento++) {
       res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75));
-      if (res.webp.size <= TOPE_WEBP || idx >= PRESETS.length - 1) break;
+      if (LARGO || res.webp.size <= TOPE_WEBP || idx >= PRESETS.length - 1) break;
       idx = Math.min(PRESETS.length - 1, idx + 2);
       toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
     }
-    if (res.webp.size > 1000000) throw new Error("el sticker pesa más de 1 MB; baja la calidad o acorta el tramo");
+    if (LARGO) toast("Pesa " + (res.webp.size / 1048576).toFixed(2) + " MB (prueba)", "ok");
+    else if (res.webp.size > 1000000) throw new Error("el sticker pesa más de 1 MB; baja la calidad o acorta el tramo");
     if (LT) {
       LOTE.items.push({ webp: res.webp, audio: res.audio, seg: +((b - a) / VEL).toFixed(2), cod: MARCA_COD, kb: Math.round(res.webp.size / 1024) });
       jobCerrar(); sucio = false; sigue = true; snd("listo"); toast("Guardado ✅ (" + LOTE.items.length + " listos)", "ok");
@@ -2123,12 +2149,14 @@ function almPintar() {
   $("almSig").hidden = !ALM.cola.length;
   if (ALM.cola.length) $("almSig").textContent = "Siguiente del lote (quedan " + ALM.cola.length + ")";
 }
-function almCargarEnEditor(imgBlob, audBlob) {
+function almCargarEnEditor(imgBlob, audBlob, animado) {
   return new Promise((ok, no) => {
     const im = new Image();
     im.onload = async () => {
       $("alm").hidden = true;
-      IMG = im; MODE = "i"; vid.removeAttribute("src"); abrir(3);
+      animLimpiar(); IMG = im; MODE = "i"; vid.removeAttribute("src"); abrir(3);
+      if (animado !== false) { try { ANIM = await animDecodificar(imgBlob); } catch (e) { ANIM = null; } }
+      if (animado && !ANIM) toast("Este navegador no abre stickers animados: se edita como imagen fija", "err");
       try {
         if (audBlob) {
           await audioListo();
@@ -2138,6 +2166,10 @@ function almCargarEnEditor(imgBlob, audBlob) {
           CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar();
         }
       } catch (e) { toast("No pude cargar el sonido de ese sticker", "err"); }
+      if (ANIM) {
+        if (!audBlob) { DUR = Math.min(ANIM.total, MAX_VIDEO_MIN * 60); CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
+        ANI_T = 0; dibujar();
+      }
       ok();
     };
     im.onerror = () => no(new Error("imagen"));
@@ -2166,7 +2198,7 @@ async function almAbrirUno(s) {
     const b = ALM.bases[s.a];
     let audBlob = null;
     if (s.u && b) { const ra = await fetch(b + "/" + s.u); if (ra.ok) audBlob = await ra.blob(); }
-    await almCargarEnEditor(imgBlob, audBlob);
+    await almCargarEnEditor(imgBlob, audBlob, s.t === "animado" ? true : undefined);
   } catch (e) { toast("No pude abrir ese sticker. Inténtalo otra vez.", "err"); }
 }
 let ADMIN = false;
@@ -2174,6 +2206,7 @@ async function admRevisar() {
   if (typeof UID !== "undefined" && UID) { try { ADMIN = (await fb("GET", "estado/" + UID + "/admin")) === true; } catch (e) { ADMIN = false; } }
   $("admAlm").hidden = !ADMIN;
   const d = $("dev"); if (d) d.textContent = d.textContent.replace(" · admin", "") + (ADMIN ? " · admin" : "");
+  if (!ADMIN && LARGO) aplicarLargo(10);
   if (!ADMIN) { ALM.cola = []; if (!LOTE.env) { LOTE.act = false; LOTE.items = []; LOTE.fall = []; LOTE.fin = ""; } }
   lpRender();
 }
@@ -2193,7 +2226,7 @@ async function almEnviar() {
 function abrirVideoLote(f) {
   if (f.size > MAX_VIDEO_MB * 1048576) return toast("Video muy pesado, pasa al siguiente", "err");
   $("alm").hidden = true; if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(f); MODE = "v"; VFILE = f; vid.src = url;
+  animLimpiar(); url = URL.createObjectURL(f); MODE = "v"; VFILE = f; vid.src = url;
 }
 $("almVids").onchange = e => {
   const l = [...e.target.files].slice(0, 20); e.target.value = ""; if (!l.length) return;
@@ -2222,7 +2255,14 @@ $("almSig").onclick = almSiguiente;
 const LOTE = { act: false, items: [], fall: [], env: false, tot: 0, ok: 0, err: 0, sub: "", fin: "", t0: 0 };
 let ALMENV = null;                          // seguimiento del «Enviar al grupo» del almacén (lo cuenta el bot)
 const lp = $("lp");
-const glTxt = () => ADMIN && LOTE.act && !LOTE.env ? "Guardar y seguir" : "Crear sticker";
+const glTxt = () => (ADMIN && LOTE.act && !LOTE.env ? "Guardar y seguir" : "Crear sticker") + (LARGO ? " · prueba " + (MAX_SEG >= 60 ? MAX_SEG / 60 + " min" : MAX_SEG + " s") : "");
+function aplicarLargo(sg) {
+  LARGO = ADMIN && sg > 10; MAX_SEG = LARGO ? sg : 10; MAX_VIDEO_MIN = LARGO ? Math.ceil(sg / 60) + 5 : 5; MAX_VIDEO_MB = LARGO ? 500 : 200;
+  $("ms").textContent = MAX_SEG; $("mx").textContent = MAX_VIDEO_MIN; $("almLargoAv").hidden = !LARGO; $("almLargo").value = LARGO ? String(sg) : "10";
+  if (!ocupado && !JOB) $("gl").textContent = glTxt();
+  if (!$("ed").hidden) { try { $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); } catch (e) {} }
+}
+$("almLargo").onchange = e => { aplicarLargo(+e.target.value); if (LARGO) toast("Modo prueba: stickers de hasta " + (MAX_SEG >= 60 ? MAX_SEG / 60 + " min" : MAX_SEG + " s"), "ok"); };
 function lpAjustar() { document.body.classList.toggle("lpon", !lp.hidden); document.body.style.setProperty("--lh", lp.hidden ? "0px" : (lp.offsetHeight + 16) + "px"); }
 function lpVer(o) {
   lp.className = (o.cls || "") + (o.go ? " go" : ""); lp.hidden = false;
