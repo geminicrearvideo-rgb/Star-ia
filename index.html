@@ -82,6 +82,26 @@ body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webki
 .how b{display:block;color:var(--txt);font-size:13px;margin-bottom:2px}
 .pie{text-align:center;color:#6f6496;font-size:11.5px;margin:18px 0 0}
 
+/* ============ ALMACÉN (oculto mientras ALMACEN_ACTIVO = false) ============ */
+#abrirAlm{width:100%;text-align:left;font:inherit;color:inherit}
+#alm{max-width:560px;margin:0 auto}
+#alm .alm-top{display:flex;gap:10px;align-items:center;margin:8px 0 14px}
+#alm .alm-top>div{flex:1;min-width:0}
+#alm .alm-top b{display:block}
+#alm .alm-top small{color:var(--mut);font-size:12.5px}
+#alm .alm-top select{width:auto;flex:none;padding:8px 10px}
+.alm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.alm-c{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--txt)}
+.alm-c.on{border-color:var(--acc)}
+.alm-c img{width:100%;aspect-ratio:1;object-fit:contain}
+.alm-c small{font-size:11px;color:var(--mut)}
+.alm-pag{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.alm-bot{position:sticky;bottom:0;padding:12px 0 calc(12px + var(--sb));background:var(--bg)}
+
+#admAlm{width:100%;text-align:left;font:inherit;color:inherit}
+.alm-c.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.alm-c .ck{position:absolute;top:6px;right:8px;font:800 13px system-ui;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
+.alm-c{position:relative}
 /* ============ BOTONES Y CAMPOS ============ */
 .btn{border:0;border-radius:15px;padding:13px 16px;min-height:44px;font-size:14px;font-weight:700;background:var(--card2);color:var(--txt);transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;text-decoration:none;text-align:center}
 .btn:active{transform:scale(.97)}
@@ -575,6 +595,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     <p class="bfoot">Puedes ver tus avisos y tu perfil. Crear stickers vuelve al terminar.</p>
   </section>
 
+  <button class="act" id="admAlm" type="button" hidden><span class="tx"><b>Almacén (admin)</b><small>Elige stickers del almacén para editarlos</small></span></button>
   <div class="pick">
     <label class="act"><span class="ic"><svg class="i"><use href="#i-film"/></svg></span>
       <span class="tx"><b>Video</b><small>De tu galería · hasta <span id="mx"></span> min · sticker de <span id="ms"></span> s</small></span>
@@ -593,6 +614,22 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   </ol>
   <p class="pie" id="pie"></p>
 </main>
+
+<button class="btn pri" id="loteSig" hidden style="position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40"></button>
+<section id="alm" hidden>
+  <div class="alm-top">
+    <button class="mini" id="almAtras" aria-label="Volver"><svg class="i"><use href="#i-back"/></svg></button>
+    <div><b>Almacén</b><small id="almEst">Stickers de todos</small></div>
+    <select id="almOrden" class="inp" aria-label="Orden"><option value="nuevo">Recientes</option><option value="viejo">Antiguos</option></select>
+  </div>
+  <div id="almGrid" class="alm-grid"></div>
+  <div class="alm-pag"><button class="btn sm" id="almPrev">‹ Anterior</button><span id="almPag" class="mut"></span><button class="btn sm" id="almNext">Siguiente ›</button></div>
+  <p class="mut">Toca para seleccionar. Se editan uno por uno; cada uno cuesta 1 ticket al crear.</p>
+  <div class="alm-bot"><button class="btn pri wide" id="almUsar" disabled>Editar selección</button>
+    <button class="btn wide" id="almEnv" style="margin-top:8px" disabled>Enviar al grupo</button>
+    <label class="btn wide" style="margin-top:8px">Elegir varios videos de mi galería<input type="file" id="almVids" accept="video/*" multiple hidden></label>
+    <button class="btn wide" id="almSig" hidden style="margin-top:8px"></button></div>
+</section>
 
 <!-- ===== Editor ===== -->
 <div id="ed" hidden>
@@ -796,7 +833,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "16.0";
+const VERSION = "16.5";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1697,14 +1734,16 @@ function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas
 async function correr(a, b, yo, fn) {
   await audioListo();
   const con = $("snd").checked, srcs = [];
-  gv.gain.value = (propio() || MODE == "i") ? 0 : 1;             // con audio nuevo o cortado, el del video se silencia
+  // Audio que sonará: el nuevo/cortado o, en video sin editar, el original ya decodificado en memoria
+  const fuente = propio() ? AUD : (MODE == "v" && ORIG && con ? { buf: ORIG, clips: [{ s: 0, e: ORIG.duration, at: 0 }] } : null);
+  gv.gain.value = (fuente || MODE == "i") ? 0 : 1;
   if (MODE == "v") { await buscar(a); vid.playbackRate = VEL; await vid.play(); }
   const t0 = performance.now();
-  if (propio() && con) {
+  if (fuente && con) {
     const ya = ac.currentTime;
-    for (const c of AUD.clips) {
+    for (const c of fuente.clips) {
       const de = Math.max(a, c.at), hasta = Math.min(b, c.at + c.e - c.s); if (hasta - de < 0.02) continue;
-      const src = ac.createBufferSource(); src.buffer = AUD.buf; src.playbackRate.value = VEL; src.connect(gan);
+      const src = ac.createBufferSource(); src.buffer = fuente.buf; src.playbackRate.value = VEL; src.connect(gan);
       src.start(ya + (de - a) / VEL, c.s + de - c.at, hasta - de); srcs.push(src);
     }
   }
@@ -1780,7 +1819,7 @@ async function estimar(a, b) {
   for (const t of pos) {
     await buscar(t);
     const bl = await Promise.all(PRESETS.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
-    bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Tu navegador no crea WebP. Abre este link en Chrome."); suma[i] += x.size; });
+    bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Este navegador no puede crear stickers. Prueba desde un celular Android o una laptop."); suma[i] += x.size; });
   }
   return PRESETS.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
 }
@@ -1810,7 +1849,7 @@ async function grabar(a, b, [S, fps, q], conAudio, avance) {
   if (corte != yo) throw new Error("cancelado");
   const blobs = await Promise.all(pend);
   if (blobs.length < 2) throw new Error("no pude tomar suficientes cuadros");
-  if (blobs.some(x => !x || x.type !== "image/webp")) throw new Error("Tu navegador no crea WebP. Abre este link en Chrome.");
+  if (blobs.some(x => !x || x.type !== "image/webp")) throw new Error("Este navegador no puede crear stickers. Prueba desde un celular Android o una laptop.");
   const frames = [];
   for (let i = 0; i < blobs.length; i++) {
     const fin = i + 1 < muestras.length ? muestras[i + 1] : Math.min(b, muestras[i] + paso);
@@ -1834,7 +1873,7 @@ $("gen").onclick = async () => {
   if (JOB) return toast("Espera a que termine el envío actual", "err");
   const tk = tkInfo();
   if (tk.n !== null && tk.n < 1) { abrirTickets(); return toast("Sin tickets por ahora", "err"); }
-  if (SIN_WEBP) return modal(false, "No se puede crear aquí", "Este navegador no crea stickers. Abre el link en Chrome (puedes copiarlo desde el aviso).");
+  if (SIN_WEBP) return modal(false, "No se puede crear aquí", ES_IOS ? "En iPhone y iPad el navegador no tiene la función para generar el sticker. No es un error de la página. Puedes crear desde un celular Android o desde una laptop." : "Este navegador no puede crear stickers. Prueba desde un celular Android o desde una laptop.");
   if (MODE == "i" && !hayNuevo()) { herr("aud"); return toast("La imagen necesita un sonido", "err"); }
   if (!await confirmarPublico()) return;
   if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
@@ -1989,6 +2028,150 @@ async function cargar() {
     aviso(/HTTP 40[13]/.test(m) ? "Acceso rechazado por Firebase (" + m + "). Revisa las reglas de la base de datos." : "No pude conectar (" + m + ").");
   } finally { clearTimeout(vigilante); }
 }
+/* ===== Aviso antes de elegir video o imagen ===== */
+let REGLAS_OK = null;
+document.querySelectorAll(".pick .act").forEach(lb => lb.addEventListener("click", e => {
+  const inp = lb.querySelector("input[type=file]");
+  if (!inp) return;
+  if (REGLAS_OK === inp) { REGLAS_OK = null; return; }
+  e.preventDefault();
+  dialogo({ k: "", ico: ic("shield"), titulo: "Antes de crear tu sticker",
+    texto: "Tu sticker se publica en un grupo público. Tu cuenta está siendo monitoreada: si envías contenido +18, explícito o gore, puedes recibir una suspensión temporal o permanente." + (ES_IOS ? " En iPhone puede tardar un poco más." : ""),
+    botones: [{ t: "Entendido", pri: 1, fn: () => { REGLAS_OK = inp; inp.click(); } }] });
+}));
+
+/* ===== Almacén: galería de stickers de todos (solo lectura desde «catalogo») ===== */
+const ALM = { s: [], bases: {}, orden: "nuevo", pag: 0, sel: [], cargado: 0, cola: [] };
+const ALM_POR_PAG = 24;
+function almUrl(s) { const b = ALM.bases[s.a]; return b && s.k ? b + "/" + s.k : ""; }
+function almAbrir() {
+  $("home").hidden = true; $("alm").hidden = false; scrollTo(0, 0);
+  almCargar(); almPintar();
+}
+function almVolver() { $("alm").hidden = true; $("home").hidden = false; scrollTo(0, 0); }
+async function almCargar() {
+  if (ALM.s.length && Date.now() - ALM.cargado < 60000) return almPintar();   // no releer a cada toque
+  $("almEst").textContent = "Cargando stickers…";
+  try {
+    const d = (await fb("GET", "catalogo")) || {};
+    ALM.bases = d.bases || {};
+    ALM.s = Array.isArray(d.s) ? d.s.filter(Boolean) : Object.values(d.s || {});
+    ALM.cargado = Date.now(); ALM.sel = []; ALM.pag = 0;
+    almPintar();
+  } catch (e) { $("almEst").textContent = "No pude cargar el almacén. Inténtalo en un momento."; }
+}
+function almPintar() {
+  // La lista llega de más nueva a más vieja (así la publica el bot); «Antiguos» la invierte.
+  const l = ALM.orden === "viejo" ? ALM.s.slice().reverse() : ALM.s;
+  const selOK = s => ALM.sel.includes(s);
+  const pags = Math.max(1, Math.ceil(l.length / ALM_POR_PAG));
+  ALM.pag = Math.max(0, Math.min(ALM.pag, pags - 1));
+  $("almEst").textContent = l.length ? l.length + " stickers" : "Todavía no hay stickers en el almacén.";
+  const g = $("almGrid"); g.innerHTML = "";
+  l.slice(ALM.pag * ALM_POR_PAG, (ALM.pag + 1) * ALM_POR_PAG).forEach(s => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "alm-c" + (selOK(s) ? " sel" : "");
+    if (selOK(s)) { const ck = document.createElement("span"); ck.className = "ck"; ck.textContent = ALM.sel.indexOf(s) + 1; b.appendChild(ck); }
+    const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = almUrl(s);
+    const t = document.createElement("small"); t.textContent = (s.u ? "🔊 " : "") + (s.t === "animado" ? "animado" : "estático");
+    b.append(im, t);
+    b.onclick = () => { const i = ALM.sel.indexOf(s); if (i >= 0) ALM.sel.splice(i, 1); else if (ALM.sel.length < 20) ALM.sel.push(s); else toast("Máximo 20 a la vez", "err"); almPintar(); };
+    g.appendChild(b);
+  });
+  $("almPrev").disabled = ALM.pag <= 0; $("almNext").disabled = ALM.pag >= pags - 1;
+  $("almPag").textContent = (ALM.pag + 1) + " / " + pags;
+  $("almUsar").disabled = ALM.sel.length === 0;
+  $("almUsar").textContent = ALM.sel.length ? "Editar " + ALM.sel.length + " seleccionado" + (ALM.sel.length > 1 ? "s" : "") : "Editar selección";
+  $("almEnv").disabled = !ALM.sel.length;
+  $("almEnv").textContent = ALM.sel.length ? "Enviar " + ALM.sel.length + " al grupo" : "Enviar al grupo";
+  $("almSig").hidden = !ALM.cola.length;
+  if (ALM.cola.length) $("almSig").textContent = "Siguiente del lote (quedan " + ALM.cola.length + ")";
+}
+function almCargarEnEditor(imgBlob, audBlob) {
+  return new Promise((ok, no) => {
+    const im = new Image();
+    im.onload = async () => {
+      $("alm").hidden = true;
+      IMG = im; MODE = "i"; vid.removeAttribute("src"); abrir(3);
+      try {
+        if (audBlob) {
+          await audioListo();
+          const buf = await ac.decodeAudioData(await audBlob.arrayBuffer());
+          sucio = true; SEL = 0; $("snd").checked = true; $("snd").onchange();
+          DUR = Math.min(buf.duration, MAX_VIDEO_MIN * 60); AUD = nuevoAud(buf, 0, true, "Sticker del almacén");
+          CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar();
+        }
+      } catch (e) { toast("No pude cargar el sonido de ese sticker", "err"); }
+      ok();
+    };
+    im.onerror = () => no(new Error("imagen"));
+    im.src = URL.createObjectURL(imgBlob);
+  });
+}
+async function almUsar() {
+  if (!ALM.sel.length) return;
+  ALM.cola = ALM.sel.slice(1); const s = ALM.sel[0]; ALM.sel = [];
+  await almAbrirUno(s);
+}
+async function almSiguiente() {
+  if (!ALM.cola.length) return;
+  const s = ALM.cola.shift();
+  await almAbrirUno(s);
+}
+async function almAbrirUno(s) {
+  if (s instanceof Blob) return abrirVideoLote(s);
+  if (BAN) return toast("Tu cuenta está suspendida", "err");
+  try {
+    const r = await fetch(almUrl(s)); if (!r.ok) throw new Error("HTTP " + r.status);
+    const imgBlob = await r.blob();
+    const b = ALM.bases[s.a];
+    let audBlob = null;
+    if (s.u && b) { const ra = await fetch(b + "/" + s.u); if (ra.ok) audBlob = await ra.blob(); }
+    await almCargarEnEditor(imgBlob, audBlob);
+  } catch (e) { toast("No pude abrir ese sticker. Inténtalo otra vez.", "err"); }
+}
+let ADMIN = false;
+async function admRevisar() {
+  if (typeof UID !== "undefined" && UID) { try { ADMIN = (await fb("GET", "estado/" + UID + "/admin")) === true; } catch (e) { ADMIN = false; } }
+  $("admAlm").hidden = !ADMIN;
+  const d = $("dev"); if (d) d.textContent = d.textContent.replace(" · admin", "") + (ADMIN ? " · admin" : "");
+  if (!ADMIN) ALM.cola = [];
+}
+setTimeout(admRevisar, 2000); setInterval(admRevisar, 15000);
+async function almEnviar() {
+  if (!ADMIN || !ALM.sel.length) return;
+  const b = $("almEnv"), ids = ALM.sel.map(s => s.i), n = tkInfo().n;
+  if (n !== null && n < 1) return toast("Sin tickets", "err");
+  b.disabled = true;
+  try {
+    await fb("POST", "pedidos/" + T, { accion: "enviar", ids: ids.join(","), t: { ".sv": "timestamp" } });
+    ALM.sel = []; almPintar(); toast("Pedido enviado. El bot los publica uno por uno.", "ok"); setTimeout(sync, 2500);
+  } catch (e) { toast("No se pudo enviar. Inténtalo otra vez.", "err"); b.disabled = false; }
+}
+function abrirVideoLote(f) {
+  if (f.size > MAX_VIDEO_MB * 1048576) return toast("Video muy pesado, pasa al siguiente", "err");
+  $("alm").hidden = true; if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f); MODE = "v"; VFILE = f; vid.src = url;
+}
+$("almVids").onchange = e => {
+  const l = [...e.target.files].slice(0, 20); e.target.value = ""; if (!l.length) return;
+  ALM.cola = l.slice(1); abrirVideoLote(l[0]);
+};
+$("almEnv").onclick = almEnviar;
+$("loteSig").onclick = () => { if (ocupado) return; if (!$("ed").hidden) cerrarEditor(); almSiguiente(); };
+setInterval(() => {
+  const b = $("loteSig");
+  b.hidden = !(ADMIN && ALM.cola.length && !ocupado && $("alm").hidden);
+  b.textContent = "Siguiente del lote (" + ALM.cola.length + ")";
+}, 700);
+$("admAlm").onclick = almAbrir;
+$("almAtras").onclick = almVolver;
+$("almOrden").onchange = e => { ALM.orden = e.target.value; ALM.pag = 0; ALM.sel = []; almPintar(); };
+$("almPrev").onclick = () => { ALM.pag--; almPintar(); };
+$("almNext").onclick = () => { ALM.pag++; almPintar(); };
+$("almUsar").onclick = almUsar;
+$("almSig").onclick = almSiguiente;
+
 pfChip();
 cargar();
 </script>
