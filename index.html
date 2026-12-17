@@ -1452,7 +1452,7 @@ $("pfsi").onclick = async () => {
 /* ============================== EDITOR: arma el sticker FINAL en el navegador ============================== */
 const cv = $("cv"), cx = cv.getContext("2d"), vid = document.createElement("video");
 vid.playsInline = true; vid.preload = "auto";
-let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gv = null, gan = null, dest = null, analiza = null, ocupado = false, corte = 0;
+let url = null, zoom = 1, ox = 0, oy = 0, ac = null, nodo = null, gv = null, gan = null, dest = null, analiza = null, ocupado = false, creando = false, corte = 0;
 let calidad = "media", volumen = 1, foco = "a", pps = 30, tkn = 0, VEL = 1, TXT = "";
 let ANIM = null, ANI_T = 0;   // ANIM: cuadros de un sticker animado del almacén
 let MODE = "v", IMG = null, DUR = 0, AUD = null, flip = false, rot = 0, tx = .5, ty = .14, tsz = 1, tcol = "#ffffff", HE = "enc", ULTW = 0;
@@ -1480,12 +1480,13 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 
 /* ---------- abrir video o imagen ---------- */
 function abrir(d) {
+  if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado();
   DUR = d; AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
   $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
   $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); zoom = zLleno(); herr("enc"); montarTL(); marcar(); seek(0); dibujar(); histReset(); guiaVer();
   if (MODE == "i") herr("aud"); else cargarOriginal();
 }
-function cerrarEditor() { $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
+function cerrarEditor() { if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado(); $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
 $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
@@ -1819,7 +1820,10 @@ function audioListo() {
   }
   return ac.resume();
 }
-const buscar = t => MODE == "i" ? Promise.resolve() : new Promise(r => { vid.addEventListener("seeked", r, { once: true }); vid.currentTime = t; });
+const buscar = t => MODE == "i" ? Promise.resolve() : new Promise(r => {
+  const f = () => { clearTimeout(tm); r(); }, tm = setTimeout(() => { vid.removeEventListener("seeked", f); r(); }, 4000);   // si "seeked" no llega, sigue igual
+  vid.addEventListener("seeked", f, { once: true }); vid.currentTime = t;
+});
 const aBlob = (c, q) => new Promise(r => c.toBlob(r, "image/webp", q));
 const lienzos = {};
 function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas"); c.width = c.height = S; lienzos[S] = c; } return lienzos[S]; }
@@ -1868,7 +1872,8 @@ $("pv").onclick = async () => {
   } catch (e) {
   } finally {
     try { gan.disconnect(ac.destination); } catch (e) {} ponerCursor(CUR);
-    ocupado = false; delete $("pv").dataset.on; setPv(false); seek(a);
+    delete $("pv").dataset.on; setPv(false);
+    if (!creando) { ocupado = false; seek(a); }
   }
 };
 document.addEventListener("pointerdown", e => { if ($("pv").dataset.on && e.target.closest("#cv,#stg,#tli,#win,#tools,#ov,.fino,.sbar")) corte++; }, true);
@@ -1962,6 +1967,7 @@ function prog(p) { jobPct(p * 55); $("gl").textContent = "Creando…"; }
 /* ---------- botón Crear ---------- */
 $("gen").onclick = async () => {
   if ($("pv").dataset.on) { corte++; for (let i = 0; i < 40 && ocupado; i++) await espera(50); }   // pausa la vista previa y sigue
+  if (ocupado && !creando) { corte++; ocupado = false; delete $("pv").dataset.on; setPv(false); }   // se había colgado: se libera
   if (ocupado) return;
   if (BAN) return toast("Tu cuenta está suspendida", "err");
   if (!EST) return toast("Conectando… espera unos segundos", "err");
@@ -1975,15 +1981,16 @@ $("gen").onclick = async () => {
   if (!LT && !await confirmarPublico()) return;
   if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
   snd("rec");
+  MARCA_COD = codigoSticker();
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
   if (LT) { JOB.sub = "Sticker " + (LOTE.items.length + 1) + " · se guarda para enviarlo con los demás"; jobPintar(); }
-  MARCA_COD = codigoSticker();
   let sigue = false;
-  ocupado = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
-  try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
-  await espera(500);
-  const [a, b] = marcar(), con = $("snd").checked, obj = LARGO ? OBJETIVO.alta : (OBJETIVO[calidad] || OBJETIVO.media);
+  ocupado = true; creando = true; $("gen").disabled = true; $("pv").disabled = true; $("atras").disabled = true;
+  let a = 0, b = 0, con = false, obj = 0;
   try {
+    try { if (navigator.wakeLock) WL = await navigator.wakeLock.request("screen"); } catch (e) {}
+    await espera(500);
+    [a, b] = marcar(); con = $("snd").checked; obj = LARGO ? OBJETIVO.alta : (OBJETIVO[calidad] || OBJETIVO.media);
     prog(0.02);
     const est = await estimar(a, b);
     let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = PRESETS.length - 1;
@@ -2015,7 +2022,7 @@ $("gen").onclick = async () => {
     const m = String(e.message || e);
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir", `El almacén rechazó la subida (código ${m.slice(7)}). Avisa al administrador.`);
     else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? "Firebase rechazó el pedido. Avisa al administrador (reglas)." : "Inténtalo de nuevo. (" + m + ")");
-  } finally { ocupado = false; $("gen").disabled = !!JOB; $("pv").disabled = false; $("atras").disabled = false;
+  } finally { ocupado = false; creando = false; genEstado(); $("pv").disabled = false; $("atras").disabled = false;
     $("gen").classList.remove("busy"); $("gl").textContent = glTxt(); seek(a);
     try { if (WL) WL.release(); } catch (e) {} WL = null; }
   if (sigue) {                                   // lote: pasa al siguiente sticker, o muestra «Enviar todos»
@@ -2027,13 +2034,14 @@ $("gen").onclick = async () => {
 /* ============================== BARRA DE PROGRESO ============================== */
 const jb = $("jb");
 function jobAjustar() { document.body.classList.toggle("job", !jb.hidden); document.body.style.setProperty("--jh", jb.hidden ? "0px" : (jb.offsetHeight + 16) + "px"); }
+function genEstado() { $("gen").disabled = !!creando || !!(JOB && JOB.fase === "nav"); }
 function jobIniciar(o) {
   if (JOB) clearInterval(JOB.iv);
   JOB = { ...o, t0: Date.now(), ult: Date.now(), pct: 0, vis: 0, sub: "", fase: o.fase || "bot" };
   JOB.iv = setInterval(jobPintar, 250);
   jb.className = ""; jb.hidden = false;
   jb.innerHTML = '<div class="t"></div><div class="s"></div><div class="bar"><i></i></div><div class="f"><span></span><span></span></div>';
-  $("gen").disabled = true; jobPintar();
+  genEstado(); jobPintar();
 }
 function jobPintar() {
   if (!JOB) return;
@@ -2047,12 +2055,12 @@ function jobPintar() {
   jobAjustar();
 }
 function jobPct(p) { if (JOB && JOB.fase === "nav") { JOB.pct = Math.max(JOB.pct, p); jobPintar(); } }
-function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, 55); jobPintar(); }
-function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); }
+function jobFase(f) { if (!JOB) return; JOB.fase = f; JOB.ult = Date.now(); JOB.pct = Math.max(JOB.pct, 55); genEstado(); jobPintar(); }
+function jobCerrar() { if (JOB) { clearInterval(JOB.iv); JOB = null; } jb.hidden = true; jobAjustar(); genEstado(); }
 function jobFin(k, p) {
   if (!JOB) return;
   clearInterval(JOB.iv); const j = JOB; JOB = null; ULT_FIN = Date.now();
-  $("gen").disabled = !!ocupado;
+  genEstado();
   const s = Math.round((Date.now() - j.t0) / 1000), ok = k === "ok", tarde = k === "tarde";
   jb.className = ok ? "ok" : tarde ? "wait" : "err"; jb.hidden = false;
   jb.innerHTML = '<button class="jx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button><div class="jr"><span class="jc"></span><div><div class="t"></div><div class="s"></div></div></div>';
@@ -2085,6 +2093,11 @@ async function jobPoll() {
   } catch (e) {}
 }
 setInterval(jobPoll, 700);
+/* red de seguridad: si algo quedó colgado, el botón Crear y el editor se liberan solos */
+setInterval(() => {
+  if (ocupado && !creando && !$("pv").dataset.on) ocupado = false;
+  genEstado();
+}, 1500);
 
 /* ============================== COMPATIBILIDAD ============================== */
 function avisoNavegador() {
@@ -2473,7 +2486,7 @@ function ovPintar(a, b) { if (!DUR) return; const s = $("ovw").style; s.left = (
     $("a").value = a; $("b").value = b; marcar(); verTramo(m.modo === "m" ? "" : m.modo); if (!ocupado) irA(m.modo);
   };
   o.onpointerdown = e => {
-    if (ocupado) return; const r = o.getBoundingClientRect(), x = e.clientX - r.left;
+    if (creando) return; if ($("pv").dataset.on) corte++; const r = o.getBoundingClientRect(), x = e.clientX - r.left;
     let a = +$("a").value, b = +$("b").value;
     const xa = a / DUR * r.width, xb = b / DUR * r.width;
     let modo = Math.abs(x - (xa - 6)) < 16 ? "a" : Math.abs(x - (xb + 6)) < 16 ? "b" : "m";
