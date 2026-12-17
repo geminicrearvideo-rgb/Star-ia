@@ -1561,7 +1561,7 @@ function marcar() {
   $("trd").textContent = `dura ${((b - a) / VEL).toFixed(1)} s`;
   $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s de " + MAX_SEG;
   const w = $("win"); w.style.left = (PAD + a * pps) + "px"; w.style.width = ((b - a) * pps) + "px";
-  $("fa0").textContent = fmtT(a); $("fb0").textContent = fmtT(b); ovPintar(a, b);
+  $("fa0").textContent = fmtTE(a); $("fb0").textContent = fmtTE(b); ovPintar(a, b);
   return [a, b];
 }
 /* arrastre del recorte: los bordes se detienen en el máximo/mínimo (antes arrastraban el borde contrario) y la línea se desplaza sola al llegar a la orilla */
@@ -2444,7 +2444,7 @@ function guiaVer() { clearTimeout(guiaT); $("guia").hidden = false; guiaT = setT
 function guiaNo() { $("guia").hidden = true; }
 $("ed").addEventListener("pointerdown", guiaNo, true);
 
-const fmtT = t => { const d = Math.round(t * 10); return d < 600 ? (d / 10).toFixed(1) + " s" : Math.floor(d / 600) + ":" + ((d % 600) / 10).toFixed(1).padStart(4, "0"); };
+const fmtTE = t => { const d = Math.round(t * 10); return d < 600 ? (d / 10).toFixed(1) + " s" : Math.floor(d / 600) + ":" + ((d % 600) / 10).toFixed(1).padStart(4, "0"); };
 /* desplaza la línea detallada para que se vea el tramo elegido (o el borde que se está ajustando) */
 function verTramo(lado) {
   const w = $("tlw"), a = +$("a").value, b = +$("b").value, t = lado === "a" ? a : lado === "b" ? b : (a + b) / 2, x = PAD + t * pps;
