@@ -511,6 +511,36 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 :root:not([data-t=dia]) .hero{background:linear-gradient(150deg,#30106e,#16082f 70%)}
 .sheet-bg,#jb,#lp,.appbar{-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero .tkbig{opacity:1}
+
+/* ============ editor: barra deshacer/zoom, mapa del video y ajuste fino ============ */
+.sbar{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 10px;flex:none}
+.sbar button{height:38px;min-width:42px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--txt);font-size:20px;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.sbar button.txt{font-size:12.5px;padding:0 12px}
+.sbar button:disabled{opacity:.35}
+.sbar svg,.guia svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sbar i{width:1px;height:22px;background:var(--line);margin:0 4px}
+.guia{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:80%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:#000c;color:#fff;border-radius:18px;padding:14px 18px;pointer-events:none;z-index:3}
+.guia[hidden]{display:none}
+.guia svg{width:38px;height:38px;animation:guia 1.4s ease-in-out infinite}
+.guia b{font-size:14px}.guia span{font-size:12px;opacity:.8}
+@keyframes guia{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.ctl{gap:8px}
+.ctl .trt{gap:8px;justify-content:space-between;min-width:0}
+.trt>span[hidden]{display:none}
+.fino{flex:1;min-width:0;text-align:center}
+.fino small{display:block;font-size:10.5px;line-height:1.1}
+.fino>div{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:12px}
+.fino button{border:0;background:transparent;color:var(--txt);width:36px;height:34px;font-size:22px;line-height:1;touch-action:none;flex:none}
+.fino b{font-size:12.5px;white-space:nowrap}
+.ov{position:relative;height:40px;margin:0 22px 6px;touch-action:none;flex:none;cursor:pointer}
+.ov[hidden]{display:none}
+.ovt{position:absolute;inset:4px 0;display:flex;border-radius:7px;overflow:hidden;background:#1a1033}
+.ovt div{flex:1;background-size:cover;background-position:center}
+.ovw{position:absolute;top:0;bottom:0;border:3px solid #fff;border-radius:8px;background:#d35cff40;min-width:14px}
+.ovw i{position:absolute;top:-3px;bottom:-3px;width:12px;background:#fff;border-radius:4px}
+.ovw i.l{right:100%}.ovw i.r{left:100%}
+.clip{touch-action:pan-x}.clip.sel{touch-action:none}
+@media (max-height:720px){.pn{height:88px}.tools button{padding:3px 4px}.tools{padding-top:4px}.sbar button{height:34px}.ov{height:34px}}
 </style>
 </head><body>
 
@@ -658,11 +688,25 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     <button class="tkmini" id="tkmini" aria-label="Mis tickets"><svg class="i"><use href="#i-ticket"/></svg> …</button>
     <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
   </div>
-  <div class="stage" id="stg"><canvas id="cv" width="512" height="512" tabindex="0" aria-label="Encuadre: arrastra para mover, pellizca o usa + y - para acercar"></canvas><div class="zb" id="zb" aria-live="polite"></div></div>
+  <div class="stage" id="stg"><canvas id="cv" width="512" height="512" tabindex="0" aria-label="Encuadre: arrastra para mover, pellizca o usa + y - para acercar"></canvas><div class="zb" id="zb" aria-live="polite"></div>
+    <div class="guia" id="guia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><b>Arrastra para mover el video</b><span>Pellizca con dos dedos para hacer zoom</span></div>
+  </div>
+  <div class="sbar" id="sbar">
+    <button id="undo" aria-label="Deshacer" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
+    <button id="redo" aria-label="Rehacer" disabled><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button>
+    <i></i>
+    <button id="zmenos" aria-label="Alejar">−</button>
+    <button id="zmas" aria-label="Acercar">+</button>
+    <button id="zmodo" class="txt">Ver completo</button>
+  </div>
   <div class="ctl">
     <button class="pvb" id="pv" aria-label="Vista previa"><svg class="i"><use href="#i-play"/></svg></button>
-    <div class="trt"><span id="tr"></span><span id="trd"></span></div>
+    <div class="trt"><span id="tr" hidden></span><span id="trd" hidden></span>
+      <div class="fino"><small>Inicio</small><div><button data-l="a" data-d="-0.1" aria-label="Inicio 0.1 segundos antes">‹</button><b id="fa0"></b><button data-l="a" data-d="0.1" aria-label="Inicio 0.1 segundos después">›</button></div></div>
+      <div class="fino"><small>Fin</small><div><button data-l="b" data-d="-0.1" aria-label="Fin 0.1 segundos antes">‹</button><b id="fb0"></b><button data-l="b" data-d="0.1" aria-label="Fin 0.1 segundos después">›</button></div></div>
+    </div>
   </div>
+  <div class="ov" id="ov" hidden aria-label="Todo el video: arrastra para elegir la parte"><div class="ovt" id="ovt"></div><div class="ovw" id="ovw"><i class="l"></i><i class="r"></i></div></div>
   <div class="tlw" id="tlw"><div class="tli" id="tli">
     <div class="ths" id="ths"></div>
     <div class="win" id="win"><i class="hd l"></i><i class="hd r"></i></div>
@@ -680,9 +724,9 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   </div>
   <div class="pn">
     <div class="pp" data-t="enc">
-      <div class="hint">Pellizca para acercar y arrastra para mover. Toca dos veces para reiniciar.</div>
+      <div class="hint">Arrastra el video para moverlo y pellizca para hacer zoom</div>
       <div class="btns">
-        <button class="btn" id="zr"><svg class="i"><use href="#i-reset"/></svg>Encajar</button>
+        <button class="btn" id="zr"><svg class="i"><use href="#i-reset"/></svg>Completo</button>
         <button class="btn" id="zl"><svg class="i"><use href="#i-crop"/></svg>Llenar</button>
         <button class="btn" id="zf"><svg class="i"><use href="#i-flip"/></svg>Voltear</button>
         <button class="btn" id="zg"><svg class="i"><use href="#i-rot"/></svg>Girar</button>
@@ -1438,7 +1482,7 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 function abrir(d) {
   DUR = d; AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
   $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
-  $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); montarTL(); marcar(); seek(0); dibujar();
+  $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); zoom = zLleno(); herr("enc"); montarTL(); marcar(); seek(0); dibujar(); histReset(); guiaVer();
   if (MODE == "i") herr("aud"); else cargarOriginal();
 }
 function cerrarEditor() { $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
@@ -1469,7 +1513,7 @@ $("atras").onclick = () => {
   dialogo({ ico: ic("warn"), titulo: "¿Salir del editor?", texto: "Perderás los cambios de este sticker.",
     botones: [{ t: "Seguir editando", pri: 1 }, { t: "Salir", fn: () => cerrarEditor() }] });
 };
-$("ed").addEventListener("pointerdown", e => { if (e.target.closest("#cv,.pn,#tlw")) sucio = true; }, true);
+$("ed").addEventListener("pointerdown", e => { if (e.target.closest("#cv,.pn,#tlw,#ov,.fino,.sbar")) sucio = true; }, true);
 
 /* ---------- línea de tiempo con miniaturas ---------- */
 function montarTL(conservar) {
@@ -1488,6 +1532,7 @@ function montarTL(conservar) {
     g.drawImage(IMG, (64 - w) / 2, (48 - h) / 2, w, h); const u = `url(${c.toDataURL("image/jpeg", .6)})`; celdas.forEach(x => x.style.backgroundImage = u);
   } else miniaturas(celdas, tw, ++tkn);
   pintarAudio();
+  ovMontar(); fit();
 }
 async function miniaturas(celdas, tw, id) {
   const tv = document.createElement("video"); tv.muted = true; tv.playsInline = true; tv.preload = "auto"; tv.src = url;
@@ -1516,6 +1561,7 @@ function marcar() {
   $("trd").textContent = `dura ${((b - a) / VEL).toFixed(1)} s`;
   $("tc").textContent = ((b - a) / VEL).toFixed(1) + " s de " + MAX_SEG;
   const w = $("win"); w.style.left = (PAD + a * pps) + "px"; w.style.width = ((b - a) * pps) + "px";
+  $("fa0").textContent = fmtT(a); $("fb0").textContent = fmtT(b); ovPintar(a, b);
   return [a, b];
 }
 /* arrastre del recorte: los bordes se detienen en el máximo/mínimo (antes arrastraban el borde contrario) y la línea se desplaza sola al llegar a la orilla */
@@ -1553,10 +1599,9 @@ let zbT = null;
 function avisoZoom(t) { const z = $("zb"); z.textContent = t || Math.round(zoom * 100) + " %"; z.classList.add("on"); clearTimeout(zbT); zbT = setTimeout(() => z.classList.remove("on"), 900); }
 function encajar() { zoom = 1; ox = oy = 0; dibujar(); avisoZoom("Encajado"); }
 $("zr").onclick = encajar;
-$("zl").onclick = () => { const w = SW(), h = SH(); if (!w) return; const r = rot % 180 ? [h, w] : [w, h];
-  zoom = Math.min(4, Math.max(r[0], r[1]) / Math.min(r[0], r[1])); ox = oy = 0; dibujar(); avisoZoom(); };
+$("zl").onclick = () => llenar();
 $("zf").onclick = () => { flip = !flip; dibujar(); };
-$("zg").onclick = () => { rot = (rot + 90) % 360; dibujar(); };
+$("zg").onclick = () => { const lleno = estaLleno(); rot = (rot + 90) % 360; if (lleno) llenar(); else dibujar(); };
 $("txt").oninput = e => { TXT = e.target.value.trim(); dibujar(); };
 $("tsz").oninput = e => { tsz = +e.target.value; rango(e.target); dibujar(); };
 for (const c of ["#ffffff", "#ffe14d", "#ff5cb8", "#4dd8ff", "#7dff6a", "#000000"]) {
@@ -1579,7 +1624,7 @@ async function cargarOriginal() {
     const off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100), datos = await VFILE.arrayBuffer();
     const buf = await new Promise((ok, no) => off.decodeAudioData(datos, ok, no));
     if (id !== audioIdx) return;
-    ORIG = buf; if (!AUD) AUD = nuevoAud(buf, 0, false);
+    ORIG = buf; if (!AUD) { AUD = nuevoAud(buf, 0, false); histAudio(); }
   } catch (e) {}
   if (id === audioIdx) { cargandoAud = false; pintarAudio(); }
 }
@@ -1617,7 +1662,8 @@ function pintarAudio() {
     CUR = t; ponerCursor(t); seek(t);
     if (!d) { SEL = -1; pintarAudio(); return; }
     const r = d.getBoundingClientRect(), borde = Math.min(22, r.width / 3), i = +d.dataset.i, c = AUD.clips[i];
-    SEL = i; pintarAudio();
+    const ya = SEL === i; SEL = i; pintarAudio();
+    if (!ya && e.pointerType === "touch") return;
     m = { x: e.clientX, c, o: { ...c }, modo: e.clientX - r.left < borde ? "l" : r.right - e.clientX < borde ? "r" : "m", movio: false };
     p.setPointerCapture(e.pointerId); e.preventDefault();
   };
@@ -1663,7 +1709,7 @@ $("fa").onchange = async e => {
     sucio = true; SEL = 0; $("snd").checked = true; $("snd").onchange();
     if (MODE == "i") { DUR = Math.min(buf.duration, MAX_VIDEO_MIN * 60); AUD = nuevoAud(buf, 0, true, f.name); CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
     else { AUD = nuevoAud(buf, +$("a").value, true, f.name); pintarAudio(); }
-    toast("Sonido cargado. Arrástralo en la pista para calzarlo con la imagen.", "ok");
+    histGuardar(); toast("Sonido cargado. Arrástralo en la pista para calzarlo con la imagen.", "ok");
   } catch (x) { toast("No pude leer ese audio", "err"); }
 };
 $("aq").onclick = () => {
@@ -1721,7 +1767,7 @@ function pintarEn(c, S) {
   const x = S - Math.max(6, S / 50), y = S - Math.max(5, S / 70);
   c.strokeText(MARCA, x, y); c.fillText(MARCA, x, y);
 }
-function dibujar() { pintarEn(cx, 512); }
+function dibujar() { pintarEn(cx, 512); zBoton(); }
 /* gestos: un dedo mueve, dos dedos acercan, doble toque reinicia; rueda del mouse en PC */
 const dedos = new Map(); let gesto = null, ultToque = 0;
 const limZ = z => Math.max(0.5, Math.min(4, z));
@@ -1731,11 +1777,11 @@ function iniGesto() {
   const mx = (p.length > 1 ? (p[0].x + p[1].x) / 2 : p[0].x), my = (p.length > 1 ? (p[0].y + p[1].y) / 2 : p[0].y);
   gesto = { n: p.length, mx: (mx - r.left) * k, my: (my - r.top) * k, d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 : 1, ox, oy, tx, ty, zoom, tsz };
 }
-function acercar(z, px, py) { const n = limZ(z), r = n / zoom; ox = px - 256 - (px - 256 - ox) * r; oy = py - 256 - (py - 256 - oy) * r; zoom = n; dibujar(); avisoZoom(); }
+function acercar(z, px, py) { const n = limZ(z), r = n / zoom; ox = px - 256 - (px - 256 - ox) * r; oy = py - 256 - (py - 256 - oy) * r; zoom = n; acotar(); dibujar(); avisoZoom(); }
 cv.onpointerdown = e => {
   if (dedos.size >= 2) return;
   dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
-  if (dedos.size === 1 && HE != "txt") { if (Date.now() - ultToque < 300) encajar(); ultToque = Date.now(); }
+  if (dedos.size === 1 && HE != "txt") { if (Date.now() - ultToque < 300) llenar(); ultToque = Date.now(); }
   iniGesto();
 };
 cv.onpointermove = e => {
@@ -1750,6 +1796,7 @@ cv.onpointermove = e => {
     zoom = limZ(g.zoom * esc); const q = zoom / g.zoom;
     ox = mx - 256 - (g.mx - 256 - g.ox) * q; oy = my - 256 - (g.my - 256 - g.oy) * q;
     if (g.n > 1) avisoZoom(); else { if (Math.abs(ox) < 7) ox = 0; if (Math.abs(oy) < 7) oy = 0; if (!ox && !oy && (g.ox || g.oy)) avisoZoom("Centrado"); }
+    acotar();
   }
   dibujar();
 };
@@ -1757,7 +1804,7 @@ cv.onpointerup = cv.onpointercancel = e => { dedos.delete(e.pointerId); iniGesto
 cv.addEventListener("wheel", e => { e.preventDefault(); sucio = true; const r = cv.getBoundingClientRect(), k = 512 / r.width; acercar(zoom * Math.exp(-e.deltaY * 0.0015), (e.clientX - r.left) * k, (e.clientY - r.top) * k); }, { passive: false });
 cv.addEventListener("keydown", e => {
   const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
-  if (d) { ox += d[0]; oy += d[1]; dibujar(); } else if (e.key === "+" || e.key === "=") acercar(zoom * 1.1, 256, 256); else if (e.key === "-") acercar(zoom / 1.1, 256, 256); else return;
+  if (d) { ox += d[0]; oy += d[1]; acotar(); dibujar(); } else if (e.key === "+" || e.key === "=") acercar(zoom * 1.1, 256, 256); else if (e.key === "-") acercar(zoom / 1.1, 256, 256); else return;
   sucio = true; e.preventDefault();
 });
 
@@ -1824,7 +1871,7 @@ $("pv").onclick = async () => {
     ocupado = false; delete $("pv").dataset.on; setPv(false); seek(a);
   }
 };
-document.addEventListener("pointerdown", e => { if ($("pv").dataset.on && e.target.closest("#cv,#stg,#tli,#win,#tools")) corte++; }, true);
+document.addEventListener("pointerdown", e => { if ($("pv").dataset.on && e.target.closest("#cv,#stg,#tli,#win,#tools,#ov,.fino,.sbar")) corte++; }, true);
 
 /* ---------- ensamblado de WebP animado ---------- */
 const ascii = (u, i) => String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]);
@@ -2170,6 +2217,7 @@ function almCargarEnEditor(imgBlob, audBlob, animado) {
         if (!audBlob) { DUR = Math.min(ANIM.total, MAX_VIDEO_MIN * 60); CUR = 0; $("a").value = 0; $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); }
         ANI_T = 0; dibujar();
       }
+      zoom = zLleno(); ox = oy = 0; dibujar(); histReset(); sucio = false;
       ok();
     };
     im.onerror = () => no(new Error("imagen"));
@@ -2374,5 +2422,128 @@ addEventListener("beforeunload", e => { if (LOTE.items.length || LOTE.env) { e.p
 
 pfChip();
 cargar();
+
+/* ============================== editor: encaje, mapa del video, ajuste fino y deshacer ============================== */
+function zLleno() { const w = SW(), h = SH(); return w && h ? Math.min(4, Math.max(w, h) / Math.min(w, h)) : 1; }
+function estaLleno() { return Math.abs(zoom - zLleno()) < 0.01; }
+function llenar() { zoom = zLleno(); ox = oy = 0; dibujar(); avisoZoom("Llenando el cuadro"); }
+/* mientras el video cubre todo el cuadro, no se puede arrastrar hasta dejar bordes vacíos */
+function acotar() {
+  const w = SW(), h = SH(); if (!w || zoom < zLleno() - 0.001) return;
+  const r = rot % 180 ? [h, w] : [w, h], k = 512 / Math.max(w, h) * zoom;
+  const mx = Math.max(0, (r[0] * k - 512) / 2), my = Math.max(0, (r[1] * k - 512) / 2);
+  ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy));
+}
+function zBoton() { const t = estaLleno() ? "Ver completo" : "Llenar"; if ($("zmodo").textContent !== t) $("zmodo").textContent = t; }
+$("zmodo").onclick = () => { if (estaLleno()) encajar(); else llenar(); };
+$("zmas").onclick = () => acercar(zoom * 1.15, 256, 256);
+$("zmenos").onclick = () => acercar(zoom / 1.15, 256, 256);
+
+let guiaT = null;
+function guiaVer() { clearTimeout(guiaT); $("guia").hidden = false; guiaT = setTimeout(guiaNo, 4500); }
+function guiaNo() { $("guia").hidden = true; }
+$("ed").addEventListener("pointerdown", guiaNo, true);
+
+const fmtT = t => { const d = Math.round(t * 10); return d < 600 ? (d / 10).toFixed(1) + " s" : Math.floor(d / 600) + ":" + ((d % 600) / 10).toFixed(1).padStart(4, "0"); };
+/* desplaza la línea detallada para que se vea el tramo elegido (o el borde que se está ajustando) */
+function verTramo(lado) {
+  const w = $("tlw"), a = +$("a").value, b = +$("b").value, t = lado === "a" ? a : lado === "b" ? b : (a + b) / 2, x = PAD + t * pps;
+  if (!lado) w.scrollLeft = x - w.clientWidth / 2;
+  else if (x < w.scrollLeft + 40) w.scrollLeft = x - 40; else if (x > w.scrollLeft + w.clientWidth - 40) w.scrollLeft = x - w.clientWidth + 40;
+}
+function irA(lado) { const a = +$("a").value, b = +$("b").value; CUR = lado === "b" ? Math.max(a, b - 0.05) : a; ponerCursor(CUR); seek(CUR); }
+
+/* mapa de todo el video (como al recortar un estado) */
+function ovMontar() {
+  const w = $("tlw"), largo = DUR * pps + PAD * 2 > w.clientWidth + 4; $("ov").hidden = !largo;
+  const t = $("ovt"); t.innerHTML = ""; for (let i = 0; i < 9; i++) t.appendChild(document.createElement("div"));
+  ovFotos();
+}
+function ovFotos() { const c = $("ths").children, o = $("ovt").children; if (!c.length) return;
+  for (let i = 0; i < o.length; i++) o[i].style.backgroundImage = c[Math.floor((i + 0.5) / o.length * c.length)].style.backgroundImage; }
+new MutationObserver(ovFotos).observe($("ths"), { attributes: true, subtree: true, attributeFilter: ["style"] });
+function ovPintar(a, b) { if (!DUR) return; const s = $("ovw").style; s.left = (a / DUR * 100) + "%"; s.width = ((b - a) / DUR * 100) + "%"; }
+(() => {
+  const o = $("ov"); let m = null;
+  const mover = e => {
+    if (!m) return; const dt = (e.clientX - m.x) / o.clientWidth * DUR; let a = m.a, b = m.b;
+    if (m.modo === "a") { foco = "a"; a = Math.max(0, m.b - maxT(), Math.min(m.a + dt, m.b - minT())); }
+    else if (m.modo === "b") { foco = "b"; b = Math.min(DUR, m.a + maxT(), Math.max(m.b + dt, m.a + minT())); }
+    else { foco = "m"; const l = m.b - m.a; a = Math.max(0, Math.min(m.a + dt, DUR - l)); b = a + l; }
+    $("a").value = a; $("b").value = b; marcar(); verTramo(m.modo === "m" ? "" : m.modo); if (!ocupado) irA(m.modo);
+  };
+  o.onpointerdown = e => {
+    if (ocupado) return; const r = o.getBoundingClientRect(), x = e.clientX - r.left;
+    let a = +$("a").value, b = +$("b").value;
+    const xa = a / DUR * r.width, xb = b / DUR * r.width;
+    let modo = Math.abs(x - (xa - 6)) < 16 ? "a" : Math.abs(x - (xb + 6)) < 16 ? "b" : "m";
+    if (modo === "m" && (x < xa || x > xb)) { const l = b - a; a = Math.max(0, Math.min(x / r.width * DUR - l / 2, DUR - l)); b = a + l; }
+    m = { modo, x: e.clientX, a, b }; o.setPointerCapture(e.pointerId); e.preventDefault(); mover(e);
+  };
+  o.onpointermove = mover;
+  o.onpointerup = o.onpointercancel = o.onlostpointercapture = () => { m = null; };
+})();
+
+/* botones ‹ ›: ajuste de 0.1 s; si se mantienen presionados avanzan cada vez más rápido */
+document.querySelectorAll(".fino button").forEach(bt => {
+  let t = null, n = 0;
+  const paso = () => {
+    if (ocupado) return; const l = bt.dataset.l, d = +bt.dataset.d * (n > 30 ? 10 : n > 12 ? 4 : 1); n++;
+    foco = l; $(l).value = Math.max(0, Math.min(DUR, +$(l).value + d)); marcar(); verTramo(l); irA(l);
+  };
+  const parar = () => { clearTimeout(t); };
+  bt.onpointerdown = e => { e.preventDefault(); bt.setPointerCapture(e.pointerId); n = 0; paso(); const rep = ms => t = setTimeout(() => { paso(); rep(90); }, ms); rep(350); };
+  bt.onpointerup = bt.onpointercancel = bt.onlostpointercapture = () => { parar(); histPronto(); };
+  bt.onclick = e => { if (e.detail === 0) { n = 0; paso(); } };          // teclado
+});
+/* en PC, la rueda del mouse desliza la línea de tiempo */
+$("tlw").addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $("tlw").scrollLeft += e.deltaY; } }, { passive: false });
+
+/* ---------- deshacer / rehacer ---------- */
+let HIST = [], HPOS = 0, hT = null, hDedo = 0, bufN = 0;
+const bufId = new WeakMap();
+const copiaAud = x => x ? { ...x, clips: x.clips.map(c => ({ ...c })) } : null;
+function foto() { return { a: +$("a").value, b: +$("b").value, zoom, ox, oy, flip, rot, tx, ty, tsz, tcol, TXT, VEL, volumen, son: $("snd").checked, DUR, aud: copiaAud(AUD) }; }
+function firma(f) {
+  const red = (k, v) => typeof v === "number" ? Math.round(v * 1000) / 1000 : v;
+  let au = null; if (f.aud) { if (!bufId.has(f.aud.buf)) bufId.set(f.aud.buf, ++bufN); au = { ...f.aud, buf: bufId.get(f.aud.buf) }; }
+  return JSON.stringify({ ...f, aud: au }, red);
+}
+function histBotones() { $("undo").disabled = HPOS <= 0; $("redo").disabled = HPOS >= HIST.length - 1; }
+function histReset() { clearTimeout(hT); HIST = [foto()]; HPOS = 0; histBotones(); }
+function histGuardar() {
+  if ($("ed").hidden || ocupado || !HIST.length) return;
+  const f = foto(); if (firma(f) === firma(HIST[HPOS])) return;
+  HIST = HIST.slice(0, HPOS + 1); HIST.push(f); if (HIST.length > 60) HIST.shift(); HPOS = HIST.length - 1; histBotones();
+}
+/* el audio original se carga después de abrir: se agrega a los pasos ya guardados */
+function histAudio() { HIST.forEach(f => { if (!f.aud) f.aud = copiaAud(AUD); }); }
+function histPronto() { clearTimeout(hT); hT = setTimeout(() => { if (hDedo) return histPronto(); histGuardar(); }, 350); }
+$("ed").addEventListener("pointerdown", e => { if (!e.target.closest("#undo,#redo")) { hDedo = 1; clearTimeout(hT); } }, true);
+for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, e => { if (!hDedo) return; hDedo = 0; histPronto(); }, true);
+for (const ev of ["click", "change", "input", "keyup", "wheel"]) $("ed").addEventListener(ev, e => { if (!e.target.closest("#undo,#redo")) histPronto(); }, true);
+function poner(f) {
+  const otraDur = f.DUR !== DUR;
+  ({ zoom, ox, oy, flip, rot, tx, ty, tsz, tcol, TXT, VEL, volumen, DUR } = f); AUD = copiaAud(f.aud); SEL = -1;
+  $("a").value = f.a; $("b").value = f.b; $("txt").value = TXT; $("tsz").value = tsz; rango($("tsz"));
+  $("vol").value = Math.round(volumen * 100); rango($("vol")); $("vv").textContent = $("vol").value + " %"; if (gan) gan.gain.value = volumen;
+  $("snd").checked = f.son; $("snd").onchange();
+  [...$("vel").children].forEach(x => x.classList.toggle("on", +x.dataset.v === VEL));
+  [...$("cols").children].forEach(x => x.classList.toggle("on", x.getAttribute("aria-label") === "Color " + tcol));
+  if (otraDur) montarTL(); foco = "a"; marcar(); pintarAudio(); verTramo("a"); irA("a"); dibujar();
+}
+async function saltar(n) {
+  if ($("pv").dataset.on) { corte++; for (let i = 0; i < 40 && ocupado; i++) await espera(50); }
+  if (ocupado) return; clearTimeout(hT); histGuardar();
+  const p = HPOS + n; if (p < 0 || p >= HIST.length) return;
+  HPOS = p; poner(HIST[p]); histBotones(); snd("toque");
+}
+$("undo").onclick = () => saltar(-1);
+$("redo").onclick = () => saltar(1);
+addEventListener("keydown", e => {
+  if ($("ed").hidden || !(e.ctrlKey || e.metaKey) || (e.target.matches && e.target.matches("input.inp"))) return;
+  const k = e.key.toLowerCase(); if (k !== "z" && k !== "y") return;
+  e.preventDefault(); saltar(k === "y" || e.shiftKey ? 1 : -1);
+});
 </script>
 </body></html>
