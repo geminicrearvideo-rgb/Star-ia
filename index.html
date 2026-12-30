@@ -642,9 +642,15 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   </section>
 
   <button class="act" id="admAlm" type="button" hidden><span class="tx"><b>Almacén (admin)</b><small>Elige stickers del almacén para editarlos</small></span></button>
+  <label for="f" style="display:block;cursor:pointer;margin-bottom:12px;padding:16px;border-radius:18px;color:#fff;text-align:center;background:linear-gradient(120deg,#7c1fd6,#d92a8f);box-shadow:0 8px 24px #a21caf55">
+    <b style="display:block;font-size:12px;letter-spacing:1.5px">✨ NUEVA FUNCIÓN ✨</b>
+    <b style="display:block;font-size:24px;line-height:1.2;margin:6px 0">Stickers de hasta 30 segundos</b>
+    <span style="display:block;font-size:14px">Ese chiste o esa parte de la canción ya puede entrar completa 🎶</span>
+    <span style="display:inline-block;margin-top:10px;padding:8px 18px;border-radius:99px;background:#fff;color:#7c1fd6;font-weight:800">¡Pruébalo ahora! 🚀</span>
+  </label>
   <div class="pick">
     <label class="act"><span class="ic"><svg class="i"><use href="#i-film"/></svg></span>
-      <span class="tx"><b>Video</b><small>De tu galería · hasta <span id="mx"></span> min · sticker de <span id="ms"></span> s</small></span>
+      <span class="tx"><b>Video</b><small>De tu galería · hasta <span id="mx"></span> min · sticker de hasta <span id="ms"></span> s · <b style="color:var(--warn)">NUEVO</b></small></span>
       <svg class="i go"><use href="#i-go"/></svg>
       <input type="file" id="f" accept="video/*"></label>
     <label class="act alt"><span class="ic"><svg class="i"><use href="#i-image"/></svg></span>
@@ -674,7 +680,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <div class="alm-bot"><button class="btn pri wide" id="almUsar" disabled>Editar selección</button>
     <button class="btn wide" id="almEnv" style="margin-top:8px" disabled>Enviar al grupo</button>
     <label class="mut" style="display:block;margin-top:8px">Prueba (solo admin): duración máxima del sticker
-      <select id="almLargo" class="inp" style="width:100%;margin-top:4px"><option value="10">Normal · 10 s</option><option value="30">30 s</option><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
+      <select id="almLargo" class="inp" style="width:100%;margin-top:4px"><option value="30">Normal · 30 s</option><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
     <p class="mut" id="almLargoAv" hidden style="color:var(--warn)">⚠ Prueba: se envía al grupo pero NO se guarda en el almacén. Tarda (se graba en tiempo real) y puede pesar varios MB; WhatsApp puede rechazarlo o no animarlo. Mejor desde PC.</p>
     <label class="btn wide" style="margin-top:8px">Elegir varios videos de mi galería<input type="file" id="almVids" accept="video/*" multiple hidden></label>
     <button class="btn wide" id="almSig" hidden style="margin-top:8px"></button></div>
@@ -903,11 +909,11 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "16.7";
+const VERSION = "16.8";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
-let MAX_SEG = 10, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, LARGO = false;   // LARGO: prueba de admin con stickers de más de 10 s
+let MAX_SEG = 30, MAX_VIDEO_MIN = 5, MAX_VIDEO_MB = 200, LARGO = false;   // LARGO: prueba de admin con stickers de más de 30 s
 const MARCA = "Creado por Star IA";
 const TOPE_WEBP = 980000;
 const LOGO = "img/logo.png";
@@ -1461,6 +1467,8 @@ const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH =
 
 const PRESETS = [[512, 15, .72], [512, 15, .58], [512, 15, .45], [448, 15, .45], [384, 15, .42], [384, 12, .38], [320, 12, .36], [256, 10, .32]];
 const OBJETIVO = { alta: 900e3, media: 450e3, baja: 250e3 };
+// de más de 10 s: menos cuadros y menos detalle para que entre en 1 MB
+const PRESETS_30 = [[256, 10, .3], [256, 8, .25], [224, 8, .2], [192, 8, .18], [160, 8, .14], [128, 8, .1], [128, 6, .08]];
 
 function setPv(on) { $("pv").innerHTML = ic(on ? "stop" : "play"); }
 /* el lienzo se ajusta al espacio libre: así el editor cabe en una sola pantalla */
@@ -1482,7 +1490,7 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 function abrir(d) {
   if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado();
   DUR = d; AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
-  $("a").value = 0; $("b").value = Math.min(d, maxT()); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
+  $("a").value = 0; $("b").value = Math.min(d, 10 * VEL); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
   $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); zoom = zLleno(); herr("enc"); montarTL(); marcar(); seek(0); dibujar(); histReset(); guiaVer();
   if (MODE == "i") herr("aud"); else cargarOriginal();
 }
@@ -1914,14 +1922,14 @@ function ensamblar(frames, lado) {
 }
 
 /* ---------- elegir nivel de peso ---------- */
-async function estimar(a, b) {
-  const pos = [0.1, 0.35, 0.6, 0.85].map(p => a + (b - a) * p), suma = PRESETS.map(() => 0);
+async function estimar(a, b, lista = PRESETS) {
+  const pos = [0.1, 0.35, 0.6, 0.85].map(p => a + (b - a) * p), suma = lista.map(() => 0);
   for (const t of pos) {
     await buscar(t); if (ANIM) ANI_T = t - a;
-    const bl = await Promise.all(PRESETS.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
+    const bl = await Promise.all(lista.map(([S, , q]) => { const c = lienzo(S); pintarEn(c.getContext("2d"), S); return aBlob(c, q); }));
     bl.forEach((x, i) => { if (!x || x.type !== "image/webp") throw new Error("Este navegador no puede crear stickers. Prueba desde un celular Android o una laptop."); suma[i] += x.size; });
   }
-  return PRESETS.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" && !ANIM ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
+  return lista.map(([, fps], i) => suma[i] / pos.length * (MODE == "i" && !ANIM ? 2 : Math.max(1, (b - a) * fps / VEL)) * 1.12);
 }
 
 /* ---------- grabar: toma cuadros y (si hay) el audio ---------- */
@@ -1992,14 +2000,16 @@ $("gen").onclick = async () => {
     await espera(500);
     [a, b] = marcar(); con = $("snd").checked; obj = LARGO ? OBJETIVO.alta : (OBJETIVO[calidad] || OBJETIVO.media);
     prog(0.02);
-    const est = await estimar(a, b);
-    let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = PRESETS.length - 1;
+    const extendido = !LARGO && (b - a) / VEL > 10.5 && !(MODE == "i" && !ANIM), lista = extendido ? PRESETS_30 : PRESETS;
+    if (extendido) { obj = 850e3; toast("Sticker extendido: se graba en tiempo real, no cierres la página", "ok"); }
+    const est = await estimar(a, b, lista);
+    let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = lista.length - 1;
     if (LENTO) idx = Math.max(idx, 3);
     let res = null;
     for (let intento = 0; intento < 3; intento++) {
-      res = await grabar(a, b, PRESETS[idx], con, p => prog(0.05 + p * 0.75));
-      if (LARGO || res.webp.size <= TOPE_WEBP || idx >= PRESETS.length - 1) break;
-      idx = Math.min(PRESETS.length - 1, idx + 2);
+      res = await grabar(a, b, lista[idx], con, p => prog(0.05 + p * 0.75));
+      if (LARGO || res.webp.size <= TOPE_WEBP || idx >= lista.length - 1) break;
+      idx = Math.min(lista.length - 1, idx + 2);
       toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
     }
     if (LARGO) toast("Pesa " + (res.webp.size / 1048576).toFixed(2) + " MB (prueba)", "ok");
@@ -2318,8 +2328,8 @@ let ALMENV = null;                          // seguimiento del «Enviar al grupo
 const lp = $("lp");
 const glTxt = () => (ADMIN && LOTE.act && !LOTE.env ? "Guardar y seguir" : "Crear sticker") + (LARGO ? " · prueba " + (MAX_SEG >= 60 ? MAX_SEG / 60 + " min" : MAX_SEG + " s") : "");
 function aplicarLargo(sg) {
-  LARGO = ADMIN && sg > 10; MAX_SEG = LARGO ? sg : 10; MAX_VIDEO_MIN = LARGO ? Math.ceil(sg / 60) + 5 : 5; MAX_VIDEO_MB = LARGO ? 500 : 200;
-  $("ms").textContent = MAX_SEG; $("mx").textContent = MAX_VIDEO_MIN; $("almLargoAv").hidden = !LARGO; $("almLargo").value = LARGO ? String(sg) : "10";
+  LARGO = ADMIN && sg > 30; MAX_SEG = LARGO ? sg : 30; MAX_VIDEO_MIN = LARGO ? Math.ceil(sg / 60) + 5 : 5; MAX_VIDEO_MB = LARGO ? 500 : 200;
+  $("ms").textContent = MAX_SEG; $("mx").textContent = MAX_VIDEO_MIN; $("almLargoAv").hidden = !LARGO; $("almLargo").value = LARGO ? String(sg) : "30";
   if (!ocupado && !JOB) $("gl").textContent = glTxt();
   if (!$("ed").hidden) { try { $("b").value = Math.min(DUR, maxT()); montarTL(); marcar(); } catch (e) {} }
 }
@@ -2435,6 +2445,13 @@ addEventListener("beforeunload", e => { if (LOTE.items.length || LOTE.env) { e.p
 
 pfChip();
 cargar();
+/* aviso de la función nueva: sale una sola vez, cuando la página ya cargó y no hay otra ventana */
+const novedad = setInterval(() => {
+  if (ls.get("nov30")) return clearInterval(novedad);
+  if (!EST || $("boot").classList.contains("on") || abierto("dg") || !$("ed").hidden) return;
+  clearInterval(novedad); ls.set("nov30", "1");
+  dialogo({ ico: ic("gift"), titulo: "Nueva función: hasta 30 segundos", texto: "Ahora puedes expandir tu sticker hasta 30 segundos. En el editor, arrastra el borde del recorte para alargarlo. Los de más de 10 s se ven con menos detalle y tardan más en crearse." });
+}, 1500);
 
 /* ============================== editor: encaje, mapa del video, ajuste fino y deshacer ============================== */
 function zLleno() { const w = SW(), h = SH(); return w && h ? Math.min(4, Math.max(w, h) / Math.min(w, h)) : 1; }
