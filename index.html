@@ -659,6 +659,12 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
       <input type="file" id="fi" accept="image/*"></label>
   </div>
 
+  <div id="grupos" hidden style="margin:12px 0;text-align:center">
+    <b style="display:block;margin-bottom:8px">Únete a nuestros grupos</b>
+    <a class="btn pri wide" id="gr1" target="_blank" rel="noopener">Grupo 1 (principal)</a>
+    <a class="btn wide" id="gr2" target="_blank" rel="noopener" style="margin-top:8px" hidden>Grupo 2 (respaldo)</a>
+  </div>
+
   <ol class="how">
     <li><em><svg class="i"><use href="#i-film"/></svg></em><b>1. Elige</b>video o foto</li>
     <li><em><svg class="i"><use href="#i-cut"/></svg></em><b>2. Edita</b>tramo, audio y texto</li>
@@ -807,6 +813,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     <p class="cap">Pega el código en el grupo y envíalo.</p>
     <p class="note">Mantén presionado el cuadro de mensaje y elige «Pegar».</p>
     <a class="btn pri wide" id="lgok" target="_blank" rel="noopener">Abrir el grupo</a>
+    <a class="btn wide" id="lgok2" target="_blank" rel="noopener" style="margin-top:8px" hidden>¿No abre? Usar el grupo 2</a>
   </div>
   <div id="lg-fin" hidden>
     <p class="cap">Ya estás dentro</p>
@@ -909,7 +916,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "16.8";
+const VERSION = "16.9";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -958,7 +965,7 @@ console.log("Star IA web v" + VERSION);
 if (LOGO) { const ico = document.createElement("link"); ico.rel = "icon"; ico.href = LOGO; document.head.appendChild(ico); }
 
 /* ---------- estado global ---------- */
-let T = null, UID = null, EST = null, TK = null, WA = null, GLINK = "", JOB = null, WL = null, BAN = null;
+let T = null, UID = null, EST = null, TK = null, WA = null, GLINK = "", GLINK2 = "", JOB = null, WL = null, BAN = null;
 let tok = null, tokExp = 0;
 
 /* ============================== SONIDOS ============================== */
@@ -1287,10 +1294,16 @@ async function latidoWeb() {
 }
 setInterval(latidoWeb, 30000); setTimeout(latidoWeb, 3000);
 async function leerLinkGrupo() {
-  try { const g = await fb("GET", "config/grupo"); if (typeof g === "string" && /^https?:/.test(g)) { GLINK = g; return true; } } catch (e) {}
+  try { const g = await fb("GET", "config/grupo"); if (typeof g === "string" && /^https?:/.test(g)) { [GLINK, GLINK2 = ""] = g.split(/\s+/); pintarGrupos(); return true; } } catch (e) {}
   return false;
 }
-setInterval(() => { if (!GLINK && EST) leerLinkGrupo(); }, 20000);   // el link aparece solo cuando el bot lo publica
+function pintarGrupos() {
+  $("grupos").hidden = !GLINK;
+  if (GLINK) $("gr1").href = GLINK;
+  for (const id of ["gr2", "lgok2"]) { $(id).hidden = !GLINK2; if (GLINK2) $(id).href = GLINK2; }
+}
+let linkT = 0;
+setInterval(() => { if (EST && (!GLINK || Date.now() - linkT > 600000)) { linkT = Date.now(); leerLinkGrupo(); } }, 20000);   // el link aparece solo cuando el bot lo publica
 
 /* ============================== CUENTA (login opcional + perfil) ============================== */
 var LG = { cod: "", hasta: 0, tmr: null, enviado: 0, ocupado: false, turno: 0 };
@@ -1387,6 +1400,7 @@ $("lgir").onclick = async () => {
   if (!ok) { $("lge").textContent = "No pude copiar. Mantén presionado el texto y cópialo."; return; }
   $("lgok").href = GLINK; lgVista("aviso"); toast("Texto copiado");
 };
+$("lgok2").onclick = () => { LG.enviado = Date.now(); lgVista("pasos"); lgEstado(); };
 $("lgok").onclick = () => { LG.enviado = Date.now(); lgVista("pasos"); lgEstado(); };
 $("lgcp").onclick = async () => { toast(await copiar($("lgcod").value) ? "Texto copiado" : "Mantén presionado el texto para copiarlo"); };
 /* ---- mi cuenta ---- */
