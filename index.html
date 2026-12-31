@@ -593,6 +593,18 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 .res .acc .usar{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
 .res.esq{aspect-ratio:3/5;animation:esq 1s ease-in-out infinite alternate}@keyframes esq{to{opacity:.35}}
 .comp{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:16px;text-align:center;border-radius:20px;background:var(--card);border:1.5px solid var(--hot)}.comp small{color:var(--mut)}
+#src.busca .hoja{height:92%}#src.busca .pasos,#src.busca .ttk>b,#src.busca .ttk>small{display:none}
+#src.busca .ttk{background:none;border:0;padding:0;margin:12px 0}
+#src.busca #ttq{border-radius:24px;padding:14px 18px;border:2px solid var(--hot)}#src.busca #ttb{border-radius:24px;min-width:64px}
+.filb{align-self:flex-start;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-size:13px;font-weight:700}
+.filp{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.filp>small{color:var(--mut);font-weight:700}
+.filp .chips{flex-wrap:wrap}.filb[hidden],.filp[hidden]{display:none}
+#ttv{position:fixed;inset:0;z-index:5;max-width:520px;margin:0 auto;border:0;border-radius:0;background:var(--bg);padding:12px 14px calc(14px + var(--sb))}
+#ttv>*{flex:none}#ttv>#ttp{flex:1;min-height:0}#ttp video,#ttp iframe{height:100%}#ttx{align-self:flex-start}
+#carga{position:fixed;inset:0;z-index:105;background:#05020ce6;display:grid;place-items:center;padding:24px}#carga[hidden]{display:none}
+#carga>div{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px;border-radius:22px;background:var(--card2);border:1.5px solid var(--hot)}
+#cargab{width:100%;height:12px;border-radius:8px;background:var(--track);overflow:hidden}#cargab i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--hot));transition:width .2s}
+#cargab.sinfin i{width:40%;animation:sinfin 1s ease-in-out infinite alternate}@keyframes sinfin{to{transform:translateX(150%)}}
 </style>
 </head><body>
 
@@ -719,11 +731,17 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <section class="ttk" id="ttk">
     <b>🎵 Videos cortos</b>
     <small>Pega un link o escribe lo que buscas</small>
-    <div id="fil" class="chips" hidden><button type="button" data-s="tt" class="on">TikTok</button><button type="button" data-s="yt">YouTube Shorts</button><button type="button" data-s="ig">Reels</button><button type="button" data-s="fb">Facebook</button><button type="button" data-s="all">Todas</button></div>
-    <div id="dur" class="chips" hidden><button type="button" data-d="60" class="on">Cortos (60 s)</button><button type="button" data-d="30">Hasta 30 s</button><button type="button" data-d="15">Hasta 15 s</button></div>
     <form id="ttf"><input class="inp" id="ttq" type="text" maxlength="300" autocomplete="off" placeholder="Link o palabras…" aria-label="Link o búsqueda de TikTok"><button class="btn pri" id="ttb">Ir</button></form>
+    <button type="button" id="filb" class="filb" aria-expanded="false" hidden></button>
+    <div id="filp" class="filp" hidden>
+      <small>Dónde buscar</small>
+      <div id="fil" class="chips"><button type="button" data-s="all" class="on">Todo</button><button type="button" data-s="tt">TikTok</button><button type="button" data-s="yt">YouTube Shorts</button><button type="button" data-s="ig">Reels</button><button type="button" data-s="fb">Facebook</button></div>
+      <small>Duración</small>
+      <div id="dur" class="chips"><button type="button" data-d="60" class="on">Hasta 60 s</button><button type="button" data-d="30">Hasta 30 s</button><button type="button" data-d="15">Hasta 15 s</button></div>
+    </div>
+    <div id="sug" class="chips" hidden><button type="button">memes graciosos</button><button type="button">gatos</button><button type="button">frases chistosas</button><button type="button">Auronplay memes</button></div>
     <p id="tte" role="status"></p>
-    <div id="ttv" hidden><div id="ttp"></div><div id="ttn"></div><div id="ttm"></div><button type="button" class="btn pri wide" id="ttu">Usar este video</button><p id="ytn" hidden>Este video es solo para ver. Para hacer sticker usa uno de TikTok o súbelo desde tu galería.</p><div class="duo"><button type="button" class="btn" id="ttc">Copiar link</button><a class="btn" id="yta" target="_blank" rel="noopener">Abrir original</a></div></div>
+    <div id="ttv" hidden role="dialog" aria-label="Ver video"><button type="button" class="btn sm" id="ttx">← Volver a los resultados</button><div id="ttp"></div><div id="ttn"></div><div id="ttm"></div><button type="button" class="btn pri wide" id="ttu">Usar este video</button><p id="ytn" hidden>Este video es solo para ver. Para hacer sticker usa uno de TikTok o súbelo desde tu galería.</p><div class="duo"><button type="button" class="btn" id="ttc">Copiar link</button><a class="btn" id="yta" target="_blank" rel="noopener">Abrir original</a></div></div>
     <div id="ttr"></div>
     <button type="button" class="btn wide" id="ttmas" hidden>Ver más videos</button>
   </section>
@@ -830,6 +848,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
       <div class="rowt"><label class="sw"><input type="checkbox" id="snd" checked><i></i></label>
         <svg class="i ico" id="vi"><use href="#i-vol"/></svg>
         <input type="range" id="vol" min="0" max="200" step="5" value="100"><span class="val" id="vv">100 %</span></div>
+      <button type="button" class="btn" id="ultra" aria-pressed="false">💥 Ultra volumen (broma)</button>
       <div class="btns">
         <label class="btn" style="flex:2"><svg class="i"><use href="#i-note"/></svg><span id="anm">Cambiar audio</span><input type="file" id="fa" accept="audio/*,video/*" hidden></label>
         <button class="btn" id="acut"><svg class="i"><use href="#i-cut"/></svg>Cortar</button>
@@ -981,6 +1000,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <div class="spin"></div>
 </div>
 
+<div id="carga" hidden role="alertdialog" aria-label="Cargando video"><div><b id="cargat"></b><div id="cargab"><i></i></div><span id="cargap"></span><button type="button" class="btn sm" id="cargax">Cancelar</button></div></div>
 <div id="jb" hidden></div>
 <div id="lp" hidden>
   <button class="lx" id="lpX" type="button" aria-label="Cerrar" hidden>✕</button>
@@ -993,7 +1013,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "18.3";
+const VERSION = "18.4";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1580,7 +1600,7 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 /* ---------- abrir video o imagen ---------- */
 function abrir(d) {
   if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado();
-  DUR = d; AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
+  DUR = d; ULTRA = false; ultraAplicar(); AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
   $("a").value = 0; $("b").value = Math.min(d, MAX_SEG * VEL); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
   $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); zoom = zLleno(); herr("enc"); montarTL(); marcar(); seek(0); dibujar(); histReset(); guiaVer();
   if (MODE == "i") herr("aud"); else { cargarOriginal(); finTT(d); }
@@ -1909,14 +1929,24 @@ cv.addEventListener("keydown", e => {
   sucio = true; e.preventDefault();
 });
 
+/* ultra volumen: amplifica 12 veces y recorta los picos (suena saturado a propósito) */
+let ULTRA = false, sal = null;
+const CURVA = Float32Array.from({ length: 2049 }, (_, i) => Math.max(-0.95, Math.min(0.95, (i / 1024 - 1) * 12)));
+function ultraAplicar() {
+  if (sal) sal.curve = ULTRA ? CURVA : null;
+  const b = $("ultra"); b.classList.toggle("bad", ULTRA); b.setAttribute("aria-pressed", ULTRA); b.textContent = ULTRA ? "💥 Ultra volumen ACTIVADO · suena saturado" : "💥 Ultra volumen (broma)";
+}
+$("ultra").onclick = () => { ULTRA = !ULTRA; ultraAplicar(); if (ULTRA) toast("⚠️ Se va a saturar y sonará MUY fuerte. Baja el volumen antes de probarlo.", "ok"); histPronto(); };
+
 /* audio: el video suena solo por el "grafo" (no por el altavoz) salvo en la vista previa */
 function audioListo() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     nodo = ac.createMediaElementSource(vid);
-    gv = ac.createGain(); gan = ac.createGain(); gan.gain.value = volumen; nodo.connect(gv); gv.connect(gan);   // gv = sonido original del video
-    dest = ac.createMediaStreamDestination(); gan.connect(dest);
-    analiza = ac.createAnalyser(); analiza.fftSize = 2048; gan.connect(analiza);
+    gv = ac.createGain(); gan = ac.createGain(); gan.gain.value = volumen; nodo.connect(gv); gv.connect(gan);
+    sal = ac.createWaveShaper(); gan.connect(sal); ultraAplicar();   // sal: salida final (con o sin saturación)   // gv = sonido original del video
+    dest = ac.createMediaStreamDestination(); sal.connect(dest);
+    analiza = ac.createAnalyser(); analiza.fftSize = 2048; sal.connect(analiza);
   }
   return ac.resume();
 }
@@ -1972,11 +2002,11 @@ $("pv").onclick = async () => {
   if (MODE == "i" && !ANIM && !hayNuevo()) return toast("Primero elige un sonido en Audio", "err");
   ocupado = true; const yo = ++corte, [a, b] = marcar(); setPv(true); $("pv").dataset.on = "1";
     try {
-    await audioListo(); if ($("snd").checked) gan.connect(ac.destination);
+    await audioListo(); if ($("snd").checked) sal.connect(ac.destination);
     await correr(a, b, yo, t => { dibujar(); ponerCursor(t); });
   } catch (e) {
   } finally {
-    try { gan.disconnect(ac.destination); } catch (e) {} ponerCursor(CUR);
+    try { sal.disconnect(ac.destination); } catch (e) {} ponerCursor(CUR);
     delete $("pv").dataset.on; setPv(false);
     if (!creando) { ocupado = false; seek(a); }
   }
@@ -2283,7 +2313,7 @@ async function ttWM(ruta, params) {
     return r.data;
   } finally { clearTimeout(t); }
 }
-let SRC = "tt", DMAX = 60, BUSQ = { q: "", pag: 0, cursor: 0, v: [], n: 0 };
+let SRC = "all", DMAX = 60, BUSQ = { q: "", pag: 0, cursor: 0, v: [], n: 0 };
 const REDES = {
   tt: { nom: "TikTok", palabras: "tiktok", site: "site:tiktok.com", re: /tiktok\.com\/@[\w.\-]+\/video\/(\d+)/, ver: it => "https://www.tiktok.com/player/v1/" + it.id },
   yt: { nom: "Shorts", palabras: "youtube shorts", site: "site:youtube.com/shorts", re: /youtube\.com\/shorts\/([\w\-]{11})/, ver: it => "https://www.youtube.com/embed/" + it.id + "?playsinline=1" },
@@ -2326,7 +2356,8 @@ async function ttPagina(q, pag) {
     return ttSerper(q, "tt", pag);
   }
   if (SRC === "all") {
-    const partes = await Promise.allSettled([ttWMBuscar(q, 0).then(r => r.v), ...(CLAVE_BUSQ ? ["yt", "ig", "fb"].map(k => ttSerper(q, k, pag)) : [])]);
+    const tik = pag && !BUSQ.cursor ? Promise.resolve([]) : ttWMBuscar(q, pag ? BUSQ.cursor : 0).then(r => { BUSQ.cursor = r.cursor; return r.v; });
+    const partes = await Promise.allSettled([tik, ...(CLAVE_BUSQ ? ["yt", "ig", "fb"].map(k => ttSerper(q, k, pag)) : [])]);
     const listas = partes.map(p => p.value || []), v = [];
     if (partes.every(p => p.status === "rejected")) throw partes[partes.length - 1].reason;
     for (let i = 0; listas.some(l => i < l.length); i++) listas.forEach(l => l[i] && v.push(l[i]));   // intercaladas
@@ -2336,15 +2367,14 @@ async function ttPagina(q, pag) {
   return ttSerper(q, SRC, pag);
 }
 const cabe = it => it.dur ? it.dur <= DMAX : DMAX === 60;    // sin duración conocida: solo en «Cortos»
-function ttVer(it, auto) {
+function ttVer(it) {
   TT_SEL = it; const tt = it.src === "tt"; $("ttv").hidden = false; $("ttp").textContent = "";
   const el = document.createElement(it.play ? "video" : "iframe");
-  if (it.play) { el.controls = true; el.playsInline = true; el.preload = "metadata"; el.autoplay = !auto; if (it.img) el.poster = it.img; el.src = it.play; }
+  if (it.play) { el.controls = true; el.playsInline = true; el.preload = "metadata"; el.autoplay = true; if (it.img) el.poster = it.img; el.src = it.play; }
   else { el.src = REDES[it.src].ver(it); el.allow = "autoplay; fullscreen; encrypted-media"; el.title = it.titulo; }
   $("ttp").append(el); $("ttn").textContent = it.titulo; $("ttm").textContent = REDES[it.src].nom + (it.dur ? " · " + it.dur + " s" : "");
   $("ttu").hidden = !tt; $("ytn").hidden = tt; $("yta").href = it.link;
   [...$("ttr").children].forEach(x => x.classList.toggle("sel", x.dataset.k === it.src + it.id));
-  if (!auto) $("ttv").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function ttTarjeta(it) {
   const c = document.createElement("div"), m = document.createElement("button"), p = document.createElement("p"), acc = document.createElement("div");
@@ -2364,12 +2394,16 @@ function ttPintar() {
   const v = BUSQ.v.filter(cabe);
   $("ttr").textContent = ""; v.forEach(it => $("ttr").append(ttTarjeta(it)));
   if (!v.length) { TT_SEL = null; $("ttv").hidden = true; $("ttp").textContent = ""; return ttDecir("No encontré videos así de cortos. Cambia el filtro o las palabras."); }
-  if (!TT_SEL || !v.includes(TT_SEL)) ttVer(v[0], true); else $("ttr").querySelectorAll(".res").forEach(x => x.classList.toggle("sel", x.dataset.k === TT_SEL.src + TT_SEL.id));
   ttDecir(v.length + (v.length === 1 ? " video" : " videos") + (SRC === "all" && !CLAVE_BUSQ ? " (solo TikTok: faltan las otras redes)" : ""));
 }
+function ttCerrarVisor() { $("ttv").hidden = true; $("ttp").textContent = ""; }
+$("ttx").onclick = ttCerrarVisor;
+function filTexto() { const t = id => document.querySelector("#" + id + " .on").textContent; $("filb").textContent = "⚙️ Filtros · " + t("fil") + " · " + t("dur") + ($("filp").hidden ? "  ▾" : "  ▴"); }
+$("filb").onclick = () => { $("filp").hidden = !$("filp").hidden; $("filb").setAttribute("aria-expanded", !$("filp").hidden); filTexto(); };
+document.querySelectorAll("#sug button").forEach(b => b.onclick = () => { $("ttq").value = b.textContent; $("ttf").requestSubmit(); });
 function ttLimpiar() { BUSQ.n++; BUSQ.v = []; TT_SEL = null; $("ttr").textContent = ""; $("ttv").hidden = true; $("ttp").textContent = ""; $("ttmas").hidden = true; ttDecir(""); $("ttb").disabled = false; $("ttmas").disabled = false; }
 async function ttBuscar(q, mas) {
-  if (!mas) { ttLimpiar(); BUSQ.q = q; BUSQ.pag = 0; BUSQ.cursor = 0; for (let i = 0; i < 4; i++) { const e = document.createElement("div"); e.className = "res esq"; $("ttr").append(e); } }
+  if (!mas) { ttLimpiar(); $("sug").hidden = true; $("filp").hidden = true; filTexto(); BUSQ.q = q; BUSQ.pag = 0; BUSQ.cursor = 0; for (let i = 0; i < 4; i++) { const e = document.createElement("div"); e.className = "res esq"; $("ttr").append(e); } }
   const n = BUSQ.n, pag = mas ? BUSQ.pag + 1 : 0;
   $("ttb").disabled = $("ttmas").disabled = true; ttDecir("Buscando…");
   try {
@@ -2385,24 +2419,43 @@ async function ttBuscar(q, mas) {
 }
 $("ttmas").onclick = () => ttBuscar(BUSQ.q, true);
 /* baja el video y lo mete al editor igual que si viniera de la galería */
+function cargaVer(t, pct) {
+  $("carga").hidden = false; $("cargat").textContent = t;
+  $("cargab").classList.toggle("sinfin", pct == null); $("cargab").firstElementChild.style.width = pct == null ? "" : pct + "%";
+  $("cargap").textContent = pct == null ? "Espera un momento…" : pct + " %";
+}
+let TT_CORTE = null;
+$("cargax").onclick = () => TT_CORTE && TT_CORTE.abort();
 async function ttUsar(link) {
   if (BAN) return toast("Tu cuenta está suspendida", "err");
-  if (TT_OCUP) return; TT_OCUP = true; $("ttu").disabled = true; ttDecir("Descargando el video…");
+  if (TT_OCUP) return; TT_OCUP = true; $("ttu").disabled = true; ttDecir("");
+  const corta = TT_CORTE = new AbortController(), limite = setTimeout(() => corta.abort("tiempo"), 90000);
   try {
+    cargaVer("Preparando el video…", null);
     const d = await ttWM("/api/", { url: link });
+    if (corta.signal.aborted) throw new Error("CORTADO");
     if (d.images && d.images.length) throw new Error("FOTOS");
-    const r = await fetch(ttAbs(d.play)); if (!r.ok) throw new Error("HTTP " + r.status);
-    const archivo = new File([await r.blob()], "tiktok.mp4", { type: "video/mp4" });
+    const r = await fetch(ttAbs(d.play), { signal: corta.signal }); if (!r.ok) throw new Error("HTTP " + r.status);
+    const total = +r.headers.get("content-length") || 0, trozos = [];
+    let van = 0; const lector = r.body.getReader();
+    for (;;) {
+      const { done, value } = await lector.read(); if (done) break;
+      trozos.push(value); van += value.length;
+      cargaVer("Descargando el video…", total ? Math.min(100, Math.round(van / total * 100)) : null);
+    }
+    const archivo = new File(trozos, "tiktok.mp4", { type: "video/mp4" });
     const p = $("ttp").querySelector("video"); if (p) p.pause();
     ttDecir("");
     dialogo({ k: "", ico: ic("shield"), titulo: "Antes de crear tu sticker",
       texto: "Tu sticker se publica en un grupo público. Tu cuenta está siendo monitoreada: si envías contenido +18, explícito o gore, puedes recibir una suspensión temporal o permanente.",
       botones: [{ t: "Entendido", pri: 1, fn: () => $("f").onchange({ target: { files: [archivo], value: "" } }) }] });
   } catch (e) {
+    if (corta.signal.aborted && corta.signal.reason !== "tiempo") return;
+    ttCerrarVisor();
     ttDecir(e.message === "FOTOS" ? "Ese link es de fotos. Usa uno de video."
       : "No pude descargarlo. Guárdalo desde TikTok y súbelo con el botón «Video».");
     if (e.message !== "FOTOS") { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.textContent = "Reintentar"; b.onclick = () => ttUsar(link); $("tte").append(" ", b); }
-  } finally { TT_OCUP = false; $("ttu").disabled = false; }
+  } finally { clearTimeout(limite); $("carga").hidden = true; TT_OCUP = false; $("ttu").disabled = false; }
 }
 $("ttf").onsubmit = e => {
   e.preventDefault();
@@ -2790,7 +2843,7 @@ $("tlw").addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.de
 let HIST = [], HPOS = 0, hT = null, hDedo = 0, bufN = 0;
 const bufId = new WeakMap();
 const copiaAud = x => x ? { ...x, clips: x.clips.map(c => ({ ...c })) } : null;
-function foto() { return { a: +$("a").value, b: +$("b").value, zoom, ox, oy, flip, rot, tx, ty, tsz, tcol, TXT, VEL, volumen, son: $("snd").checked, DUR, aud: copiaAud(AUD) }; }
+function foto() { return { ultra: ULTRA, a: +$("a").value, b: +$("b").value, zoom, ox, oy, flip, rot, tx, ty, tsz, tcol, TXT, VEL, volumen, son: $("snd").checked, DUR, aud: copiaAud(AUD) }; }
 function firma(f) {
   const red = (k, v) => typeof v === "number" ? Math.round(v * 1000) / 1000 : v;
   let au = null; if (f.aud) { if (!bufId.has(f.aud.buf)) bufId.set(f.aud.buf, ++bufN); au = { ...f.aud, buf: bufId.get(f.aud.buf) }; }
@@ -2811,7 +2864,7 @@ for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, e => { if 
 for (const ev of ["click", "change", "input", "keyup", "wheel"]) $("ed").addEventListener(ev, e => { if (!e.target.closest("#undo,#redo")) histPronto(); }, true);
 function poner(f) {
   const otraDur = f.DUR !== DUR;
-  ({ zoom, ox, oy, flip, rot, tx, ty, tsz, tcol, TXT, VEL, volumen, DUR } = f); AUD = copiaAud(f.aud); SEL = -1;
+  ({ zoom, ox, oy, flip, rot, tx, ty, tsz, tcol, TXT, VEL, volumen, DUR } = f); AUD = copiaAud(f.aud); SEL = -1; ULTRA = f.ultra; ultraAplicar();
   $("a").value = f.a; $("b").value = f.b; $("txt").value = TXT; $("tsz").value = tsz; rango($("tsz"));
   $("vol").value = Math.round(volumen * 100); rango($("vol")); $("vv").textContent = $("vol").value + " %"; if (gan) gan.gain.value = volumen;
   $("snd").checked = f.son; $("snd").onchange();
@@ -2840,9 +2893,9 @@ function srcAbrir(n) {
   TAB = n; $("src").hidden = false;
   document.querySelectorAll(".tabs button").forEach((b, i) => b.classList.toggle("on", i === n));
   document.querySelector("#src .pick").style.display = n ? "none" : "";
-  $("ttk").style.display = n ? "" : "none"; $("abre").hidden = n !== 1; $("fil").hidden = $("dur").hidden = n !== 2; $("ttq").value = ""; if (n === 1) SRC = "tt"; else document.querySelector("#fil button.on").click();
+  $("ttk").style.display = n ? "" : "none"; $("abre").hidden = n !== 1; $("filb").hidden = $("sug").hidden = n !== 2; $("filp").hidden = true; $("src").classList.toggle("busca", n === 2); $("ttq").value = ""; if (n === 1) SRC = "tt"; else document.querySelector("#fil button.on").click();
   $("ttq").value = ""; $("ttq").placeholder = n === 1 ? "Pega aquí tu link para editarlo" : "¿Qué video buscas?";
-  ttLimpiar();
+  ttLimpiar(); filTexto();
 }
 const srcCerrar = () => { ttLimpiar(); $("src").hidden = true; };
 $("crear").onclick = () => srcAbrir(TAB);
@@ -2892,12 +2945,12 @@ if (location.search === "?ofuscar") { const k = prompt("Pega tu clave de Serper"
 function claveBusq() { return [...atob(CLAVE_BUSQ)].reverse().join(""); }
 document.querySelectorAll("#fil button").forEach(b => b.onclick = () => {
   SRC = b.dataset.s; document.querySelectorAll("#fil button").forEach(x => x.classList.toggle("on", x === b));
-  ttLimpiar();
+  ttLimpiar(); filTexto();
   const q = $("ttq").value.trim(); if (q.length >= 3 && !TT_LINK.test(q)) ttBuscar(q.slice(0, 80));
 });
 document.querySelectorAll("#dur button").forEach(b => b.onclick = () => {
   DMAX = +b.dataset.d; document.querySelectorAll("#dur button").forEach(x => x.classList.toggle("on", x === b));
-  if (BUSQ.v.length) ttPintar();
+  filTexto(); if (BUSQ.v.length) ttPintar();
 });
 
 /* ===== Compartir: la persona elige a quién se lo envía; nada se manda solo ===== */
