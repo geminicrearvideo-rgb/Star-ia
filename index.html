@@ -105,6 +105,14 @@ body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webki
 .nov-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .nov-t em{font-size:11px;font-style:normal;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .nov-t b{font-size:17px;line-height:1.25}.nov-t small{font-size:13px}
+.ttk{display:flex;flex-direction:column;gap:8px;margin:14px 0;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.ttk form{display:flex;gap:8px}.ttk form .inp{flex:1;min-width:0}.ttk p{margin:0;font-size:13px}.ttk p:empty{display:none}
+#ttv{display:flex;flex-direction:column;gap:8px}#ttv[hidden]{display:none}
+#ttp video,#ttp iframe{display:block;width:100%;height:420px;border:0;border-radius:14px;background:#000}
+#ttr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ttr:empty{display:none}
+#ttr button{padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;color:#fff;font:inherit;font-size:11px;cursor:pointer}
+#ttr img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover}#ttr span{display:block;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttr button.sin{aspect-ratio:9/14}
 .alm-c.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .alm-c .ck{position:absolute;top:6px;right:8px;font:800 13px system-ui;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
 .alm-c{position:relative}
@@ -547,6 +555,23 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 .ovw i.l{right:100%}.ovw i.r{left:100%}
 .clip{touch-action:pan-x}.clip.sel{touch-action:none}
 @media (max-height:720px){.pn{height:88px}.tools button{padding:3px 4px}.tools{padding-top:4px}.sbar button{height:34px}.ov{height:34px}}
+
+#crear{display:flex;align-items:center;gap:14px;margin-top:16px;min-height:68px;padding:10px 18px 10px 12px;border:0;border-radius:22px;font-size:19px;font-weight:800;text-align:left;color:#fff;background:linear-gradient(120deg,#5b2bd9,#8b3dff 55%,#c04bf2);box-shadow:inset 0 1px 0 #ffffff40,0 8px 22px #6a2be055}
+#crear .cic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#ffffff26}#crear .cic+span{flex:1}#crear:active{transform:scale(.98)}
+#lang{display:block;margin:0 0 10px auto;padding:8px 12px;border-radius:12px;background:var(--card);color:var(--txt);border:1px solid var(--line)}
+#src{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:flex-end;justify-content:center}#src[hidden],#fin[hidden],#abre[hidden]{display:none}
+.hoja{width:100%;max-width:520px;max-height:92%;overflow:auto;background:var(--bg);color:var(--txt);border-radius:24px 24px 0 0;border:1px solid var(--line);padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.cab,#fin{display:flex;justify-content:space-between;align-items:center;gap:8px}.pasos{font-size:12px;color:var(--mut);display:flex;gap:12px}.pasos b{color:var(--hot)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tabs button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-weight:700}.tabs button.on{background:var(--acc2);color:#fff}
+#abre{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#fin .btn{min-height:32px}#fin{padding:2px 14px;font-size:14px;color:#ece6ff}
+
+#crear{position:relative;overflow:hidden;min-height:76px;font-size:21px;color:#2a1400;text-shadow:0 1px 0 #fff7;background:linear-gradient(180deg,#ffe780,#ffc21f 45%,#ff9500);box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #d96e00,0 7px 0 #a84f00,0 16px 26px #ff950055;margin:18px 0 10px}
+#crear .cic{background:#2a1400;color:#ffd84a}
+#crear:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff9,0 2px 0 #a84f00,0 6px 12px #ff950044}
+#crear::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(90deg,#fff0,#fffb,#fff0);transform:skewX(-20deg);animation:brillo 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes brillo{0%,55%{left:-90px}90%,100%{left:120%}}
+@media(prefers-reduced-motion:reduce){#crear::after{display:none}}
 </style>
 </head><body>
 
@@ -613,6 +638,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <!-- ===== Inicio ===== -->
 <main id="home">
+  <select id="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option></select>
   <a class="tik" id="tik" target="_blank" rel="noopener">
     <span class="tk-ico"><img src="img/tiktok.png" alt="" onerror="this.parentNode.classList.add('sin')"><svg class="i"><use href="#i-note"/></svg></span>
     <span class="tk-tx"><small>Sígueme en TikTok</small><b>@starking_hxp</b></span>
@@ -650,8 +676,14 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <button class="act" id="admAlm" type="button" hidden><span class="tx"><b>Almacén (admin)</b><small>Elige stickers del almacén para editarlos</small></span></button>
   <button type="button" class="nov" id="nov">
     <span class="nov-n" aria-hidden="true"><b>30</b><small>seg</small></span>
-    <span class="nov-t"><em>✨ Nueva función</em><b>Stickers de hasta 30 segundos</b><small>Toca aquí y pruébalo 🚀</small></span>
+    <span class="nov-t"><em>Nueva función</em><b>Stickers de hasta 30 segundos</b><small>Toca aquí y pruébalo</small></span>
   </button>
+  <button type="button" class="btn pri wide" id="crear"><span class="cic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4v-7zM14 3v4a3 3 0 0 0 3 3h4"/><path d="M9.5 10.5l5 3-5 3z" fill="currentColor"/></svg></span><span>Crear sticker</span><svg class="i cgo"><use href="#i-go"/></svg></button>
+  <div id="src" hidden role="dialog" aria-modal="true" aria-label="Elegir video"><div class="hoja">
+  <div class="cab"><b>¿De dónde sacas tu video?</b><button type="button" class="btn sm" id="srcx">Cerrar</button></div>
+  <p class="pasos"><b>1. Elegir</b> <span>2. Editar</span> <span>3. Enviar</span></p>
+  <div class="tabs"><button type="button">Mi equipo</button><button type="button">Pegar link</button><button type="button">Buscar</button></div>
+  <div id="abre" hidden><a class="btn" id="att" target="_blank" rel="noopener">Abrir TikTok</a><a class="btn" id="atl">Abrir TikTok Lite</a></div>
   <div class="pick">
     <label class="act"><span class="ic"><svg class="i"><use href="#i-film"/></svg></span>
       <span class="tx"><b>Video</b><small>De tu galería · hasta <span id="mx"></span> min · sticker de hasta <span id="ms"></span> s · <b style="color:var(--warn)">NUEVO</b></small></span>
@@ -662,6 +694,16 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
       <svg class="i go"><use href="#i-go"/></svg>
       <input type="file" id="fi" accept="image/*"></label>
   </div>
+
+  <section class="ttk" id="ttk">
+    <b>🎵 Desde TikTok</b>
+    <small>Pega un link o escribe lo que buscas</small>
+    <form id="ttf"><input class="inp" id="ttq" type="text" maxlength="300" autocomplete="off" placeholder="Link o palabras…" aria-label="Link o búsqueda de TikTok"><button class="btn pri" id="ttb">Ir</button></form>
+    <p id="tte" role="status"></p>
+    <div id="ttv" hidden><div id="ttp"></div><button type="button" class="btn pri wide" id="ttu">Usar este video</button><button type="button" class="btn wide" id="ttc">Copiar link</button></div>
+    <div id="ttr"></div>
+  </section>
+  </div></div>
 
   <div id="grupos" hidden style="margin:12px 0;text-align:center">
     <b style="display:block;margin-bottom:8px">Únete a nuestros grupos</b>
@@ -704,6 +746,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     <button class="tkmini" id="tkmini" aria-label="Mis tickets"><svg class="i"><use href="#i-ticket"/></svg> …</button>
     <button class="btn pri" id="gen"><svg class="i"><use href="#i-magic"/></svg><span id="gl">Crear sticker</span></button>
   </div>
+  <div id="fin" hidden><label><input type="checkbox" id="finc" checked> <span>Quitar final de TikTok</span></label><button type="button" class="btn sm" id="otro">Otro video</button></div>
   <div class="stage" id="stg"><canvas id="cv" width="512" height="512" tabindex="0" aria-label="Encuadre: arrastra para mover, pellizca o usa + y - para acercar"></canvas><div class="zb" id="zb" aria-live="polite"></div>
     <div class="guia" id="guia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><b>Arrastra para mover el video</b><span>Pellizca con dos dedos para hacer zoom</span></div>
   </div>
@@ -920,7 +963,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "16.9";
+const VERSION = "17.1";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1508,11 +1551,11 @@ $("tools").onclick = e => { const b = e.target.closest("button"); if (b) { snd("
 function abrir(d) {
   if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado();
   DUR = d; AUD = null; ORIG = null; SEL = -1; CUR = 0; sucio = false; ULTW = 0; audioIdx++;
-  $("a").value = 0; $("b").value = Math.min(d, 10 * VEL); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
+  $("a").value = 0; $("b").value = Math.min(d, MAX_SEG * VEL); foco = "a"; zoom = 1; ox = oy = 0; flip = false; rot = 0;
   $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); zoom = zLleno(); herr("enc"); montarTL(); marcar(); seek(0); dibujar(); histReset(); guiaVer();
-  if (MODE == "i") herr("aud"); else cargarOriginal();
+  if (MODE == "i") herr("aud"); else { cargarOriginal(); finTT(d); }
 }
-function cerrarEditor() { if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado(); $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
+function cerrarEditor() { corte++; if (!creando) ocupado = false; $("fin").hidden = true; if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado(); $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
 $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
@@ -1535,7 +1578,8 @@ $("fi").onchange = e => {
   im.src = URL.createObjectURL(f);
 };
 $("atras").onclick = () => {
-  if (ocupado) return;
+  if (creando) return;
+  if (ocupado) { corte++; ocupado = false; delete $("pv").dataset.on; setPv(false); }
   if (!sucio) return cerrarEditor();
   dialogo({ ico: ic("warn"), titulo: "¿Salir del editor?", texto: "Perderás los cambios de este sticker.",
     botones: [{ t: "Seguir editando", pri: 1 }, { t: "Salir", fn: () => cerrarEditor() }] });
@@ -2139,7 +2183,16 @@ function avisoNavegador() {
 
 /* ============================== ARRANQUE ============================== */
 function bootMsg(t, p) { $("bt").textContent = t; $("bp").textContent = p; $("boot").classList.add("on"); }
-function bootOff() { $("boot").classList.remove("on"); }
+function bootOff() { $("boot").classList.remove("on"); setTimeout(bajar, 250); }
+/* al entrar, baja una sola vez hasta «Crear sticker»; si la persona ya tocó la pantalla, no se mueve */
+let BAJO = false;
+function bajar() {
+  if (BAJO || $("home").hidden || !$("ed").hidden || $("boot").classList.contains("on")) return;
+  BAJO = true;
+  $("crear").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+try { history.scrollRestoration = "manual"; } catch (e) {}
+["touchstart", "wheel", "keydown"].forEach(ev => addEventListener(ev, () => { BAJO = true; }, { once: true, passive: true }));
 async function registrarAnonimo() {
   const cod = nuevoCodigo();
   await fb("PUT", "login/" + cod, { t: { ".sv": "timestamp" }, uid: UID });
@@ -2178,10 +2231,96 @@ async function cargar() {
     aviso(/HTTP 40[13]/.test(m) ? "Acceso rechazado por Firebase (" + m + "). Revisa las reglas de la base de datos." : "No pude conectar (" + m + ").");
   } finally { clearTimeout(vigilante); }
 }
+/* ============================== TikTok: link y buscador ============================== */
+/* 1.º TikWM desde el navegador (servicio de terceros). Respaldo de la búsqueda: el bot (Serper o Brave). */
+const TT_API = "https://www.tikwm.com";
+const TT_LINK = /https?:\/\/(?:[a-z]+\.)?tiktok\.com\/\S+/i;
+let TT_SEL = null, TT_OCUP = false;
+const ttDecir = t => { $("tte").textContent = t; };
+const ttAbs = u => !u ? "" : u[0] === "/" ? TT_API + u : u;
+async function ttWM(ruta, params) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try {
+    const r = await (await fetch(TT_API + ruta + "?" + new URLSearchParams(params), { signal: c.signal })).json();
+    if (r.code !== 0 || !r.data) throw new Error(r.msg || "sin datos");
+    return r.data;
+  } finally { clearTimeout(t); }
+}
+async function ttBuscarBot(q) {
+  const t = Date.now();
+  await fb("POST", "pedidos/" + T, { accion: "buscar", q, t: { ".sv": "timestamp" } });
+  for (let i = 0; i < 15; i++) {
+    await espera(2000);
+    const r = await fb("GET", "estado/" + T + "/busq");
+    if (r && r.q === q && r.ts > t - 120000) { if (r.error) throw new Error(r.error); return (r.items || []).map(x => ({ id: x.id, link: x.link, titulo: x.titulo })); }
+  }
+  throw new Error("El bot no respondió");
+}
+async function ttBuscar(q) {
+  try {
+    const d = await ttWM("/api/feed/search", { keywords: q, count: 9 });
+    const v = (d.videos || []).map(x => ({ id: x.video_id, link: `https://www.tiktok.com/@${(x.author || {}).unique_id || "tiktok"}/video/${x.video_id}`,
+      titulo: x.title || "Video", img: ttAbs(x.cover), play: ttAbs(x.play) })).filter(x => x.id && x.play);
+    if (v.length) return v;
+  } catch (e) {}
+  ttDecir("Probando el buscador de respaldo…");
+  if (CLAVE_BUSQ) try { const v = await ttSerper(q); if (v.length) return v; } catch (e) {}
+  return ttBuscarBot(q);
+}
+function ttVer(it) {
+  TT_SEL = it; $("ttv").hidden = false; $("ttp").textContent = "";
+  const el = document.createElement(it.play ? "video" : "iframe");
+  if (it.play) { el.controls = true; el.playsInline = true; el.autoplay = true; if (it.img) el.poster = it.img; el.src = it.play; }
+  else { el.src = "https://www.tiktok.com/player/v1/" + encodeURIComponent(it.id); el.allow = "autoplay; fullscreen"; el.title = it.titulo || "Video de TikTok"; }
+  $("ttp").append(el); $("ttv").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function ttPintar(v) {
+  $("ttr").textContent = "";
+  v.forEach(it => {
+    const b = document.createElement("button"), s = document.createElement("span");
+    b.type = "button"; s.textContent = it.titulo || "Video";
+    if (it.img) { const i = document.createElement("img"); i.src = it.img; i.alt = ""; i.loading = "lazy"; b.append(i); } else b.className = "sin";
+    b.append(s); b.onclick = () => ttVer(it); $("ttr").append(b);
+  });
+}
+/* baja el video y lo mete al editor igual que si viniera de la galería */
+async function ttUsar(link) {
+  if (BAN) return toast("Tu cuenta está suspendida", "err");
+  if (TT_OCUP) return; TT_OCUP = true; $("ttu").disabled = true; ttDecir("Descargando el video…");
+  try {
+    const d = await ttWM("/api/", { url: link });
+    if (d.images && d.images.length) throw new Error("FOTOS");
+    const r = await fetch(ttAbs(d.play)); if (!r.ok) throw new Error("HTTP " + r.status);
+    const archivo = new File([await r.blob()], "tiktok.mp4", { type: "video/mp4" });
+    const p = $("ttp").querySelector("video"); if (p) p.pause();
+    ttDecir("");
+    dialogo({ k: "", ico: ic("shield"), titulo: "Antes de crear tu sticker",
+      texto: "Tu sticker se publica en un grupo público. Tu cuenta está siendo monitoreada: si envías contenido +18, explícito o gore, puedes recibir una suspensión temporal o permanente.",
+      botones: [{ t: "Entendido", pri: 1, fn: () => $("f").onchange({ target: { files: [archivo], value: "" } }) }] });
+  } catch (e) {
+    ttDecir(e.message === "FOTOS" ? "Ese link es de fotos. Usa uno de video."
+      : "No pude descargarlo. Guárdalo desde TikTok y súbelo con el botón «Video».");
+    if (e.message !== "FOTOS") { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.textContent = "Reintentar"; b.onclick = () => ttUsar(link); $("tte").append(" ", b); }
+  } finally { TT_OCUP = false; $("ttu").disabled = false; }
+}
+$("ttf").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("ttq").value.trim(); if (!q) return;
+  const l = q.match(TT_LINK);
+  if (l) return ttUsar(l[0]);
+  if (q.length < 3) return ttDecir("Escribe al menos 3 letras.");
+  $("ttb").disabled = true; $("ttv").hidden = true; $("ttp").textContent = ""; $("ttr").textContent = ""; ttDecir("Buscando…");
+  try { const v = await ttBuscar(q.slice(0, 80)); ttPintar(v); ttDecir(v.length ? "Toca un video para verlo." : "No encontré nada. Prueba con otras palabras."); }
+  catch (err) { ttDecir("La búsqueda no está disponible ahora. Puedes pegar un link."); }
+  finally { $("ttb").disabled = false; }
+};
+$("ttu").onclick = () => TT_SEL && ttUsar(TT_SEL.link);
+$("ttc").onclick = async () => { try { await navigator.clipboard.writeText(TT_SEL.link); toast("Link copiado", "ok"); } catch (e) { ttDecir(TT_SEL.link); } };
+
 /* ===== Aviso antes de elegir video o imagen ===== */
 let REGLAS_OK = null;
 /* el anuncio usa el mismo botón «Video», con sus mismos bloqueos */
-$("nov").onclick = () => document.querySelector(".pick .act").click();
+$("nov").onclick = () => srcAbrir(0);
 document.querySelectorAll(".pick .act").forEach(lb => lb.addEventListener("click", e => {
   const inp = lb.querySelector("input[type=file]");
   if (!inp) return;
@@ -2595,5 +2734,142 @@ addEventListener("keydown", e => {
   const k = e.key.toLowerCase(); if (k !== "z" && k !== "y") return;
   e.preventDefault(); saltar(k === "y" || e.shiftKey ? 1 : -1);
 });
+
+/* ===== Elegir origen ===== */
+let TAB = 0;
+function srcAbrir(n) {
+  if (BAN) return toast("Tu cuenta está suspendida", "err");
+  TAB = n; $("src").hidden = false;
+  document.querySelectorAll(".tabs button").forEach((b, i) => b.classList.toggle("on", i === n));
+  document.querySelector("#src .pick").style.display = n ? "none" : "";
+  $("ttk").style.display = n ? "" : "none"; $("abre").hidden = n !== 1;
+  $("ttq").value = ""; $("ttq").placeholder = n === 1 ? "Pega aquí tu link para editarlo" : "¿Qué video buscas?";
+  $("ttr").textContent = ""; $("tte").textContent = ""; $("ttv").hidden = true; $("ttp").textContent = "";
+}
+const srcCerrar = () => { const v = $("ttp").querySelector("video"); if (v) v.pause(); $("src").hidden = true; };
+$("crear").onclick = () => srcAbrir(TAB);
+$("srcx").onclick = srcCerrar; $("src").onclick = e => { if (e.target.id === "src") srcCerrar(); };
+document.querySelectorAll(".tabs button").forEach((b, i) => b.onclick = () => srcAbrir(i));
+new MutationObserver(() => { if (!$("ed").hidden) srcCerrar(); }).observe($("ed"), { attributes: true, attributeFilter: ["hidden"] });
+$("att").href = "https://www.tiktok.com/";
+$("atl").href = /Android/i.test(navigator.userAgent) ? "intent://www.tiktok.com/#Intent;scheme=https;package=com.zhiliaoapp.musically.go;end" : "https://www.tiktok.com/";
+$("otro").onclick = () => { if (creando) return; dialogo({ ico: ic("warn"), titulo: "¿Elegir otro video?", texto: "Perderás los cambios de este sticker.",
+  botones: [{ t: "Seguir editando", pri: 1 }, { t: "Otro video", fn: () => { cerrarEditor(); srcAbrir(TAB); } }] }); };
+
+/* ===== Final negro de TikTok ===== */
+let FIN = null;
+function finAplicar() {
+  if (!FIN || creando) return;
+  corte++; DUR = $("finc").checked ? FIN.corte : FIN.total;
+  const a = sucio ? Math.min(+$("a").value, DUR - 1) : 0;
+  $("a").value = a; $("b").value = Math.min(DUR, a + maxT()); montarTL(); marcar();
+}
+$("finc").onchange = finAplicar;
+async function finTT(total) {
+  const src = url; FIN = null; $("fin").hidden = true; $("finc").parentNode.style.visibility = "hidden";
+  if (MODE != "v" || total < 3) return;
+  const v = document.createElement("video"), c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+  c.width = c.height = 48; v.muted = true; v.playsInline = true; v.preload = "auto";
+  const paso = (ev, fn) => new Promise((ok, mal) => { const t = setTimeout(mal, 4000); v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true }); fn(); });
+  try {
+    await paso("loadeddata", () => v.src = src);
+    let desde = total;
+    for (let t = total - .1; t > Math.max(1, total - 6); t -= .25) {
+      await paso("seeked", () => v.currentTime = t);
+      g.drawImage(v, 0, 0, 48, 48);
+      const d = g.getImageData(0, 0, 48, 48).data; let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 100) n++;
+      if (n / 2304 < .85) break;
+      desde = t;
+    }
+    if (src !== url || $("ed").hidden || total - desde < .7) return;
+    FIN = { total, corte: desde - .15 }; $("fin").hidden = false; fit(); $("finc").parentNode.style.visibility = "";
+    if ($("finc").checked) { finAplicar(); toast("Recortamos la marca de TikTok del final. Puedes desactivarlo.", "ok"); }
+  } catch (e) {} finally { v.removeAttribute("src"); v.load(); }
+}
+
+/* ===== Buscador de respaldo (clave ofuscada, no es cifrado) ===== */
+const CLAVE_BUSQ = "";   // pega aquí el texto que te da  tu-web/?ofuscar
+if (location.search === "?ofuscar") { const k = prompt("Pega tu clave de Serper"); if (k) prompt("Copia esto y ponlo en CLAVE_BUSQ", btoa([...k.trim()].reverse().join(""))); }
+async function ttSerper(q) {
+  const r = await fetch("https://google.serper.dev/search", { method: "POST", headers: { "Content-Type": "application/json", "X-API-KEY": [...atob(CLAVE_BUSQ)].reverse().join("") }, body: JSON.stringify({ q: "site:tiktok.com " + q, num: 20, hl: "es" }) });
+  if (!r.ok) throw new Error("serper");
+  const v = [];
+  for (const x of (await r.json()).organic || []) { const m = String(x.link).match(/tiktok\.com\/@[\w.\-]+\/video\/(\d+)/); if (m) v.push({ id: m[1], link: x.link, titulo: x.title || "Video" }); }
+  return v.slice(0, 9);
+}
+
+/* ===== Idiomas: texto en español -> [en, pt, fr] ===== */
+const L = {};
+`Crear sticker|Create sticker|Criar figurinha|Créer un sticker
+Avisos|Alerts|Avisos|Alertes
+Sonido|Sound|Som|Son
+Tema|Theme|Tema|Thème
+Iniciar sesión|Sign in|Entrar|Connexion
+STICKERS CON SONIDO|STICKERS WITH SOUND|FIGURINHAS COM SOM|STICKERS AVEC SON
+Stickers con sonido|Stickers with sound|Figurinhas com som|Stickers avec son
+Crear sticker|Create sticker|Criar figurinha|Créer un sticker
+¿De dónde sacas tu video?|Where is your video from?|De onde vem seu vídeo?|D’où vient ta vidéo ?
+Cerrar|Close|Fechar|Fermer
+1. Elegir|1. Choose|1. Escolher|1. Choisir
+2. Editar|2. Edit|2. Editar|2. Modifier
+3. Enviar|3. Send|3. Enviar|3. Envoyer
+Mi equipo|My device|Meu aparelho|Mon appareil
+Pegar link|Paste link|Colar link|Coller le lien
+Buscar|Search|Buscar|Chercher
+Abrir TikTok|Open TikTok|Abrir TikTok|Ouvrir TikTok
+Abrir TikTok Lite|Open TikTok Lite|Abrir TikTok Lite|Ouvrir TikTok Lite
+Pega aquí tu link para editarlo|Paste your link here to edit it|Cole seu link aqui para editar|Colle ton lien ici pour le modifier
+¿Qué video buscas?|What video are you looking for?|Que vídeo você procura?|Quelle vidéo cherches-tu ?
+Video|Video|Vídeo|Vidéo
+Imagen con sonido|Image with sound|Imagem com som|Image avec son
+Una foto y el audio que quieras|A photo and any audio|Uma foto e o áudio que quiser|Une photo et l’audio de ton choix
+De tu galería · hasta|From your gallery · up to|Da sua galeria · até|De ta galerie · jusqu’à
+min · sticker de hasta|min · sticker up to|min · figurinha de até|min · sticker jusqu’à
+🎵 Desde TikTok|🎵 From TikTok|🎵 Do TikTok|🎵 Depuis TikTok
+Pega un link o escribe lo que buscas|Paste a link or type a search|Cole um link ou digite a busca|Colle un lien ou écris ta recherche
+Ir|Go|Ir|OK
+Buscando…|Searching…|Buscando…|Recherche…
+Descargando el video…|Downloading video…|Baixando o vídeo…|Téléchargement…
+Toca un video para verlo.|Tap a video to watch it.|Toque em um vídeo para ver.|Touche une vidéo pour la voir.
+Usar este video|Use this video|Usar este vídeo|Utiliser cette vidéo
+Copiar link|Copy link|Copiar link|Copier le lien
+Reintentar|Retry|Tentar de novo|Réessayer
+Quitar final de TikTok|Remove TikTok ending|Remover final do TikTok|Retirer la fin TikTok
+Otro video|Another video|Outro vídeo|Autre vidéo
+¿Elegir otro video?|Choose another video?|Escolher outro vídeo?|Choisir une autre vidéo ?
+Seguir editando|Keep editing|Continuar editando|Continuer
+¿Salir del editor?|Leave the editor?|Sair do editor?|Quitter l’éditeur ?
+Salir|Leave|Sair|Quitter
+Perderás los cambios de este sticker.|You will lose your changes.|Você perderá as alterações.|Tes modifications seront perdues.
+Recortamos la marca de TikTok del final. Puedes desactivarlo.|We trimmed the TikTok ending. You can turn this off.|Cortamos a marca do TikTok no final. Você pode desativar.|Nous avons coupé la fin TikTok. Tu peux désactiver.
+Antes de crear tu sticker|Before creating your sticker|Antes de criar sua figurinha|Avant de créer ton sticker
+Entendido|Got it|Entendi|Compris
+Tus tickets|Your tickets|Seus tickets|Tes tickets
+Ver tickets|View tickets|Ver tickets|Voir les tickets
+Nueva función|New feature|Novidade|Nouveauté
+Stickers de hasta 30 segundos|Stickers up to 30 seconds|Figurinhas de até 30 segundos|Stickers jusqu’à 30 secondes
+Toca aquí y pruébalo|Tap here to try it|Toque aqui e teste|Touche ici pour essayer
+Cambiar audio|Change audio|Trocar áudio|Changer l’audio
+Sígueme en TikTok|Follow me on TikTok|Siga-me no TikTok|Suis-moi sur TikTok`.split("\n").forEach(l => { const [k, ...v] = l.split("|"); L[k] = v; });
+let IDI = ls.get("idioma") || (navigator.language || "es").slice(0, 2);
+if (!["es", "en", "pt", "fr"].includes(IDI)) IDI = "en";
+const ORIG_T = new WeakMap();
+function trad(o, k, actual, poner) {
+  let m = ORIG_T.get(o); if (!m) ORIG_T.set(o, m = {});
+  if (!m[k] || actual !== m[k].puesto) m[k] = { es: actual };
+  const es = m[k].es, t = es.trim(), v = L[t] && IDI !== "es" ? es.replace(t, L[t][["en", "pt", "fr"].indexOf(IDI)]) : es;
+  m[k].puesto = v; if (v !== actual) poner(v);
+}
+function traducir(n) {
+  if (n.nodeType === 3) return trad(n, "t", n.data, v => n.data = v);
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName)) return;
+  if (n.placeholder) trad(n, "p", n.placeholder, v => n.placeholder = v);
+  n.childNodes.forEach(traducir);
+}
+new MutationObserver(ms => ms.forEach(m => m.type === "childList" ? m.addedNodes.forEach(traducir) : traducir(m.target)))
+  .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder"] });
+$("lang").value = IDI; document.documentElement.lang = IDI; traducir(document.body);
+$("lang").onchange = e => { IDI = e.target.value; ls.set("idioma", IDI); document.documentElement.lang = IDI; traducir(document.body); };
 </script>
 </body></html>
