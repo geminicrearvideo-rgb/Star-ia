@@ -867,9 +867,9 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     </div>
     <div class="pp" data-t="cal" hidden>
       <div class="seg" id="q">
-        <button data-q="alta">Alta<small>~900 KB</small></button>
-        <button data-q="media" class="on">Media<small>~450 KB</small></button>
-        <button data-q="baja">Baja<small>~250 KB</small></button>
+        <button data-q="alta">Alta<small>~930 KB</small></button>
+        <button data-q="media" class="on">Media<small>~780 KB</small></button>
+        <button data-q="baja">Baja<small>~400 KB</small></button>
       </div>
     </div>
   </div>
@@ -1589,10 +1589,10 @@ let MODE = "v", IMG = null, DUR = 0, AUD = null, flip = false, rot = 0, tx = .5,
 const PAD = 18, maxT = () => MAX_SEG * VEL, minT = () => Math.min(1, DUR || 1);
 const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH = () => MODE == "v" ? vid.videoHeight : IMG ? IMG.naturalHeight : 0;
 
-const PRESETS = [[512, 15, .72], [512, 15, .58], [512, 15, .45], [448, 15, .45], [384, 15, .42], [384, 12, .38], [320, 12, .36], [256, 10, .32]];
-const OBJETIVO = { alta: 900e3, media: 450e3, baja: 250e3 };
-// de más de 10 s: menos cuadros y menos detalle para que entre en 1 MB
-const PRESETS_30 = [[256, 10, .3], [256, 8, .25], [224, 8, .2], [192, 8, .18], [160, 8, .14], [128, 8, .1], [128, 6, .08]];
+// primero baja fluidez y compresión; el tamaño (nitidez) es lo último que se sacrifica
+const PRESETS = [[512, 15, .82], [512, 15, .7], [512, 15, .58], [512, 12, .55], [512, 10, .48], [448, 10, .45], [384, 10, .4], [320, 9, .35], [256, 8, .3]];
+const OBJETIVO = { alta: 930e3, media: 780e3, baja: 400e3 };
+const PRESETS_30 = [[512, 8, .45], [448, 8, .42], [384, 8, .38], [384, 6, .36], [320, 7, .32], [320, 6, .26], [256, 6, .25], [256, 5, .2], [192, 6, .2], [128, 8, .1], [128, 5, .08]];
 
 function setPv(on) { $("pv").innerHTML = ic(on ? "stop" : "play"); }
 /* el lienzo se ajusta al espacio libre: así el editor cabe en una sola pantalla */
@@ -1883,10 +1883,12 @@ function pintarEn(c, S) {
   c.clearRect(0, 0, S, S);
   const sw = SW(), sh = SH();
   if (sw) {
-    const r = rot % 180 ? [sh, sw] : [sw, sh], k = S / Math.max(r[0], r[1]) * zoom, f = S / 512, w = sw * k, h = sh * k;
+    const r = rot % 180 ? [sh, sw] : [sw, sh], k = S / Math.max(r[0], r[1]) * zoom * (window.MJ ? MJ.zoom() : 1), f = S / 512, w = sw * k, h = sh * k;
     c.save(); c.translate(S / 2 + ox * f, S / 2 + oy * f); c.rotate(rot * Math.PI / 180); if (flip) c.scale(-1, 1);
+    c.imageSmoothingQuality = "high"; if (window.MJ) c.filter = MJ.filtro();
     c.drawImage(MODE == "v" ? vid : ANIM ? animCuadro() : IMG, -w / 2, -h / 2, w, h); c.restore();
   }
+  if (window.MJ) MJ.subs(c, S);
   if (TXT) {
     let fs = Math.floor(S / 8 * tsz); c.font = `bold ${fs}px Arial, sans-serif`;
     const w = c.measureText(TXT).width, mw = S * 0.96; if (w > mw) { fs = Math.floor(fs * mw / w); c.font = `bold ${fs}px Arial, sans-serif`; }
@@ -1999,6 +2001,7 @@ async function correr(a, b, yo, fn, alEmpezar) {
       if (t >= b || (MODE == "v" && vid.ended) || corte != yo) { clearTimeout(lim); return res(); }
       if (ANIM) ANI_T = t - a;
       if (!arrancado) arrancar(t);
+      if (window.MJ) MJ.t = t;
       fn(t); sig();
     };
     const sig = () => MODE == "v" && vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
@@ -2006,6 +2009,7 @@ async function correr(a, b, yo, fn, alEmpezar) {
   });
   if (MODE == "v") { vid.pause(); vid.playbackRate = 1; }
   srcs.forEach(x => { try { x.stop(); } catch (e) {} });
+  if (window.MJ) MJ.t = null;
 }
 
 /* vista previa (tocar cualquier cosa del editor la pausa; el botón Crear sigue activo) */
@@ -2130,7 +2134,9 @@ $("gen").onclick = async () => {
   if (!LT && !await confirmarPublico()) return;
   if ($("snd").checked && !MIME_AUDIO()) toast("Este navegador no graba audio: saldrá sin sonido", "err");
   snd("rec");
+  if (!LT && !await MJ.repetido()) return;
   MARCA_COD = codigoSticker();
+  MJ.nuevo();
   const tJob = Date.now(); jobIniciar({ tipo: "crear", t: tJob, fase: "nav" });
   if (LT) { JOB.sub = "Sticker " + (LOTE.items.length + 1) + " · se guarda para enviarlo con los demás"; jobPintar(); }
   let sigue = false;
@@ -2142,15 +2148,21 @@ $("gen").onclick = async () => {
     [a, b] = marcar(); con = $("snd").checked; obj = LARGO ? OBJETIVO.alta : (OBJETIVO[calidad] || OBJETIVO.media);
     prog(0.02);
     const extendido = !LARGO && (b - a) / VEL > 10.5 && !(MODE == "i" && !ANIM), lista = extendido ? PRESETS_30 : PRESETS;
-    if (extendido) { obj = 850e3; toast("Sticker extendido: se graba en tiempo real, no cierres la página", "ok"); }
+    if (extendido) { obj = 930e3; toast("Sticker extendido: se graba en tiempo real, no cierres la página", "ok"); }
     const est = await estimar(a, b, lista);
+    MJ.chk();
     let idx = est.findIndex(x => x <= obj); if (idx < 0) idx = lista.length - 1;
     if (LENTO) idx = Math.max(idx, 3);
     let res = null;
-    for (let intento = 0; intento < 3; intento++) {
+    for (let intento = 0, cortes = 0; intento < 5; intento++) {
+      await MJ.visible(); MJ.oculto = false;
       res = await grabar(a, b, lista[idx], con, p => prog(0.05 + p * 0.75));
+      MJ.chk();
+      if (MJ.oculto && cortes++ < 3) { intento--; toast("Saliste de la página: grabo de nuevo para que no salga cortado"); continue; }
       if (LARGO || res.webp.size <= TOPE_WEBP || idx >= lista.length - 1) break;
-      idx = Math.min(lista.length - 1, idx + 2);
+      const exceso = res.webp.size / est[idx]; let n = idx + 1;
+      while (n < lista.length - 1 && est[n] * exceso > obj) n++;
+      idx = intento >= 3 ? lista.length - 1 : n;
       toast("Quedó pesado, lo hago más liviano…"); prog(0.05);
     }
     if (LARGO) toast("Pesa " + (res.webp.size / 1048576).toFixed(2) + " MB (prueba)", "ok");
@@ -2162,15 +2174,20 @@ $("gen").onclick = async () => {
     }
     prog(0.85);
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
-    const up = await fetch(EST.slots[sl], { method: "PUT", body: empacar(res.webp, res.audio) });
+    const paquete = empacar(res.webp, res.audio);
+    const up = await MJ.reintentar(() => fetch(EST.slots[sl], { method: "PUT", body: paquete, signal: MJ.ab.signal }));
     if (!up.ok) throw new Error("SUBIDA:" + up.status);
-    await fb("POST", "pedidos/" + T, { accion: "crear", t: tJob, slot: sl, seg: Math.min(30, +((b - a) / VEL).toFixed(2)), sonido: !!res.audio, cod: MARCA_COD });
+    await MJ.guardar({ cod: MARCA_COD, t: tJob, webp: res.webp, audio: res.audio });
+    MJ.chk(); jb.querySelector(".mjx")?.remove();   // mientras se registra el pedido no se corta a medias
+    await MJ.reintentar(() => fb("PUT", "pedidos/" + T + "/c" + tJob, { accion: "crear", t: tJob, slot: sl, seg: Math.min(30, +((b - a) / VEL).toFixed(2)), sonido: !!res.audio, cod: MARCA_COD }));
+    MJ.anotar(tJob, MARCA_COD);
     prog(1); jobFase("bot"); sucio = false;
     hist("crear", { kb: Math.round(res.webp.size / 1024), son: !!res.audio });
     setTimeout(sync, 2500);
   } catch (e) {
     jobCerrar();
-    const m = String(e.message || e);
+    const m = MJ.cancel ? "cancelado" : String(e.message || e);
+    if (MJ.cancel) toast("Cancelado. Tu edición sigue aquí.", "ok");
     if (m.startsWith("SUBIDA:")) modal(false, "No se pudo subir", `El almacén rechazó la subida (código ${m.slice(7)}). Avisa al administrador.`);
     else if (m !== "cancelado") modal(false, "No se pudo crear", /^HTTP 40[13]/.test(m) ? "Firebase rechazó el pedido. Avisa al administrador (reglas)." : "Inténtalo de nuevo. (" + m + ")");
   } finally { ocupado = false; creando = false; genEstado(); $("pv").disabled = false; $("atras").disabled = false;
@@ -2217,7 +2234,7 @@ function jobFin(k, p) {
   jb.innerHTML = '<button class="jx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button><div class="jr"><span class="jc"></span><div><div class="t"></div><div class="s"></div></div></div>';
   jb.querySelector(".jc").innerHTML = ic(ok ? "check" : tarde ? "clock" : "warn");
   jb.querySelector(".t").textContent = ok ? "¡Sticker publicado!" : tarde ? "Star IA está ocupada" : "No se pudo completar";
-  jb.querySelector(".s").textContent = ok ? "Ya está en el grupo · listo en " + s + " s" : tarde ? "Tu pedido sigue en la fila" : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
+  jb.querySelector(".s").textContent = ok ? "Ya está en el grupo · listo en " + s + " s" : tarde ? "Sigue en la fila: no lo crees otra vez" : ((p && p.tx) || "Algo falló. Inténtalo otra vez.");
   jb.querySelector(".jx").onclick = ev => { ev.stopPropagation(); jb.hidden = true; jobAjustar(); };
   if (GLINK && !k.startsWith("err")) { const a = document.createElement("a"); a.className = "btn pri"; a.href = GLINK; a.target = "_blank"; a.rel = "noopener";
     a.textContent = tarde ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
@@ -3041,4 +3058,5 @@ new MutationObserver(ms => ms.forEach(m => m.type === "childList" ? m.addedNodes
 $("lang").value = IDI; document.documentElement.lang = IDI; traducir(document.body);
 $("lang").onchange = e => { IDI = e.target.value; ls.set("idioma", IDI); document.documentElement.lang = IDI; traducir(document.body); };
 </script>
+<script src="mejoras.js?v=2"></script>
 </body></html>
