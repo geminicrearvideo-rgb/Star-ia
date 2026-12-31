@@ -738,7 +738,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     <button type="button" id="filb" class="filb" aria-expanded="false" hidden></button>
     <div id="filp" class="filp" hidden>
       <small>Dónde buscar</small>
-      <div id="fil" class="chips"><button type="button" data-s="all" class="on">Todo</button><button type="button" data-s="tt">TikTok</button><button type="button" data-s="yt">YouTube Shorts</button><button type="button" data-s="ig">Reels</button><button type="button" data-s="fb">Facebook</button></div>
+      <div id="fil" class="chips"><button type="button" data-s="tt" class="on">TikTok</button></div>
       <small>Duración</small>
       <div id="dur" class="chips"><button type="button" data-d="60" class="on">Hasta 60 s</button><button type="button" data-d="30">Hasta 30 s</button><button type="button" data-d="15">Hasta 15 s</button></div>
     </div>
@@ -882,9 +882,9 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   <div class="ring" id="tkring"><div><span><b id="tkn">–</b><small id="tkm"></small></span></div></div>
   <p class="cap" id="tkc"></p>
   <button class="btn pri wide" id="tkob" hidden><svg class="i"><use href="#i-gift"/></svg>Obtener tickets</button>
-  <div class="row2"><span class="ri"><svg class="i"><use href="#i-user"/></svg></span><span class="rt"><b>Sin cuenta</b><small>2 tickets</small></span><span class="ok">✓</span></div>
-  <div class="row2"><span class="ri"><svg class="i"><use href="#i-key"/></svg></span><span class="rt"><b>WhatsApp vinculado</b><small>+5 tickets</small></span><span id="tkl"></span></div>
-  <div class="row2"><span class="ri"><svg class="i"><use href="#i-note"/></svg></span><span class="rt"><b>Seguir en TikTok</b><small>+3 tickets</small></span><span id="tkt"></span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-user"/></svg></span><span class="rt"><b>Sin cuenta</b><small>8 tickets</small></span><span class="ok">✓</span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-key"/></svg></span><span class="rt"><b>WhatsApp vinculado</b><small>+20 tickets</small></span><span id="tkl"></span></div>
+  <div class="row2"><span class="ri"><svg class="i"><use href="#i-note"/></svg></span><span class="rt"><b>Seguir en TikTok</b><small>+12 tickets</small></span><span id="tkt"></span></div>
   <p class="foot">Se recargan solos con el tiempo.</p>
   <button class="lnk" id="tkq" style="display:block;margin:4px auto 0">¿Por qué hay tickets?</button>
 </div></div>
@@ -1351,6 +1351,16 @@ setInterval(refrescar, 1000);
 function tkIntro() {
   if (ls.get("tkintro5")) return; ls.set("tkintro5", "1");
   dialogo({ k: "", ico: ic("magic"), titulo: "Bienvenido a Star IA", texto: "Cada sticker gasta 1 ticket y se recargan con el tiempo. Iniciar sesión es opcional: sirve para que el bot te etiquete." });
+}
+
+/* aviso de año nuevo: se muestra una sola vez */
+function anioNuevo() {
+  if (ls.get("aviso_anio_2027")) return;
+  if (abierto("dg") || abierto("mtk")) return setTimeout(anioNuevo, 4000);
+  ls.set("aviso_anio_2027", "1");
+  dialogo({ k: "ok", ico: ic("gift"), titulo: "🎆 ¡Feliz año nuevo 2027!",
+    texto: "Para empezar el año, el administrador abrió MÁS TICKETS para todos: sin cuenta tienes 8, con WhatsApp vinculado llegas a 28 y con TikTok a 40. Además, las recargas ahora son más rápidas: en 2 minutos tus tickets quedan completos.",
+    botones: [{ t: "¡A crear stickers!", pri: 1 }] });
 }
 
 /* ============================== SINCRONIZACIÓN CON EL BOT ============================== */
@@ -2292,7 +2302,7 @@ async function cargar() {
     if (EST.tk && typeof EST.tk === "object") TK = EST.tk;
     if (EST.wa && typeof EST.wa === "object") aplicarWA(EST.wa); else aplicarWA(null);
     BAN = normBan(EST);
-    pfChip(); refrescar(); bootOff(); tkIntro(); latidoWeb();
+    pfChip(); refrescar(); bootOff(); tkIntro(); setTimeout(anioNuevo, 2500); latidoWeb();
     if (EN_OTRA_APP) setTimeout(avisoNavegador, 600);
     sync();
   } catch (e) {
@@ -2316,7 +2326,7 @@ async function ttWM(ruta, params) {
     return r.data;
   } finally { clearTimeout(t); }
 }
-let SRC = "all", DMAX = 60, BUSQ = { q: "", pag: 0, cursor: 0, v: [], n: 0 };
+let SRC = "tt", DMAX = 60, BUSQ = { q: "", pag: 0, cursor: 0, v: [], n: 0 };
 const REDES = {
   tt: { nom: "TikTok", palabras: "tiktok", site: "site:tiktok.com", re: /tiktok\.com\/@[\w.\-]+\/video\/(\d+)/, ver: it => "https://www.tiktok.com/player/v1/" + it.id },
   yt: { nom: "Shorts", palabras: "youtube shorts", site: "site:youtube.com/shorts", re: /youtube\.com\/shorts\/([\w\-]{11})/, ver: it => "https://www.youtube.com/embed/" + it.id + "?playsinline=1" },
@@ -2351,23 +2361,11 @@ async function ttSerper(q, red, pag) {
   }
   return v;
 }
-/* una página de resultados de la red elegida */
+/* búsqueda solo de TikTok: son los únicos videos que se pueden editar */
 async function ttPagina(q, pag) {
-  if (SRC === "tt") {
-    if (!pag || BUSQ.cursor) try { const r = await ttWMBuscar(q, pag ? BUSQ.cursor : 0); BUSQ.cursor = r.cursor; if (r.v.length) return r.v; } catch (e) { BUSQ.cursor = 0; }
-    if (!CLAVE_BUSQ) throw new Error("caido");
-    return ttSerper(q, "tt", pag);
-  }
-  if (SRC === "all") {
-    const tik = pag && !BUSQ.cursor ? Promise.resolve([]) : ttWMBuscar(q, pag ? BUSQ.cursor : 0).then(r => { BUSQ.cursor = r.cursor; return r.v; });
-    const partes = await Promise.allSettled([tik, ...(CLAVE_BUSQ ? ["yt", "ig", "fb"].map(k => ttSerper(q, k, pag)) : [])]);
-    const listas = partes.map(p => p.value || []), v = [];
-    if (partes.every(p => p.status === "rejected")) throw partes[partes.length - 1].reason;
-    for (let i = 0; listas.some(l => i < l.length); i++) listas.forEach(l => l[i] && v.push(l[i]));   // intercaladas
-    return v;
-  }
-  if (!CLAVE_BUSQ) throw new Error("clave");
-  return ttSerper(q, SRC, pag);
+  const r = await ttWMBuscar(q, pag ? BUSQ.cursor : 0);
+  BUSQ.cursor = r.cursor;
+  return r.v;
 }
 const cabe = it => it.dur ? it.dur <= DMAX : DMAX === 60;    // sin duración conocida: solo en «Cortos»
 function ttVer(it) {
@@ -2376,7 +2374,7 @@ function ttVer(it) {
   if (it.play) { el.controls = true; el.playsInline = true; el.preload = "metadata"; el.autoplay = true; if (it.img) el.poster = it.img; el.src = it.play; }
   else { el.src = REDES[it.src].ver(it); el.allow = "autoplay; fullscreen; encrypted-media"; el.title = it.titulo; }
   $("ttp").append(el); $("ttn").textContent = it.titulo; $("ttm").textContent = REDES[it.src].nom + (it.dur ? " · " + it.dur + " s" : "");
-  $("ttu").hidden = !tt; $("ytn").hidden = $("ttsim").hidden = tt; $("yta").href = it.link;
+  $("ttu").hidden = !tt; $("ytn").hidden = $("ttsim").hidden = tt; $("yta").href = it.link; $("ttc").parentElement.hidden = true;
   [...$("ttr").children].forEach(x => x.classList.toggle("sel", x.dataset.k === it.src + it.id));
 }
 function ttTarjeta(it) {
@@ -2389,15 +2387,15 @@ function ttTarjeta(it) {
   chapa("red", REDES[it.src].nom); if (it.dur) chapa("dur", it.dur + " s");
   p.textContent = it.titulo; acc.className = "acc";
   const boton = (t, fn, cl) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; if (cl) b.className = cl; b.onclick = fn; acc.append(b); };
-  m.onclick = () => ttVer(it); boton("▶ Ver", () => ttVer(it));
-  if (it.src === "tt") boton("Usar", () => ttUsar(it.link), "usar");
+  m.onclick = () => ttVer(it);
+  boton("✨ Usar para sticker", () => ttUsar(it.link), "usar");
   c.append(m, p, acc); return c;
 }
 function ttPintar() {
-  const v = BUSQ.v.filter(cabe);
+  const v = BUSQ.v.filter(x => x.src === "tt" && x.play && cabe(x));
   $("ttr").textContent = ""; v.forEach(it => $("ttr").append(ttTarjeta(it)));
   if (!v.length) { TT_SEL = null; $("ttv").hidden = true; $("ttp").textContent = ""; return ttDecir("No encontré videos así de cortos. Cambia el filtro o las palabras."); }
-  ttDecir(v.length + (v.length === 1 ? " video" : " videos") + (SRC === "all" && !CLAVE_BUSQ ? " (solo TikTok: faltan las otras redes)" : ""));
+  ttDecir(v.length + (v.length === 1 ? " video" : " videos") + "");
 }
 $("ttsim").onclick = () => { ttCerrarVisor(); document.querySelector('#fil [data-s="tt"]').click(); };
 function ttCerrarVisor() { $("ttv").hidden = true; $("ttp").textContent = ""; }
