@@ -605,6 +605,9 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 #carga>div{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px;border-radius:22px;background:var(--card2);border:1.5px solid var(--hot)}
 #cargab{width:100%;height:12px;border-radius:8px;background:var(--track);overflow:hidden}#cargab i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--hot));transition:width .2s}
 #cargab.sinfin i{width:40%;animation:sinfin 1s ease-in-out infinite alternate}@keyframes sinfin{to{transform:translateX(150%)}}
+#ttv #ttu,#ttv #ttsim{min-height:60px;font-size:17px;justify-content:center;text-align:center;border-radius:20px;margin-top:4px}
+#ttv #ttu{background:linear-gradient(180deg,#ffe780,#ffc21f 45%,#ff9500);color:#2a1400;box-shadow:0 5px 0 #a84f00}
+#ttv .duo{justify-content:center;gap:22px;margin-top:6px}#ttv .duo>*{flex:none;background:none;border:0;box-shadow:none;min-height:30px;padding:0 4px;font:600 12px system-ui,sans-serif;color:var(--mut);text-decoration:underline}
 </style>
 </head><body>
 
@@ -741,7 +744,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     </div>
     <div id="sug" class="chips" hidden><button type="button">memes graciosos</button><button type="button">gatos</button><button type="button">frases chistosas</button><button type="button">Auronplay memes</button></div>
     <p id="tte" role="status"></p>
-    <div id="ttv" hidden role="dialog" aria-label="Ver video"><button type="button" class="btn sm" id="ttx">← Volver a los resultados</button><div id="ttp"></div><div id="ttn"></div><div id="ttm"></div><button type="button" class="btn pri wide" id="ttu">Usar este video</button><p id="ytn" hidden>Este video es solo para ver. Para hacer sticker usa uno de TikTok o súbelo desde tu galería.</p><div class="duo"><button type="button" class="btn" id="ttc">Copiar link</button><a class="btn" id="yta" target="_blank" rel="noopener">Abrir original</a></div></div>
+    <div id="ttv" hidden role="dialog" aria-label="Ver video"><button type="button" class="btn sm" id="ttx">← Volver a los resultados</button><div id="ttp"></div><div id="ttn"></div><div id="ttm"></div><button type="button" class="btn pri wide" id="ttu">✨ Usar este video para mi sticker</button><button type="button" class="btn wide" id="ttsim" hidden>🔎 Buscar parecidos en TikTok</button><p id="ytn" hidden>Este video es solo para ver. Para hacer sticker usa uno de TikTok.</p><div class="duo"><button type="button" class="btn" id="ttc">Copiar link</button><a class="btn" id="yta" target="_blank" rel="noopener">Abrir original</a></div></div>
     <div id="ttr"></div>
     <button type="button" class="btn wide" id="ttmas" hidden>Ver más videos</button>
   </section>
@@ -1013,7 +1016,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "18.4";
+const VERSION = "18.5";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -2373,7 +2376,7 @@ function ttVer(it) {
   if (it.play) { el.controls = true; el.playsInline = true; el.preload = "metadata"; el.autoplay = true; if (it.img) el.poster = it.img; el.src = it.play; }
   else { el.src = REDES[it.src].ver(it); el.allow = "autoplay; fullscreen; encrypted-media"; el.title = it.titulo; }
   $("ttp").append(el); $("ttn").textContent = it.titulo; $("ttm").textContent = REDES[it.src].nom + (it.dur ? " · " + it.dur + " s" : "");
-  $("ttu").hidden = !tt; $("ytn").hidden = tt; $("yta").href = it.link;
+  $("ttu").hidden = !tt; $("ytn").hidden = $("ttsim").hidden = tt; $("yta").href = it.link;
   [...$("ttr").children].forEach(x => x.classList.toggle("sel", x.dataset.k === it.src + it.id));
 }
 function ttTarjeta(it) {
@@ -2396,6 +2399,7 @@ function ttPintar() {
   if (!v.length) { TT_SEL = null; $("ttv").hidden = true; $("ttp").textContent = ""; return ttDecir("No encontré videos así de cortos. Cambia el filtro o las palabras."); }
   ttDecir(v.length + (v.length === 1 ? " video" : " videos") + (SRC === "all" && !CLAVE_BUSQ ? " (solo TikTok: faltan las otras redes)" : ""));
 }
+$("ttsim").onclick = () => { ttCerrarVisor(); document.querySelector('#fil [data-s="tt"]').click(); };
 function ttCerrarVisor() { $("ttv").hidden = true; $("ttp").textContent = ""; }
 $("ttx").onclick = ttCerrarVisor;
 function filTexto() { const t = id => document.querySelector("#" + id + " .on").textContent; $("filb").textContent = "⚙️ Filtros · " + t("fil") + " · " + t("dur") + ($("filp").hidden ? "  ▾" : "  ▴"); }
