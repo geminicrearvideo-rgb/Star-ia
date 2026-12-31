@@ -592,6 +592,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 .res .acc>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:11px;background:var(--line);font-size:12.5px;font-weight:800}
 .res .acc .usar{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
 .res.esq{aspect-ratio:3/5;animation:esq 1s ease-in-out infinite alternate}@keyframes esq{to{opacity:.35}}
+.comp{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:16px;text-align:center;border-radius:20px;background:var(--card);border:1.5px solid var(--hot)}.comp small{color:var(--mut)}
 </style>
 </head><body>
 
@@ -733,6 +734,12 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
     <a class="btn pri wide" id="gr1" target="_blank" rel="noopener">Grupo 1 (principal)</a>
     <a class="btn wide" id="gr2" target="_blank" rel="noopener" style="margin-top:8px" hidden>Grupo 2 (respaldo)</a>
   </div>
+
+  <section class="comp">
+    <b>💜 ¿Te gusta Star IA? Compártela</b>
+    <small>Envía la página a tus amigos o a un grupo para que también creen sus stickers.</small>
+    <button type="button" class="btn pri wide" data-compartir>📤 Compartir Star IA</button>
+  </section>
 
   <ol class="how">
     <li><em><svg class="i"><use href="#i-film"/></svg></em><b>1. Elige</b>video o foto</li>
@@ -986,7 +993,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "18.1";
+const VERSION = "18.3";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1922,28 +1929,33 @@ const lienzos = {};
 function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas"); c.width = c.height = S; lienzos[S] = c; } return lienzos[S]; }
 
 /* reproduce el tramo (video o imagen + sonido nuevo) y avisa cada cuadro con el tiempo t */
-async function correr(a, b, yo, fn) {
+async function correr(a, b, yo, fn, alEmpezar) {
   await audioListo();
   const con = $("snd").checked, srcs = [];
   // Audio que sonará: el nuevo/cortado o, en video sin editar, el original ya decodificado en memoria
   const fuente = propio() ? AUD : (MODE == "v" && ORIG && con ? { buf: ORIG, clips: [{ s: 0, e: ORIG.duration, at: 0 }] } : null);
   gv.gain.value = (fuente || MODE == "i") ? 0 : 1;
   if (MODE == "v") { await buscar(a); vid.playbackRate = VEL; await vid.play(); }
-  const t0 = performance.now();
-  if (fuente && con) {
+  let t0 = 0, arrancado = false;
+  /* el sonido (y la grabación) parten con el PRIMER cuadro que se ve, no antes: así no quedan adelantados ni retrasados */
+  const arrancar = desde => {
+    arrancado = true; alEmpezar && alEmpezar();
+    if (!fuente || !con) return;
     const ya = ac.currentTime;
     for (const c of fuente.clips) {
-      const de = Math.max(a, c.at), hasta = Math.min(b, c.at + c.e - c.s); if (hasta - de < 0.02) continue;
+      const de = Math.max(desde, c.at), hasta = Math.min(b, c.at + c.e - c.s); if (hasta - de < 0.02) continue;
       const src = ac.createBufferSource(); src.buffer = fuente.buf; src.playbackRate.value = VEL; src.connect(gan);
-      src.start(ya + (de - a) / VEL, c.s + de - c.at, hasta - de); srcs.push(src);
+      src.start(ya + (de - desde) / VEL, c.s + de - c.at, hasta - de); srcs.push(src);
     }
-  }
+  };
   await new Promise(res => {
     const lim = setTimeout(res, ((b - a) / VEL + 4) * 1000);
     const al = (_, meta) => {
+      if (!t0) t0 = performance.now();
       const t = MODE == "i" ? a + (performance.now() - t0) / 1000 * VEL : (meta ? meta.mediaTime : vid.currentTime);
       if (t >= b || (MODE == "v" && vid.ended) || corte != yo) { clearTimeout(lim); return res(); }
       if (ANIM) ANI_T = t - a;
+      if (!arrancado) arrancar(t);
       fn(t); sig();
     };
     const sig = () => MODE == "v" && vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(al) : requestAnimationFrame(() => al(0, null));
@@ -2025,7 +2037,7 @@ async function grabar(a, b, [S, fps, q], conAudio, avance) {
   let rec = null, partes = [], pico = 0, ultimo = -1;
   if (conAudio) {
     const mime = MIME_AUDIO();
-    if (mime) { rec = new MediaRecorder(dest.stream, { mimeType: mime, audioBitsPerSecond: 64000 }); rec.ondataavailable = e => e.data.size && partes.push(e.data); rec.start(250); }
+    if (mime) { rec = new MediaRecorder(dest.stream, { mimeType: mime, audioBitsPerSecond: 64000 }); rec.ondataavailable = e => e.data.size && partes.push(e.data); }
   }
   const yo = ++corte;
   await correr(a, b, yo, t => {
@@ -2036,9 +2048,9 @@ async function grabar(a, b, [S, fps, q], conAudio, avance) {
       avance && avance(Math.min(1, (t - a) / (b - a)));
       if (muestras.length % 3 == 0) dibujar();
     }
-  });
+  }, () => rec && rec.start(250));
   let audio = null;
-  if (rec) { const fin = new Promise(r => rec.onstop = r); rec.stop(); await fin; if (pico >= 3 && partes.length) audio = new Blob(partes, { type: rec.mimeType }); }
+  if (rec && rec.state !== "inactive") { const fin = new Promise(r => rec.onstop = r); rec.stop(); await fin; if (pico >= 3 && partes.length) audio = new Blob(partes, { type: rec.mimeType }); }
   if (corte != yo) throw new Error("cancelado");
   const blobs = await Promise.all(pend);
   if (blobs.length < 2) throw new Error("no pude tomar suficientes cuadros");
@@ -2046,7 +2058,8 @@ async function grabar(a, b, [S, fps, q], conAudio, avance) {
   const frames = [];
   for (let i = 0; i < blobs.length; i++) {
     const fin = i + 1 < muestras.length ? muestras[i + 1] : Math.min(b, muestras[i] + paso);
-    frames.push({ u: new Uint8Array(await blobs[i].arrayBuffer()), ms: (fin - muestras[i]) * 1000 / VEL });
+    const ms = x => Math.round((x - muestras[0]) * 1000 / VEL);   // redondeo acumulado: no se va corriendo cuadro a cuadro
+    frames.push({ u: new Uint8Array(await blobs[i].arrayBuffer()), ms: ms(fin) - ms(muestras[i]) });
   }
   return { webp: new Blob([ensamblar(frames, S)], { type: "image/webp" }), audio, cuadros: frames.length };
 }
@@ -2167,11 +2180,12 @@ function jobFin(k, p) {
     a.textContent = tarde ? "Ir al grupo a esperar" : "Ver mi sticker en el grupo"; jb.appendChild(a); }
   if (ok && !$("ed").hidden) { const c = document.createElement("button"); c.className = "btn"; c.textContent = "Crear otro";
     c.onclick = ev => { ev.stopPropagation(); jb.hidden = true; jobAjustar(); $("atras").click(); }; jb.appendChild(c); }
+  if (ok) { const c = document.createElement("button"); c.type = "button"; c.className = "btn"; c.dataset.compartir = ""; c.textContent = "📤 Compartir Star IA"; jb.appendChild(c); }
   snd(ok ? "listo" : "error"); jobAjustar(); refrescar(); setTimeout(sync, 1500);
   const marca = jb.dataset.f = String(Date.now());
   setTimeout(() => { if (!JOB && jb.dataset.f === marca) { jb.hidden = true; jobAjustar(); } }, 30000);
 }
-jb.onclick = e => { if (!JOB && !e.target.closest("a")) { jb.hidden = true; jobAjustar(); } };
+jb.onclick = e => { if (!JOB && !e.target.closest("a,[data-compartir]")) { jb.hidden = true; jobAjustar(); } };
 async function jobPoll() {
   if (!JOB || JOB.fase !== "bot" || !T) return;
   try {
@@ -2271,10 +2285,10 @@ async function ttWM(ruta, params) {
 }
 let SRC = "tt", DMAX = 60, BUSQ = { q: "", pag: 0, cursor: 0, v: [], n: 0 };
 const REDES = {
-  tt: { nom: "TikTok", site: "site:tiktok.com", re: /tiktok\.com\/@[\w.\-]+\/video\/(\d+)/, ver: it => "https://www.tiktok.com/player/v1/" + it.id },
-  yt: { nom: "Shorts", site: "site:youtube.com/shorts", re: /youtube\.com\/shorts\/([\w\-]{11})/, ver: it => "https://www.youtube.com/embed/" + it.id + "?playsinline=1" },
-  ig: { nom: "Reels", site: "site:instagram.com/reel", re: /instagram\.com\/(?:[\w.]+\/)?reels?\/([\w\-]+)/, ver: it => "https://www.instagram.com/reel/" + it.id + "/embed" },
-  fb: { nom: "Facebook", site: "site:facebook.com/reel", re: /facebook\.com\/reel\/(\d+)/, ver: it => "https://www.facebook.com/plugins/video.php?show_text=false&href=" + encodeURIComponent(it.link) }
+  tt: { nom: "TikTok", palabras: "tiktok", site: "site:tiktok.com", re: /tiktok\.com\/@[\w.\-]+\/video\/(\d+)/, ver: it => "https://www.tiktok.com/player/v1/" + it.id },
+  yt: { nom: "Shorts", palabras: "youtube shorts", site: "site:youtube.com/shorts", re: /youtube\.com\/shorts\/([\w\-]{11})/, ver: it => "https://www.youtube.com/embed/" + it.id + "?playsinline=1" },
+  ig: { nom: "Reels", palabras: "instagram reels", site: "site:instagram.com/reel", re: /instagram\.com\/(?:[\w.]+\/)?reels?\/([\w\-]+)/, ver: it => "https://www.instagram.com/reel/" + it.id + "/embed" },
+  fb: { nom: "Facebook", palabras: "facebook reels", site: "site:facebook.com/reel", re: /facebook\.com\/reel\/(\d+)/, ver: it => "https://www.facebook.com/plugins/video.php?show_text=false&href=" + encodeURIComponent(it.link) }
 };
 const ytImg = id => "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
 /* TikTok sin clave (TikWM): trae el video reproducible */
@@ -2290,7 +2304,11 @@ async function ttWMBuscar(q, cursor) {
 }
 /* los titulos y enlaces vienen de internet: solo se usan con textContent y enlaces validados por REDES */
 async function ttSerper(q, red, pag) {
-  const r = await fetch("https://google.serper.dev/videos", { method: "POST", headers: { "Content-Type": "application/json", "X-API-KEY": claveBusq() }, body: JSON.stringify({ q: REDES[red].site + " " + q, num: 20, hl: "es", page: pag + 1 }) });
+  /* la cuenta gratis de Serper no admite más de 10 resultados y puede rechazar «site:»: se reintenta con palabras normales */
+  const pedir = consulta => fetch("https://google.serper.dev/videos", { method: "POST", headers: { "Content-Type": "application/json", "X-API-KEY": claveBusq() }, body: JSON.stringify({ q: consulta, num: 10, hl: "es", page: pag + 1 }) })
+    .catch(() => { throw new Error("serper sin conexión"); });
+  let r = await pedir(REDES[red].site + " " + q);
+  if (r.status === 400) r = await pedir(q + " " + REDES[red].palabras);
   if (!r.ok) throw new Error("serper " + r.status);
   const v = [];
   for (const x of (await r.json()).videos || []) {
@@ -2310,7 +2328,7 @@ async function ttPagina(q, pag) {
   if (SRC === "all") {
     const partes = await Promise.allSettled([ttWMBuscar(q, 0).then(r => r.v), ...(CLAVE_BUSQ ? ["yt", "ig", "fb"].map(k => ttSerper(q, k, pag)) : [])]);
     const listas = partes.map(p => p.value || []), v = [];
-    if (partes.every(p => p.status === "rejected")) throw new Error("caido");
+    if (partes.every(p => p.status === "rejected")) throw partes[partes.length - 1].reason;
     for (let i = 0; listas.some(l => i < l.length); i++) listas.forEach(l => l[i] && v.push(l[i]));   // intercaladas
     return v;
   }
@@ -2362,7 +2380,7 @@ async function ttBuscar(q, mas) {
   } catch (e) {
     if (n !== BUSQ.n) return;
     if (!mas) $("ttr").textContent = "";
-    ttDecir(e.message === "clave" ? "Esta red todavía no está activada. Busca en TikTok." : "La búsqueda no está disponible ahora. Puedes pegar un link.");
+    ttDecir(e.message === "clave" ? "Esta red todavía no está activada. Busca en TikTok." : "La búsqueda no está disponible ahora. Puedes pegar un link. (" + String(e.message).slice(0, 40) + ")");
   } finally { if (n === BUSQ.n) $("ttb").disabled = $("ttmas").disabled = false; }
 }
 $("ttmas").onclick = () => ttBuscar(BUSQ.q, true);
@@ -2880,6 +2898,19 @@ document.querySelectorAll("#fil button").forEach(b => b.onclick = () => {
 document.querySelectorAll("#dur button").forEach(b => b.onclick = () => {
   DMAX = +b.dataset.d; document.querySelectorAll("#dur button").forEach(x => x.classList.toggle("on", x === b));
   if (BUSQ.v.length) ttPintar();
+});
+
+/* ===== Compartir: la persona elige a quién se lo envía; nada se manda solo ===== */
+const WEB_URL = "https://geminicrearvideo-rgb.github.io/Star-ia/";
+const TXT_COMPARTIR = "✨ Crea tus propios stickers en Star IA: con video, imagen y sonido, de hasta 30 segundos. ¡Pruébalo y haz el tuyo!";
+document.addEventListener("click", async e => {
+  if (!e.target.closest("[data-compartir]")) return;
+  if (navigator.share) {
+    try { await navigator.share({ title: "Star IA", text: TXT_COMPARTIR, url: WEB_URL }); return; }
+    catch (x) { if (x.name === "AbortError") return; }
+  }
+  const wa = "https://wa.me/?text=" + encodeURIComponent(TXT_COMPARTIR + "\n" + WEB_URL);
+  if (!window.open(wa, "_blank")) location.href = wa;
 });
 
 /* ===== Idiomas: texto en español -> [en, pt, fr] ===== */
