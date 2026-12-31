@@ -109,10 +109,6 @@ body.app .appbar{background:transparent;border:0;justify-content:flex-end;-webki
 .ttk form{display:flex;gap:8px}.ttk form .inp{flex:1;min-width:0}.ttk p{margin:0;font-size:13px}.ttk p:empty{display:none}
 #ttv{display:flex;flex-direction:column;gap:8px}#ttv[hidden]{display:none}
 #ttp video,#ttp iframe{display:block;width:100%;height:420px;border:0;border-radius:14px;background:#000}
-#ttr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ttr:empty{display:none}
-#ttr button{padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;color:#fff;font:inherit;font-size:11px;cursor:pointer}
-#ttr img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover}#ttr span{display:block;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ttr button.sin{aspect-ratio:9/14}
 .alm-c.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .alm-c .ck{position:absolute;top:6px;right:8px;font:800 13px system-ui;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
 .alm-c{position:relative}
@@ -572,6 +568,30 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 #crear::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(90deg,#fff0,#fffb,#fff0);transform:skewX(-20deg);animation:brillo 3.5s ease-in-out infinite;pointer-events:none}
 @keyframes brillo{0%,55%{left:-90px}90%,100%{left:120%}}
 @media(prefers-reduced-motion:reduce){#crear::after{display:none}}
+
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.chips[hidden]{display:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-size:13px;font-weight:700}
+.chips button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+#ttv{padding:10px;border-radius:20px;background:var(--card2);border:1px solid var(--line);scroll-margin-top:10px}
+#ttp video,#ttp iframe{display:block;width:100%;height:min(62vh,520px);border:0;border-radius:14px;background:#000;object-fit:contain}
+#ttn{font-weight:700;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ttm{color:var(--mut);font-size:12px}#ytn{font-size:13px;color:var(--mut)}
+#ttv .duo{display:flex;gap:8px}#ttv .duo>*{flex:1}
+#ttr{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}#ttr:empty{display:none}
+@media (min-width:480px){#ttr{grid-template-columns:repeat(3,1fr)}}
+.res{display:flex;flex-direction:column;min-width:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card2)}
+.res.sel{border-color:#ffc21f;box-shadow:0 0 14px #ffc21f55}
+.res button,.res a{font:inherit;color:var(--txt);border:0;cursor:pointer;text-decoration:none}
+.res .mini-v{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:3/4;padding:0;background:linear-gradient(160deg,#2a1260,#0a0514)}
+.mini-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini-v svg{position:relative;width:46px;height:46px;padding:12px;border-radius:50%;background:#000a;color:#fff}
+.mini-v small{position:absolute;background:#000c;color:#fff;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700}
+.mini-v .dur{right:6px;bottom:6px}.mini-v .red{left:6px;top:6px}
+.res p{margin:0;padding:7px 8px 0;font-size:12px;line-height:1.3;height:39px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res .acc{display:flex;gap:6px;padding:8px}
+.res .acc>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:11px;background:var(--line);font-size:12.5px;font-weight:800}
+.res .acc .usar{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.res.esq{aspect-ratio:3/5;animation:esq 1s ease-in-out infinite alternate}@keyframes esq{to{opacity:.35}}
 </style>
 </head><body>
 
@@ -696,12 +716,15 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
   </div>
 
   <section class="ttk" id="ttk">
-    <b>🎵 Desde TikTok</b>
+    <b>🎵 Videos cortos</b>
     <small>Pega un link o escribe lo que buscas</small>
+    <div id="fil" class="chips" hidden><button type="button" data-s="tt" class="on">TikTok</button><button type="button" data-s="yt">YouTube Shorts</button><button type="button" data-s="ig">Reels</button><button type="button" data-s="fb">Facebook</button><button type="button" data-s="all">Todas</button></div>
+    <div id="dur" class="chips" hidden><button type="button" data-d="60" class="on">Cortos (60 s)</button><button type="button" data-d="30">Hasta 30 s</button><button type="button" data-d="15">Hasta 15 s</button></div>
     <form id="ttf"><input class="inp" id="ttq" type="text" maxlength="300" autocomplete="off" placeholder="Link o palabras…" aria-label="Link o búsqueda de TikTok"><button class="btn pri" id="ttb">Ir</button></form>
     <p id="tte" role="status"></p>
-    <div id="ttv" hidden><div id="ttp"></div><button type="button" class="btn pri wide" id="ttu">Usar este video</button><button type="button" class="btn wide" id="ttc">Copiar link</button></div>
+    <div id="ttv" hidden><div id="ttp"></div><div id="ttn"></div><div id="ttm"></div><button type="button" class="btn pri wide" id="ttu">Usar este video</button><p id="ytn" hidden>Este video es solo para ver. Para hacer sticker usa uno de TikTok o súbelo desde tu galería.</p><div class="duo"><button type="button" class="btn" id="ttc">Copiar link</button><a class="btn" id="yta" target="_blank" rel="noopener">Abrir original</a></div></div>
     <div id="ttr"></div>
+    <button type="button" class="btn wide" id="ttmas" hidden>Ver más videos</button>
   </section>
   </div></div>
 
@@ -963,7 +986,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "17.1";
+const VERSION = "18.1";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -2246,43 +2269,103 @@ async function ttWM(ruta, params) {
     return r.data;
   } finally { clearTimeout(t); }
 }
-async function ttBuscarBot(q) {
-  const t = Date.now();
-  await fb("POST", "pedidos/" + T, { accion: "buscar", q, t: { ".sv": "timestamp" } });
-  for (let i = 0; i < 15; i++) {
-    await espera(2000);
-    const r = await fb("GET", "estado/" + T + "/busq");
-    if (r && r.q === q && r.ts > t - 120000) { if (r.error) throw new Error(r.error); return (r.items || []).map(x => ({ id: x.id, link: x.link, titulo: x.titulo })); }
-  }
-  throw new Error("El bot no respondió");
-}
-async function ttBuscar(q) {
-  try {
-    const d = await ttWM("/api/feed/search", { keywords: q, count: 9 });
-    const v = (d.videos || []).map(x => ({ id: x.video_id, link: `https://www.tiktok.com/@${(x.author || {}).unique_id || "tiktok"}/video/${x.video_id}`,
-      titulo: x.title || "Video", img: ttAbs(x.cover), play: ttAbs(x.play) })).filter(x => x.id && x.play);
-    if (v.length) return v;
-  } catch (e) {}
-  ttDecir("Probando el buscador de respaldo…");
-  if (CLAVE_BUSQ) try { const v = await ttSerper(q); if (v.length) return v; } catch (e) {}
-  return ttBuscarBot(q);
-}
-function ttVer(it) {
-  TT_SEL = it; $("ttv").hidden = false; $("ttp").textContent = "";
-  const el = document.createElement(it.play ? "video" : "iframe");
-  if (it.play) { el.controls = true; el.playsInline = true; el.autoplay = true; if (it.img) el.poster = it.img; el.src = it.play; }
-  else { el.src = "https://www.tiktok.com/player/v1/" + encodeURIComponent(it.id); el.allow = "autoplay; fullscreen"; el.title = it.titulo || "Video de TikTok"; }
-  $("ttp").append(el); $("ttv").scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-function ttPintar(v) {
-  $("ttr").textContent = "";
-  v.forEach(it => {
-    const b = document.createElement("button"), s = document.createElement("span");
-    b.type = "button"; s.textContent = it.titulo || "Video";
-    if (it.img) { const i = document.createElement("img"); i.src = it.img; i.alt = ""; i.loading = "lazy"; b.append(i); } else b.className = "sin";
-    b.append(s); b.onclick = () => ttVer(it); $("ttr").append(b);
+let SRC = "tt", DMAX = 60, BUSQ = { q: "", pag: 0, cursor: 0, v: [], n: 0 };
+const REDES = {
+  tt: { nom: "TikTok", site: "site:tiktok.com", re: /tiktok\.com\/@[\w.\-]+\/video\/(\d+)/, ver: it => "https://www.tiktok.com/player/v1/" + it.id },
+  yt: { nom: "Shorts", site: "site:youtube.com/shorts", re: /youtube\.com\/shorts\/([\w\-]{11})/, ver: it => "https://www.youtube.com/embed/" + it.id + "?playsinline=1" },
+  ig: { nom: "Reels", site: "site:instagram.com/reel", re: /instagram\.com\/(?:[\w.]+\/)?reels?\/([\w\-]+)/, ver: it => "https://www.instagram.com/reel/" + it.id + "/embed" },
+  fb: { nom: "Facebook", site: "site:facebook.com/reel", re: /facebook\.com\/reel\/(\d+)/, ver: it => "https://www.facebook.com/plugins/video.php?show_text=false&href=" + encodeURIComponent(it.link) }
+};
+const ytImg = id => "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+/* TikTok sin clave (TikWM): trae el video reproducible */
+async function ttWMBuscar(q, cursor) {
+  const d = await ttWM("/api/feed/search", { keywords: q, count: 20, cursor }).catch(async () => {
+    const r = await (await fetch(TT_API + "/api/feed/search", { method: "POST", body: new URLSearchParams({ keywords: q, count: 20, cursor }) })).json();
+    if (r.code !== 0 || !r.data) throw new Error("sin datos");
+    return r.data;
   });
+  const v = (d.videos || []).map(x => ({ id: x.video_id, src: "tt", dur: x.duration || 0, link: `https://www.tiktok.com/@${(x.author || {}).unique_id || "tiktok"}/video/${x.video_id}`,
+    titulo: x.title || "Video", img: ttAbs(x.cover), play: ttAbs(x.play) })).filter(x => x.id && x.play);
+  return { v, cursor: d.hasMore ? d.cursor : 0 };
 }
+/* los titulos y enlaces vienen de internet: solo se usan con textContent y enlaces validados por REDES */
+async function ttSerper(q, red, pag) {
+  const r = await fetch("https://google.serper.dev/videos", { method: "POST", headers: { "Content-Type": "application/json", "X-API-KEY": claveBusq() }, body: JSON.stringify({ q: REDES[red].site + " " + q, num: 20, hl: "es", page: pag + 1 }) });
+  if (!r.ok) throw new Error("serper " + r.status);
+  const v = [];
+  for (const x of (await r.json()).videos || []) {
+    const link = String(x.link || ""), m = /^https:\/\//.test(link) && link.match(REDES[red].re); if (!m) continue;
+    const dur = String(x.duration || "").split(":").reduce((a, n) => a * 60 + (+n || 0), 0);
+    v.push({ id: m[1], src: red, link, dur, titulo: x.title || "Video", img: red === "yt" ? ytImg(m[1]) : (x.imageUrl || "") });
+  }
+  return v;
+}
+/* una página de resultados de la red elegida */
+async function ttPagina(q, pag) {
+  if (SRC === "tt") {
+    if (!pag || BUSQ.cursor) try { const r = await ttWMBuscar(q, pag ? BUSQ.cursor : 0); BUSQ.cursor = r.cursor; if (r.v.length) return r.v; } catch (e) { BUSQ.cursor = 0; }
+    if (!CLAVE_BUSQ) throw new Error("caido");
+    return ttSerper(q, "tt", pag);
+  }
+  if (SRC === "all") {
+    const partes = await Promise.allSettled([ttWMBuscar(q, 0).then(r => r.v), ...(CLAVE_BUSQ ? ["yt", "ig", "fb"].map(k => ttSerper(q, k, pag)) : [])]);
+    const listas = partes.map(p => p.value || []), v = [];
+    if (partes.every(p => p.status === "rejected")) throw new Error("caido");
+    for (let i = 0; listas.some(l => i < l.length); i++) listas.forEach(l => l[i] && v.push(l[i]));   // intercaladas
+    return v;
+  }
+  if (!CLAVE_BUSQ) throw new Error("clave");
+  return ttSerper(q, SRC, pag);
+}
+const cabe = it => it.dur ? it.dur <= DMAX : DMAX === 60;    // sin duración conocida: solo en «Cortos»
+function ttVer(it, auto) {
+  TT_SEL = it; const tt = it.src === "tt"; $("ttv").hidden = false; $("ttp").textContent = "";
+  const el = document.createElement(it.play ? "video" : "iframe");
+  if (it.play) { el.controls = true; el.playsInline = true; el.preload = "metadata"; el.autoplay = !auto; if (it.img) el.poster = it.img; el.src = it.play; }
+  else { el.src = REDES[it.src].ver(it); el.allow = "autoplay; fullscreen; encrypted-media"; el.title = it.titulo; }
+  $("ttp").append(el); $("ttn").textContent = it.titulo; $("ttm").textContent = REDES[it.src].nom + (it.dur ? " · " + it.dur + " s" : "");
+  $("ttu").hidden = !tt; $("ytn").hidden = tt; $("yta").href = it.link;
+  [...$("ttr").children].forEach(x => x.classList.toggle("sel", x.dataset.k === it.src + it.id));
+  if (!auto) $("ttv").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function ttTarjeta(it) {
+  const c = document.createElement("div"), m = document.createElement("button"), p = document.createElement("p"), acc = document.createElement("div");
+  c.className = "res"; c.dataset.k = it.src + it.id; m.type = "button"; m.className = "mini-v"; m.setAttribute("aria-label", "Ver video"); m.innerHTML = ic("play");
+  const foto = u => { const i = document.createElement("img"); i.src = u; i.alt = ""; i.loading = "lazy"; i.onerror = () => i.remove(); m.prepend(i); };
+  if (it.img) foto(it.img);
+  else if (it.src === "tt") fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(it.link)).then(r => r.json()).then(j => j.thumbnail_url && foto(j.thumbnail_url)).catch(() => {});
+  const chapa = (cl, t) => { const s = document.createElement("small"); s.className = cl; s.textContent = t; m.append(s); };
+  chapa("red", REDES[it.src].nom); if (it.dur) chapa("dur", it.dur + " s");
+  p.textContent = it.titulo; acc.className = "acc";
+  const boton = (t, fn, cl) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; if (cl) b.className = cl; b.onclick = fn; acc.append(b); };
+  m.onclick = () => ttVer(it); boton("▶ Ver", () => ttVer(it));
+  if (it.src === "tt") boton("Usar", () => ttUsar(it.link), "usar");
+  c.append(m, p, acc); return c;
+}
+function ttPintar() {
+  const v = BUSQ.v.filter(cabe);
+  $("ttr").textContent = ""; v.forEach(it => $("ttr").append(ttTarjeta(it)));
+  if (!v.length) { TT_SEL = null; $("ttv").hidden = true; $("ttp").textContent = ""; return ttDecir("No encontré videos así de cortos. Cambia el filtro o las palabras."); }
+  if (!TT_SEL || !v.includes(TT_SEL)) ttVer(v[0], true); else $("ttr").querySelectorAll(".res").forEach(x => x.classList.toggle("sel", x.dataset.k === TT_SEL.src + TT_SEL.id));
+  ttDecir(v.length + (v.length === 1 ? " video" : " videos") + (SRC === "all" && !CLAVE_BUSQ ? " (solo TikTok: faltan las otras redes)" : ""));
+}
+function ttLimpiar() { BUSQ.n++; BUSQ.v = []; TT_SEL = null; $("ttr").textContent = ""; $("ttv").hidden = true; $("ttp").textContent = ""; $("ttmas").hidden = true; ttDecir(""); $("ttb").disabled = false; $("ttmas").disabled = false; }
+async function ttBuscar(q, mas) {
+  if (!mas) { ttLimpiar(); BUSQ.q = q; BUSQ.pag = 0; BUSQ.cursor = 0; for (let i = 0; i < 4; i++) { const e = document.createElement("div"); e.className = "res esq"; $("ttr").append(e); } }
+  const n = BUSQ.n, pag = mas ? BUSQ.pag + 1 : 0;
+  $("ttb").disabled = $("ttmas").disabled = true; ttDecir("Buscando…");
+  try {
+    const nuevos = await ttPagina(BUSQ.q, pag); if (n !== BUSQ.n) return;
+    const ya = new Set(BUSQ.v.map(x => x.src + x.id)), sumar = nuevos.filter(x => !ya.has(x.src + x.id) && ya.add(x.src + x.id));
+    BUSQ.v.push(...sumar); BUSQ.pag = pag; ttPintar();
+    $("ttmas").hidden = !sumar.length;
+  } catch (e) {
+    if (n !== BUSQ.n) return;
+    if (!mas) $("ttr").textContent = "";
+    ttDecir(e.message === "clave" ? "Esta red todavía no está activada. Busca en TikTok." : "La búsqueda no está disponible ahora. Puedes pegar un link.");
+  } finally { if (n === BUSQ.n) $("ttb").disabled = $("ttmas").disabled = false; }
+}
+$("ttmas").onclick = () => ttBuscar(BUSQ.q, true);
 /* baja el video y lo mete al editor igual que si viniera de la galería */
 async function ttUsar(link) {
   if (BAN) return toast("Tu cuenta está suspendida", "err");
@@ -2303,16 +2386,13 @@ async function ttUsar(link) {
     if (e.message !== "FOTOS") { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.textContent = "Reintentar"; b.onclick = () => ttUsar(link); $("tte").append(" ", b); }
   } finally { TT_OCUP = false; $("ttu").disabled = false; }
 }
-$("ttf").onsubmit = async e => {
+$("ttf").onsubmit = e => {
   e.preventDefault();
   const q = $("ttq").value.trim(); if (!q) return;
   const l = q.match(TT_LINK);
   if (l) return ttUsar(l[0]);
   if (q.length < 3) return ttDecir("Escribe al menos 3 letras.");
-  $("ttb").disabled = true; $("ttv").hidden = true; $("ttp").textContent = ""; $("ttr").textContent = ""; ttDecir("Buscando…");
-  try { const v = await ttBuscar(q.slice(0, 80)); ttPintar(v); ttDecir(v.length ? "Toca un video para verlo." : "No encontré nada. Prueba con otras palabras."); }
-  catch (err) { ttDecir("La búsqueda no está disponible ahora. Puedes pegar un link."); }
-  finally { $("ttb").disabled = false; }
+  ttBuscar(q.slice(0, 80));
 };
 $("ttu").onclick = () => TT_SEL && ttUsar(TT_SEL.link);
 $("ttc").onclick = async () => { try { await navigator.clipboard.writeText(TT_SEL.link); toast("Link copiado", "ok"); } catch (e) { ttDecir(TT_SEL.link); } };
@@ -2742,11 +2822,11 @@ function srcAbrir(n) {
   TAB = n; $("src").hidden = false;
   document.querySelectorAll(".tabs button").forEach((b, i) => b.classList.toggle("on", i === n));
   document.querySelector("#src .pick").style.display = n ? "none" : "";
-  $("ttk").style.display = n ? "" : "none"; $("abre").hidden = n !== 1;
+  $("ttk").style.display = n ? "" : "none"; $("abre").hidden = n !== 1; $("fil").hidden = $("dur").hidden = n !== 2; $("ttq").value = ""; if (n === 1) SRC = "tt"; else document.querySelector("#fil button.on").click();
   $("ttq").value = ""; $("ttq").placeholder = n === 1 ? "Pega aquí tu link para editarlo" : "¿Qué video buscas?";
-  $("ttr").textContent = ""; $("tte").textContent = ""; $("ttv").hidden = true; $("ttp").textContent = "";
+  ttLimpiar();
 }
-const srcCerrar = () => { const v = $("ttp").querySelector("video"); if (v) v.pause(); $("src").hidden = true; };
+const srcCerrar = () => { ttLimpiar(); $("src").hidden = true; };
 $("crear").onclick = () => srcAbrir(TAB);
 $("srcx").onclick = srcCerrar; $("src").onclick = e => { if (e.target.id === "src") srcCerrar(); };
 document.querySelectorAll(".tabs button").forEach((b, i) => b.onclick = () => srcAbrir(i));
@@ -2789,15 +2869,18 @@ async function finTT(total) {
 }
 
 /* ===== Buscador de respaldo (clave ofuscada, no es cifrado) ===== */
-const CLAVE_BUSQ = "";   // pega aquí el texto que te da  tu-web/?ofuscar
+const CLAVE_BUSQ = "MmQwN2JhMTRjOGExN2FjMjc3YWI3YjYxOTg3OGU5YTdjOTE1MGVhZA==";   // texto que te da  tu-web/?ofuscar  (clave de serper.dev)
 if (location.search === "?ofuscar") { const k = prompt("Pega tu clave de Serper"); if (k) prompt("Copia esto y ponlo en CLAVE_BUSQ", btoa([...k.trim()].reverse().join(""))); }
-async function ttSerper(q) {
-  const r = await fetch("https://google.serper.dev/search", { method: "POST", headers: { "Content-Type": "application/json", "X-API-KEY": [...atob(CLAVE_BUSQ)].reverse().join("") }, body: JSON.stringify({ q: "site:tiktok.com " + q, num: 20, hl: "es" }) });
-  if (!r.ok) throw new Error("serper");
-  const v = [];
-  for (const x of (await r.json()).organic || []) { const m = String(x.link).match(/tiktok\.com\/@[\w.\-]+\/video\/(\d+)/); if (m) v.push({ id: m[1], link: x.link, titulo: x.title || "Video" }); }
-  return v.slice(0, 9);
-}
+function claveBusq() { return [...atob(CLAVE_BUSQ)].reverse().join(""); }
+document.querySelectorAll("#fil button").forEach(b => b.onclick = () => {
+  SRC = b.dataset.s; document.querySelectorAll("#fil button").forEach(x => x.classList.toggle("on", x === b));
+  ttLimpiar();
+  const q = $("ttq").value.trim(); if (q.length >= 3 && !TT_LINK.test(q)) ttBuscar(q.slice(0, 80));
+});
+document.querySelectorAll("#dur button").forEach(b => b.onclick = () => {
+  DMAX = +b.dataset.d; document.querySelectorAll("#dur button").forEach(x => x.classList.toggle("on", x === b));
+  if (BUSQ.v.length) ttPintar();
+});
 
 /* ===== Idiomas: texto en español -> [en, pt, fr] ===== */
 const L = {};
@@ -2826,7 +2909,7 @@ Imagen con sonido|Image with sound|Imagem com som|Image avec son
 Una foto y el audio que quieras|A photo and any audio|Uma foto e o áudio que quiser|Une photo et l’audio de ton choix
 De tu galería · hasta|From your gallery · up to|Da sua galeria · até|De ta galerie · jusqu’à
 min · sticker de hasta|min · sticker up to|min · figurinha de até|min · sticker jusqu’à
-🎵 Desde TikTok|🎵 From TikTok|🎵 Do TikTok|🎵 Depuis TikTok
+🎵 Videos cortos|🎵 Short videos|🎵 Vídeos curtos|🎵 Vidéos courtes
 Pega un link o escribe lo que buscas|Paste a link or type a search|Cole um link ou digite a busca|Colle un lien ou écris ta recherche
 Ir|Go|Ir|OK
 Buscando…|Searching…|Buscando…|Recherche…
