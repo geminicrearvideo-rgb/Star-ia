@@ -2361,11 +2361,11 @@ async function ttSerper(q, red, pag) {
   }
   return v;
 }
-/* búsqueda solo de TikTok: son los únicos videos que se pueden editar */
+/* búsqueda de TikTok: primero TikWM (trae el video); si falla, el buscador de respaldo (solo links de TikTok) */
 async function ttPagina(q, pag) {
-  const r = await ttWMBuscar(q, pag ? BUSQ.cursor : 0);
-  BUSQ.cursor = r.cursor;
-  return r.v;
+  if (!pag || BUSQ.cursor) try { const r = await ttWMBuscar(q, pag ? BUSQ.cursor : 0); BUSQ.cursor = r.cursor; if (r.v.length) return r.v; } catch (e) { BUSQ.cursor = 0; }
+  if (!CLAVE_BUSQ) throw new Error("caido");
+  return ttSerper(q, "tt", pag);
 }
 const cabe = it => it.dur ? it.dur <= DMAX : DMAX === 60;    // sin duración conocida: solo en «Cortos»
 function ttVer(it) {
@@ -2392,7 +2392,7 @@ function ttTarjeta(it) {
   c.append(m, p, acc); return c;
 }
 function ttPintar() {
-  const v = BUSQ.v.filter(x => x.src === "tt" && x.play && cabe(x));
+  const v = BUSQ.v.filter(x => x.src === "tt" && cabe(x));
   $("ttr").textContent = ""; v.forEach(it => $("ttr").append(ttTarjeta(it)));
   if (!v.length) { TT_SEL = null; $("ttv").hidden = true; $("ttp").textContent = ""; return ttDecir("No encontré videos así de cortos. Cambia el filtro o las palabras."); }
   ttDecir(v.length + (v.length === 1 ? " video" : " videos") + "");
