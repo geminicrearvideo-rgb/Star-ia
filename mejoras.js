@@ -1,0 +1,188 @@
+/* Star IA: efectos, subtítulos, cancelar, reintentos y «Mis stickers» */
+(() => {
+const h = (tag, html, p) => { const e = document.createElement(tag); e.innerHTML = html; p && p.appendChild(e); return e; };
+const M = window.MJ = { t: null, fx: {}, sub: [], cancel: false, oculto: false, ab: null };
+const cero = () => ({ sat: 100, bri: 100, con: 100, gris: 0, sepia: 0, inv: 0, zoom: false, a: null, b: null });
+const ahora = () => M.t ?? (MODE == "v" ? vid.currentTime : CUR);
+const enParte = () => { const t = ahora(), f = M.fx; return (f.a == null || t >= f.a) && (f.b == null || t <= f.b); };
+M.filtro = () => { const f = M.fx; return enParte() ? `saturate(${f.sat}%) brightness(${f.bri}%) contrast(${f.con}%) grayscale(${f.gris}) sepia(${f.sepia}) invert(${f.inv})` : "none"; };
+M.zoom = () => M.fx.zoom && enParte() ? 1.35 : 1;
+M.subs = (c, S) => {
+  const t = ahora(), l = M.sub.find(x => t >= x.a && t <= x.b); if (!l || !l.tx) return;
+  let fs = S / 11; c.font = `bold ${fs}px Arial, sans-serif`;
+  const w = c.measureText(l.tx).width; if (w > S * .94) c.font = `bold ${fs = fs * S * .94 / w}px Arial, sans-serif`;
+  c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = fs / 5;
+  c.strokeStyle = "#000"; c.fillStyle = "#ffe14d"; c.strokeText(l.tx, S / 2, S * .84); c.fillText(l.tx, S / 2, S * .84);
+};
+
+/* ---- cancelar y reintentos ---- */
+M.nuevo = () => { M.cancel = false; M.oculto = false; M.ab = new AbortController(); };
+M.chk = () => { if (M.cancel) throw new Error("cancelado"); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) M.oculto = true; });
+M.visible = async () => { while (document.hidden) await espera(300); M.chk(); };
+M.reintentar = async fn => {
+  for (let i = 0; ; i++) {
+    M.chk();
+    try { return await fn(); }
+    catch (e) {
+      M.chk(); if (i >= 4 || /HTTP 40[13]/.test(e.message)) throw e;
+      if (JOB) { JOB.sub = "Se cortó el internet. Reintentando…"; jobPintar(); }
+      await espera(2000 * (i + 1)); while (!navigator.onLine) { M.chk(); await espera(1000); }
+    }
+  }
+};
+const respuesta = async (t, seg) => { for (let i = 0; i < seg; i++) { await espera(1000); try { const r = await fb("GET", `estado/${T}/resp/${t}`); if (r) { fb("DELETE", `estado/${T}/resp/${t}`).catch(() => {}); return r; } } catch (e) {} } return null; };
+const pedir = async (datos) => { const t = Date.now(); await fb("PUT", `pedidos/${T}/m${t}`, { ...datos, t }); return t; };
+async function cancelar(btn) {
+  if (!JOB) return; btn.disabled = true; btn.textContent = "Cancelando…";
+  if (JOB.fase === "nav") { M.cancel = true; corte++; M.ab && M.ab.abort(); return; }
+  const ref = JOB.t;
+  try {
+    await fb("DELETE", `pedidos/${T}/c${ref}`);
+    const r = await respuesta(await pedir({ accion: "cancelar", ref }), 8);
+    if (r && !r.ok) { btn.remove(); return toast(r.tx, "err"); }
+    jobCerrar(); quitar(ref); toast("Envío cancelado", "ok");
+  } catch (e) { btn.disabled = false; btn.textContent = "Cancelar"; toast("Sin conexión, inténtalo otra vez", "err"); }
+}
+h("style", '#jb:not(.ok):not(.err):not(.wait){top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;padding:10px 12px}#jb .s{margin:2px 0 6px}#jb .mjb{display:flex;gap:8px}#jb .mjb .btn{margin-top:6px;padding:7px}body.grabando #ed>:not(:first-child){pointer-events:none;opacity:.55}body.grabando :is(#ttk,#admAlm,.tabs),body.enjob #crear{pointer-events:none;opacity:.4}', document.head);
+const verEditor = si => { $("ed").hidden = !si; $("home").hidden = si; document.body.classList.toggle("edit", si); if (si) { fit(); dibujar(); } else scrollTo(0, 0); };
+const boton = () => {
+  if (!JOB || JOB.tipo !== "crear") return;
+  let c = jb.querySelector(".mjb");
+  if (!c) { c = h("div", "", jb); c.className = "mjb"; const m = h("button", "", c); m.type = "button"; m.className = "btn mjm"; m.onclick = e => { e.stopPropagation(); verEditor($("ed").hidden); jobAjustar(); }; }
+  if (!c.querySelector(".mjx")) { const b = h("button", "Cancelar", c); b.type = "button"; b.className = "btn mjx"; b.onclick = e => { e.stopPropagation(); cancelar(b); }; }
+};
+const aj = jobAjustar; jobAjustar = () => {
+  aj(); const d = document.body;
+  d.classList.toggle("enjob", !!JOB); d.classList.toggle("grabando", !!JOB && JOB.fase === "nav" && JOB.tipo === "crear");
+  if (!JOB) return;
+  d.classList.remove("job"); d.style.setProperty("--jh", "0px");
+  const m = jb.querySelector(".mjm"); if (m) m.textContent = $("ed").hidden ? "Ver el editor" : "Ir al inicio";
+};
+const ji = jobIniciar; jobIniciar = o => { ji(o); if (o.tipo === "crear") { boton(); jobAjustar(); } };
+const jf = jobFase; jobFase = f => { jf(f); if (f === "bot" && JOB) { ls.set("pi_job", String(JOB.t)); boton(); jobAjustar(); } };
+const jc = jobCerrar; jobCerrar = () => { jc(); ls.set("pi_job", ""); };
+const fin = jobFin; jobFin = (k, p) => { if (JOB && k === "err") quitar(JOB.t); const t = JOB && JOB.t; fin(k, p); ls.set("pi_job", ""); if (k === "ok") alPublicar(t); };
+addEventListener("beforeunload", e => { if (creando) { e.preventDefault(); e.returnValue = ""; } });
+/* si cerró la página mientras el bot publicaba, retoma la barra en vez de que lo cree otra vez */
+const rec = setInterval(() => { if (!T || !EST) return; clearInterval(rec); const t = +ls.get("pi_job"); if (t && Date.now() - t < 600000 && !JOB) { jobIniciar({ tipo: "crear", t, fase: "bot" }); JOB.pct = 58; } }, 500);
+
+/* ---- efectos ---- */
+h("style", '#tools>button{font-size:10px;flex:1 1 0;min-width:0;padding-left:0;padding-right:0}.pp[data-t=fx] .btns{display:flex;flex-wrap:wrap;gap:6px}.pp[data-t=fx] .btns .btn{flex:1 0 30%;white-space:nowrap;font-size:13px;padding-left:6px;padding-right:6px}', document.head);
+M.fx = cero();
+const tb = h("button", '<svg class="i"><use href="#i-magic"/></svg>Efectos', $("tools")); tb.dataset.t = "fx";
+const P = { Normal: {}, "Súper color": { sat: 230, con: 120 }, "Blanco y negro": { gris: 1 }, Retro: { sepia: .8, con: 110 }, Negativo: { inv: 1 }, "Deep fried": { sat: 300, con: 200, bri: 110 } };
+const rango = (k, n, max) => `<div class="rowt"><span class="l">${n}</span><input type="range" data-k="${k}" min="0" max="${max}" value="100"></div>`;
+const fp = h("div", `<div class="btns">${Object.keys(P).map(n => `<button type="button" class="btn" data-p="${n}">${n}</button>`).join("")}</div>
+${rango("sat", "Saturación", 300)}${rango("bri", "Brillo", 200)}${rango("con", "Contraste", 200)}
+<div class="hint">Mueve la línea de tiempo y marca dónde empieza y termina el efecto. <b id="mjr"></b></div>
+<div class="btns"><button type="button" class="btn" data-l="a">Desde aquí</button><button type="button" class="btn" data-l="b">Hasta aquí</button><button type="button" class="btn" data-l="x">Todo</button><button type="button" class="btn" data-z="1">Zoom de golpe</button></div>`, tools.parentNode.querySelector(".pn"));
+fp.className = "pp"; fp.dataset.t = "fx"; fp.hidden = true;
+function ver() {
+  const f = M.fx; fp.querySelectorAll("input").forEach(i => i.value = f[i.dataset.k]);
+  fp.querySelector("#mjr").textContent = f.a == null && f.b == null ? "Ahora: todo el sticker." : `Ahora: ${f.a == null ? "inicio" : f.a.toFixed(1) + " s"} a ${f.b == null ? "final" : f.b.toFixed(1) + " s"}.`;
+  fp.querySelector("[data-z]").setAttribute("aria-pressed", f.zoom); fp.querySelector("[data-z]").textContent = f.zoom ? "Quitar zoom" : "Zoom de golpe";
+  sucio = true; dibujar();
+}
+fp.oninput = e => { M.fx[e.target.dataset.k] = +e.target.value; ver(); };
+fp.onclick = e => {
+  const d = (e.target.closest("button") || {}).dataset; if (!d) return; const f = M.fx;
+  if (d.p) M.fx = { ...cero(), a: f.a, b: f.b, zoom: f.zoom, ...P[d.p] };
+  if (d.l === "x") f.a = f.b = null;
+  else if (d.l) { f[d.l] = CUR; if (f.a != null && f.b != null && f.a >= f.b) f[d.l === "a" ? "b" : "a"] = null; }
+  if (d.z) f.zoom = !f.zoom;
+  ver();
+};
+
+/* ---- subtítulos automáticos ---- */
+const tsb = h("button", '<svg class="i"><use href="#i-bubble"/></svg>Subtítulos'); tsb.dataset.t = "sub"; $("tools").children[1].after(tsb);
+const sp = h("div", '<button type="button" class="btn pri wide">Generar subtítulos del video</button><textarea class="inp" rows="4" hidden aria-label="Corrige los subtítulos, una frase por línea"></textarea><button type="button" class="btn wide" hidden>Quitar subtítulos</button>', tools.parentNode.querySelector(".pn"));
+sp.className = "pp"; sp.dataset.t = "sub"; sp.hidden = true;
+const [bs, ta, bq] = sp.children;
+const limpiarSubs = () => { M.sub = []; ta.hidden = bq.hidden = true; ta.value = ""; };
+ta.oninput = () => { const l = ta.value.split("\n"); M.sub.forEach((x, i) => x.tx = (l[i] || "").trim()); dibujar(); };
+bq.onclick = () => { limpiarSubs(); dibujar(); };
+async function wav(a, b) {
+  const f = propio() ? AUD : ORIG && { buf: ORIG, clips: [{ s: 0, e: ORIG.duration, at: 0 }] }; if (!f) return null;
+  const R = 16000, o = new OfflineAudioContext(1, Math.ceil((b - a) * R), R);
+  for (const c of f.clips) { const de = Math.max(a, c.at), hasta = Math.min(b, c.at + c.e - c.s); if (hasta - de < .05) continue; const s = o.createBufferSource(); s.buffer = f.buf; s.connect(o.destination); s.start(de - a, c.s + de - c.at, hasta - de); }
+  const d = (await o.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + d.length * 2));
+  const tx = (p, s) => [...s].forEach((c, i) => v.setUint8(p + i, c.charCodeAt(0))), u = (p, n) => v.setUint32(p, n, true), w = (p, n) => v.setUint16(p, n, true);
+  tx(0, "RIFF"); u(4, 36 + d.length * 2); tx(8, "WAVEfmt "); u(16, 16); w(20, 1); w(22, 1); u(24, R); u(28, R * 2); w(32, 2); w(34, 16); tx(36, "data"); u(40, d.length * 2);
+  d.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Blob([v], { type: "video/webm" });   // mismo tipo que las demás subidas (URL firmada)
+}
+bs.onclick = async () => {
+  if (JOB || !EST) return toast("Espera a que termine el envío actual", "err");
+  const [ini, fn] = marcar(), [a, b] = DUR <= 180 ? [0, DUR] : [ini, fn], yo = audioIdx; bs.disabled = true; bs.textContent = "Escuchando tu video…";
+  try {
+    const au = await wav(a, b); if (!au) throw new Error("El video no tiene sonido o aún está cargando");
+    const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
+    if (!(await fetch(EST.slots[sl], { method: "PUT", body: au })).ok) throw new Error("No se pudo subir el audio");
+    const r = await respuesta(await pedir({ accion: "subs", slot: sl }), 45);
+    if (!r) throw new Error("Star IA no respondió"); if (!r.ok) throw new Error(r.tx);
+    if (yo !== audioIdx) return;
+    const L = []; let l = null;
+    for (const [s, e, p] of r.w) { if (!l || l.n >= 4 || a + s - l.b > .6 || a + e - l.a > 2.5) L.push(l = { a: a + s, b: a + e, tx: p, n: 1 }); else { l.tx += " " + p; l.b = a + e; l.n++; } }
+    M.sub = L; ta.value = L.map(x => x.tx).join("\n"); bq.hidden = false; ta.hidden = false; sucio = true; dibujar(); toast("Subtítulos puestos en todo el video", "ok");
+  } catch (e) { toast(e.message, "err"); }
+  finally { bs.disabled = false; bs.textContent = "Generar subtítulos del video"; }
+};
+const ab = abrir; abrir = d => { M.fx = cero(); M.t = null; limpiarSubs(); ab(d); ver(); sucio = false; };
+
+/* ---- Mis stickers ---- */
+const idb = () => new Promise((ok, no) => { const r = indexedDB.open("staria", 1); r.onupgradeneeded = () => r.result.createObjectStore("s", { keyPath: "cod" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const db = async (modo, fn) => { const d = await idb(); return new Promise((ok, no) => { const tx = d.transaction("s", modo), q = fn(tx.objectStore("s")); tx.oncomplete = () => ok(q.result); tx.onerror = () => no(tx.error); }); };
+M.guardar = x => db("readwrite", s => s.put(x)).catch(() => {});
+async function quitar(t) { ls.set("pi_dup", JSON.stringify(jget("pi_dup", []).filter(x => x.t !== t))); try { for (const x of await db("readonly", s => s.getAll())) if (x.t === t) await db("readwrite", s => s.delete(x.cod)); } catch (e) {} }
+const sec = h("section", '<h3 style="margin:18px 0 2px">Stickers enviados correctamente</h3><p class="mut" style="margin:0 0 6px">Si alguno salió mal, puedes borrarlo y se quita del grupo.</p><div></div>'); $("crear").after(sec);
+const caja = sec.lastElementChild;
+let urls = [], todos = false;
+const borrar = async cod => {
+  const r = await respuesta(await pedir({ accion: "borrar", cod }), 30);
+  if (!r) throw new Error("Star IA no respondió"); if (!r.ok) throw new Error(r.tx);
+  await db("readwrite", s => s.delete(cod)); return r.tx;
+};
+async function pintar() {
+  urls.forEach(URL.revokeObjectURL); urls = []; caja.textContent = "Cargando…";
+  let mios, loc;
+  try { mios = await fb("GET", `estado/${T}/mios`) || {}; loc = await db("readonly", s => s.getAll()); }
+  catch (e) { caja.textContent = "No pude cargar tu historial. Revisa tu internet."; return; }
+  const porCod = Object.fromEntries(loc.map(x => [x.cod, x])), orden = Object.entries(mios).sort((a, b) => b[1].t - a[1].t), l = todos ? orden : orden.slice(0, 5);
+  caja.textContent = l.length ? "" : "Todavía no hay ninguno. Aparecerán cuando lleguen al grupo.";
+  for (const [cod, m] of l) {
+    const x = porCod[cod], f = h("div", "", caja); f.style.cssText = "display:flex;gap:10px;align-items:center;margin:8px 0";
+    const url = b => (urls.push(URL.createObjectURL(b)), urls.at(-1));
+    if (x) { const i = h("img", "", f); i.src = url(x.webp); i.width = i.height = 80; i.alt = "Sticker " + cod; }
+    h("span", `${cod}<br><small>${new Date(m.t * 1000).toLocaleString()}</small>`, f).style.flex = "1";
+    if (x && x.audio) { const p = h("button", "▶", f); p.className = "btn sm"; p.ariaLabel = "Escuchar"; p.onclick = () => new Audio(url(x.audio)).play(); }
+    const d = h("button", "Borrar", f); d.className = "btn sm bad";
+    d.onclick = () => dialogo({ ico: ic("trash"), titulo: "¿Borrar del grupo?", texto: "Se eliminará para todos el sticker " + cod + ".", botones: [{ t: "Cancelar", sec: 1 }, { t: "Borrar", pri: 1, fn: async () => {
+      d.disabled = true; d.textContent = "Borrando…";
+      try { const tx = await borrar(cod); f.remove(); toast(tx, "ok"); }
+      catch (e) { d.disabled = false; d.textContent = "Borrar"; toast(e.message, "err"); }
+    } }] });
+  }
+  if (orden.length > l.length) { const v = h("button", `Ver los ${orden.length}`, caja); v.className = "btn wide"; v.onclick = () => { todos = true; pintar(); }; }
+}
+const listo = setInterval(() => { if (T && EST) { clearInterval(listo); pintar(); } }, 700);
+
+/* aviso de sticker casi igual */
+let actual = null, reemplazar = null;
+M.repetido = () => new Promise(res => {
+  const [a, b] = marcar(), k = [MODE, DUR.toFixed(1), MODE == "v" ? VFILE && VFILE.size : IMG.naturalWidth].join("|");
+  actual = { k, a, b }; reemplazar = null;
+  const u = jget("pi_dup", []).find(x => x.k === k && Math.abs(x.a - a) < 2 && Math.abs(x.b - b) < 2 && Date.now() - x.f < 900000);
+  if (!u) return res(true);
+  dialogo({ ico: ic("warn"), titulo: "Ya enviaste uno casi igual", texto: "Fue hace unos minutos. ¿Qué hacemos?", alCerrar: () => res(false), botones: [
+    { t: "Reemplazar el anterior", pri: 1, fn: () => { reemplazar = u.cod; res(true); } },
+    { t: "Enviar los dos", fn: () => res(true) },
+    { t: "No enviar", sec: 1, fn: () => res(false) }] });
+});
+M.anotar = (t, cod) => actual && ls.set("pi_dup", JSON.stringify([{ ...actual, t, cod, f: Date.now() }, ...jget("pi_dup", [])].slice(0, 10)));
+async function alPublicar(t) {
+  const viejo = reemplazar; reemplazar = null;
+  if (viejo) { try { await borrar(viejo); toast("Quité el anterior del grupo", "ok"); } catch (e) { toast("No pude quitar el anterior: bórralo en la lista", "err"); } }
+  pintar();
+}
+})();
