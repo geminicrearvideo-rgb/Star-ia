@@ -128,14 +128,33 @@ bs.onclick = async () => {
   } catch (e) { toast(e.message, "err"); }
   finally { bs.disabled = false; bs.textContent = "Generar subtítulos del video"; }
 };
-const ab = abrir; abrir = d => { M.fx = cero(); M.t = null; limpiarSubs(); ab(d); ver(); sucio = false; };
+const ab = abrir; abrir = d => { editando = null; M.fx = cero(); M.t = null; limpiarSubs(); ab(d); ver(); sucio = false; };
 
 /* ---- Mis stickers ---- */
 const idb = () => new Promise((ok, no) => { const r = indexedDB.open("staria", 1); r.onupgradeneeded = () => r.result.createObjectStore("s", { keyPath: "cod" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const db = async (modo, fn) => { const d = await idb(); return new Promise((ok, no) => { const tx = d.transaction("s", modo), q = fn(tx.objectStore("s")); tx.oncomplete = () => ok(q.result); tx.onerror = () => no(tx.error); }); };
-M.guardar = x => db("readwrite", s => s.put(x)).catch(() => {});
+M.guardar = async x => {
+  try {
+    if (MODE == "v" && VFILE && VFILE.size < 60e6) Object.assign(x, { src: VFILE, a: +$("a").value, b: +$("b").value });
+    await db("readwrite", s => s.put(x));
+    const v = (await db("readonly", s => s.getAll())).filter(y => y.src).sort((p, q) => q.t - p.t).slice(2);   // solo 2 videos originales: no llenar el celular
+    for (const y of v) { delete y.src; await db("readwrite", s => s.put(y)); }
+  } catch (e) {}
+};
+let editando = null;
+function editar(x) {
+  if (JOB) return toast("Espera a que termine el envío actual", "err");
+  const f = new File([x.src], "sticker.mp4", { type: x.src.type || "video/mp4" });
+  $("f").onchange({ target: { files: [f], value: "" } });
+  let n = 0; const i = setInterval(() => {
+    if (++n > 60) return clearInterval(i);
+    if (VFILE !== f || $("ed").hidden) return;
+    clearInterval(i); $("a").value = x.a; $("b").value = x.b; marcar(); seek(x.a); dibujar();
+    editando = x.cod; toast("Al enviar el nuevo, se borra el anterior", "ok");
+  }, 250);
+}
 async function quitar(t) { ls.set("pi_dup", JSON.stringify(jget("pi_dup", []).filter(x => x.t !== t))); try { for (const x of await db("readonly", s => s.getAll())) if (x.t === t) await db("readwrite", s => s.delete(x.cod)); } catch (e) {} }
-const sec = h("section", '<h3 style="margin:18px 0 2px">Stickers enviados correctamente</h3><p class="mut" style="margin:0 0 6px">Si alguno salió mal, puedes borrarlo y se quita del grupo.</p><div></div>'); $("crear").after(sec);
+const sec = h("section", '<h3 style="margin:18px 0 2px">✅ Enviados correctamente</h3><p class="mut" style="margin:0 0 6px">Si alguno salió mal, puedes borrarlo y se quita del grupo.</p><div></div>'); $("crear").after(sec);
 const caja = sec.lastElementChild;
 let urls = [], todos = false;
 const borrar = async cod => {
@@ -148,14 +167,15 @@ async function pintar() {
   let mios, loc;
   try { mios = await fb("GET", `estado/${T}/mios`) || {}; loc = await db("readonly", s => s.getAll()); }
   catch (e) { caja.textContent = "No pude cargar tu historial. Revisa tu internet."; return; }
-  const porCod = Object.fromEntries(loc.map(x => [x.cod, x])), orden = Object.entries(mios).sort((a, b) => b[1].t - a[1].t), l = todos ? orden : orden.slice(0, 5);
+  const porCod = Object.fromEntries(loc.map(x => [x.cod, x])), orden = Object.entries(mios).sort((a, b) => b[1].t - a[1].t), l = todos ? orden : orden.slice(0, 2);
   caja.textContent = l.length ? "" : "Todavía no hay ninguno. Aparecerán cuando lleguen al grupo.";
   for (const [cod, m] of l) {
-    const x = porCod[cod], f = h("div", "", caja); f.style.cssText = "display:flex;gap:10px;align-items:center;margin:8px 0";
+    const x = porCod[cod], f = h("div", "", caja); f.className = "hi";
     const url = b => (urls.push(URL.createObjectURL(b)), urls.at(-1));
     if (x) { const i = h("img", "", f); i.src = url(x.webp); i.width = i.height = 80; i.alt = "Sticker " + cod; }
     h("span", `${cod}<br><small>${new Date(m.t * 1000).toLocaleString()}</small>`, f).style.flex = "1";
     if (x && x.audio) { const p = h("button", "▶", f); p.className = "btn sm"; p.ariaLabel = "Escuchar"; p.onclick = () => new Audio(url(x.audio)).play(); }
+    if (x && x.src) { const e = h("button", "Editar", f); e.className = "btn sm"; e.onclick = () => editar(x); }
     const d = h("button", "Borrar", f); d.className = "btn sm bad";
     d.onclick = () => dialogo({ ico: ic("trash"), titulo: "¿Borrar del grupo?", texto: "Se eliminará para todos el sticker " + cod + ".", botones: [{ t: "Cancelar", sec: 1 }, { t: "Borrar", pri: 1, fn: async () => {
       d.disabled = true; d.textContent = "Borrando…";
@@ -163,7 +183,7 @@ async function pintar() {
       catch (e) { d.disabled = false; d.textContent = "Borrar"; toast(e.message, "err"); }
     } }] });
   }
-  if (orden.length > l.length) { const v = h("button", `Ver los ${orden.length}`, caja); v.className = "btn wide"; v.onclick = () => { todos = true; pintar(); }; }
+  if (orden.length > l.length) { const v = h("button", `Ver más (${orden.length - l.length})`, caja); v.className = "btn wide"; v.onclick = () => { todos = true; pintar(); }; }
 }
 const listo = setInterval(() => { if (T && EST) { clearInterval(listo); pintar(); } }, 700);
 
@@ -171,7 +191,8 @@ const listo = setInterval(() => { if (T && EST) { clearInterval(listo); pintar()
 let actual = null, reemplazar = null;
 M.repetido = () => new Promise(res => {
   const [a, b] = marcar(), k = [MODE, DUR.toFixed(1), MODE == "v" ? VFILE && VFILE.size : IMG.naturalWidth].join("|");
-  actual = { k, a, b }; reemplazar = null;
+  actual = { k, a, b }; reemplazar = editando;
+  if (editando) return res(true);
   const u = jget("pi_dup", []).find(x => x.k === k && Math.abs(x.a - a) < 2 && Math.abs(x.b - b) < 2 && Date.now() - x.f < 900000);
   if (!u) return res(true);
   dialogo({ ico: ic("warn"), titulo: "Ya enviaste uno casi igual", texto: "Fue hace unos minutos. ¿Qué hacemos?", alCerrar: () => res(false), botones: [
@@ -184,5 +205,32 @@ async function alPublicar(t) {
   const viejo = reemplazar; reemplazar = null;
   if (viejo) { try { await borrar(viejo); toast("Quité el anterior del grupo", "ok"); } catch (e) { toast("No pude quitar el anterior: bórralo en la lista", "err"); } }
   pintar();
+}
+
+/* ---- barra líquida, historial, tickets y novedades ---- */
+h("style", `
+#jb:not(.ok):not(.err):not(.wait){border:1px solid #ffffff30;border-radius:22px;box-shadow:0 10px 24px #0007,inset 0 2px 3px #ffffff30,inset 0 -4px 10px #0006}
+#jb .bar{position:relative;height:18px;border-radius:20px;box-shadow:inset 0 3px 7px #0009,0 1px 0 #ffffff30}
+#jb .bar i{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#ff8ad8,#9b4dff 55%,#5b21d9);animation:none;box-shadow:0 0 14px #b15cff}
+#jb .bar i::before{content:"";position:absolute;inset:-2px 0 auto;height:10px;background:radial-gradient(10px 6px at 12px 0,#ffffff90 98%,#0000) 0 0/24px 10px;animation:ola .9s linear infinite}
+#jb .bar i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffffaa 2px,#0000 3px) 0 0/22px 18px;animation:ola 1.8s linear infinite}
+@keyframes ola{to{background-position:48px 0}}
+#jb.min:not(.ok):not(.err):not(.wait){padding:6px 12px 8px;left:18%;right:18%}
+#jb.min:not(.ok):not(.err):not(.wait) :is(.s,.f,.btn,.mjb){display:none}
+#jb.min:not(.ok):not(.err):not(.wait) .t{font-size:11px;margin-bottom:4px;text-align:center}
+#jb.min:not(.ok):not(.err):not(.wait) .bar{height:9px}
+.hi{display:flex;gap:8px;align-items:center;margin:10px 0;padding:10px;border-radius:18px;background:#8b5cf61f;border:1px solid #8b5cf640;box-shadow:0 5px 14px #0003}
+.hi img{border-radius:12px}.hi span{min-width:0}
+#tkmini{font-size:0}#tkmini::after{content:"Más tickets";font-size:12px;font-weight:800}
+#nv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#000a;padding:20px}
+#nv>div{position:relative;max-width:340px;padding:22px;border-radius:24px;background:linear-gradient(160deg,#2c1766,#150b2e);color:#fff;box-shadow:0 20px 50px #0009}
+#nv li{margin:8px 0}#nv button.x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff22;color:#fff}`, document.head);
+let grande = false;
+const aj2 = jobAjustar; jobAjustar = () => { aj2(); jb.classList.toggle("min", !grande); };
+const ji2 = jobIniciar; jobIniciar = o => { grande = false; ji2(o); jobAjustar(); };
+jb.addEventListener("click", e => { if (!JOB || e.target.closest("button")) return; grande = !grande; jobAjustar(); });
+if (ls.get("pi_news") !== VERSION) {
+  const n = h("div", `<div role="dialog" aria-label="Novedades"><button class="x" aria-label="Cerrar">✕</button><h3 style="margin:0">🎉 Nueva actualización</h3><small>Versión ${VERSION}</small><ul style="padding-left:18px"><li>Barra de carga líquida: tócala para agrandarla</li><li>Tus envíos correctos, con «Ver más»</li><li>Edita un sticker enviado y reemplaza el anterior</li><li>Videos largos un poco más fluidos</li><li>Botón «Más tickets»</li></ul></div>`, document.body);
+  n.id = "nv"; n.querySelector(".x").onclick = () => { ls.set("pi_news", VERSION); n.remove(); };
 }
 })();
