@@ -1016,7 +1016,22 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "19.0";
+/* ======== NOVEDADES (tarjeta que ve el público) ========
+   INDICACIÓN PARA QUIEN EDITE ESTE CÓDIGO (persona o IA):
+   cada vez que se actualice algo grande o un área de la web, BORRA la lista de "cambios",
+   escribe SOLO lo nuevo (frases cortas, para el público) y SUBE "version".
+   La tarjeta se muestra una sola vez por cada versión. Cambia también mejoras.js?v= al mismo número. */
+const NOVEDADES = {
+  version: "20.0",
+  cambios: [
+    "Toca un sticker de tu historial para escucharlo o pausarlo",
+    "El audio ya no se repite encima y se apaga al salir",
+    "Nueva barra de carga tipo lava",
+    "Subtítulos con avisos más claros y botón para reintentar",
+    "Puedes volver al inicio mientras se crea tu sticker"
+  ]
+};
+const VERSION = NOVEDADES.version;
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1618,7 +1633,7 @@ function abrir(d) {
   $("home").hidden = true; $("ed").hidden = false; document.body.classList.add("edit"); fit(); zoom = zLleno(); herr("enc"); montarTL(); marcar(); seek(0); dibujar(); histReset(); guiaVer();
   if (MODE == "i") herr("aud"); else { cargarOriginal(); finTT(d); }
 }
-function cerrarEditor() { corte++; if (!creando) ocupado = false; $("fin").hidden = true; if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado(); $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
+function cerrarEditor() { if (!creando) (window.PVS || []).forEach(x => { try { x.stop(); } catch (e) {} }); corte++; if (!creando) ocupado = false; $("fin").hidden = true; if (!creando) { ocupado = false; delete $("pv").dataset.on; setPv(false); } genEstado(); $("ed").hidden = true; $("home").hidden = false; document.body.classList.remove("edit"); scrollTo(0, 0); }
 $("f").onchange = e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > MAX_VIDEO_MB * 1048576) return modal(false, "Video muy pesado", `El máximo es ${MAX_VIDEO_MB} MB. Recórtalo en tu galería y vuelve a elegirlo.`);
@@ -1977,6 +1992,7 @@ function lienzo(S) { if (!lienzos[S]) { const c = document.createElement("canvas
 async function correr(a, b, yo, fn, alEmpezar) {
   await audioListo();
   const con = $("snd").checked, srcs = [];
+  window.PVS = srcs;
   // Audio que sonará: el nuevo/cortado o, en video sin editar, el original ya decodificado en memoria
   const fuente = propio() ? AUD : (MODE == "v" && ORIG && con ? { buf: ORIG, clips: [{ s: 0, e: ORIG.duration, at: 0 }] } : null);
   gv.gain.value = (fuente || MODE == "i") ? 0 : 1;
@@ -3058,5 +3074,5 @@ new MutationObserver(ms => ms.forEach(m => m.type === "childList" ? m.addedNodes
 $("lang").value = IDI; document.documentElement.lang = IDI; traducir(document.body);
 $("lang").onchange = e => { IDI = e.target.value; ls.set("idioma", IDI); document.documentElement.lang = IDI; traducir(document.body); };
 </script>
-<script src="mejoras.js?v=19.0"></script>
+<script src="mejoras.js?v=20.0"></script>
 </body></html>

@@ -49,7 +49,7 @@ const verEditor = si => { $("ed").hidden = !si; $("home").hidden = si; document.
 const boton = () => {
   if (!JOB || JOB.tipo !== "crear") return;
   let c = jb.querySelector(".mjb");
-  if (!c) { c = h("div", "", jb); c.className = "mjb"; const m = h("button", "", c); m.type = "button"; m.className = "btn mjm"; m.onclick = e => { e.stopPropagation(); verEditor($("ed").hidden); jobAjustar(); }; }
+  if (!c) { c = h("div", "", jb); c.className = "mjb"; }
   if (!c.querySelector(".mjx")) { const b = h("button", "Cancelar", c); b.type = "button"; b.className = "btn mjx"; b.onclick = e => { e.stopPropagation(); cancelar(b); }; }
 };
 const aj = jobAjustar; jobAjustar = () => {
@@ -101,7 +101,7 @@ sp.className = "pp"; sp.dataset.t = "sub"; sp.hidden = true;
 const [bs, ta, bq] = sp.children;
 const limpiarSubs = () => { M.sub = []; ta.hidden = bq.hidden = true; ta.value = ""; };
 ta.oninput = () => { const l = ta.value.split("\n"); M.sub.forEach((x, i) => x.tx = (l[i] || "").trim()); dibujar(); };
-bq.onclick = () => { limpiarSubs(); dibujar(); };
+bq.onclick = () => { nota.textContent = ""; limpiarSubs(); dibujar(); };
 async function wav(a, b) {
   const f = propio() ? AUD : ORIG && { buf: ORIG, clips: [{ s: 0, e: ORIG.duration, at: 0 }] }; if (!f) return null;
   const R = 16000, o = new OfflineAudioContext(1, Math.ceil((b - a) * R), R);
@@ -112,9 +112,12 @@ async function wav(a, b) {
   d.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
   return new Blob([v], { type: "video/webm" });   // mismo tipo que las demás subidas (URL firmada)
 }
+let fallo = false;
+const nota = h("p", ""); nota.className = "mut"; nota.setAttribute("role", "status"); bs.after(nota);
+const estado = (t, mal) => { nota.textContent = t; nota.style.color = mal ? "var(--bad)" : ""; };
 bs.onclick = async () => {
   if (JOB || !EST) return toast("Espera a que termine el envío actual", "err");
-  const [ini, fn] = marcar(), [a, b] = DUR <= 180 ? [0, DUR] : [ini, fn], yo = audioIdx; bs.disabled = true; bs.textContent = "Escuchando tu video…";
+  const [ini, fn] = marcar(), [a, b] = DUR <= 180 ? [0, DUR] : [ini, fn], yo = audioIdx; bs.disabled = true; bs.textContent = "Procesando, espera un momento…"; estado("No cierres la página. Puede tardar unos segundos.");
   try {
     const au = await wav(a, b); if (!au) throw new Error("El video no tiene sonido o aún está cargando");
     const sl = (+ls.get("sl") || 0) % 3; ls.set("sl", sl + 1);
@@ -124,9 +127,10 @@ bs.onclick = async () => {
     if (yo !== audioIdx) return;
     const L = []; let l = null;
     for (const [s, e, p] of r.w) { if (!l || l.n >= 4 || a + s - l.b > .6 || a + e - l.a > 2.5) L.push(l = { a: a + s, b: a + e, tx: p, n: 1 }); else { l.tx += " " + p; l.b = a + e; l.n++; } }
-    M.sub = L; ta.value = L.map(x => x.tx).join("\n"); bq.hidden = false; ta.hidden = false; sucio = true; dibujar(); toast("Subtítulos puestos en todo el video", "ok");
-  } catch (e) { toast(e.message, "err"); }
-  finally { bs.disabled = false; bs.textContent = "Generar subtítulos del video"; }
+    M.sub = L; ta.value = L.map(x => x.tx).join("\n"); bq.hidden = false; ta.hidden = false; sucio = true; dibujar(); toast("Subtítulos listos", "ok"); estado("Listos. Puedes corregir el texto o quitarlos.");
+  fallo = false;
+  } catch (e) { fallo = true; const t = /HTTP|fetch|network/i.test(e.message) ? "Falló la conexión. Revisa tu internet." : e.message; estado(t, 1); toast(t, "err"); }
+  finally { bs.disabled = false; bs.textContent = fallo ? "Reintentar subtítulos" : "Generar subtítulos del video"; }
 };
 const ab = abrir; abrir = d => { editando = null; M.fx = cero(); M.t = null; limpiarSubs(); ab(d); ver(); sucio = false; };
 
@@ -154,7 +158,7 @@ function editar(x) {
   }, 250);
 }
 async function quitar(t) { ls.set("pi_dup", JSON.stringify(jget("pi_dup", []).filter(x => x.t !== t))); try { for (const x of await db("readonly", s => s.getAll())) if (x.t === t) await db("readwrite", s => s.delete(x.cod)); } catch (e) {} }
-const sec = h("section", '<h3 style="margin:18px 0 2px">✅ Enviados correctamente</h3><p class="mut" style="margin:0 0 6px">Si alguno salió mal, puedes borrarlo y se quita del grupo.</p><div></div>'); $("crear").after(sec);
+const sec = h("section", '<h3 style="margin:18px 0 2px">Tus stickers enviados al grupo</h3><p class="mut" style="margin:0 0 6px">Solo aparecen los que tú creaste y ya están en el grupo. Toca uno para escucharlo.</p><div></div>'); $("crear").after(sec);
 const caja = sec.lastElementChild;
 let urls = [], todos = false;
 const borrar = async cod => {
@@ -163,6 +167,7 @@ const borrar = async cod => {
   await db("readwrite", s => s.delete(cod)); return r.tx;
 };
 async function pintar() {
+  callar();
   urls.forEach(URL.revokeObjectURL); urls = []; caja.textContent = "Cargando…";
   let mios, loc;
   try { mios = await fb("GET", `estado/${T}/mios`) || {}; loc = await db("readonly", s => s.getAll()); }
@@ -172,10 +177,13 @@ async function pintar() {
   for (const [cod, m] of l) {
     const x = porCod[cod], f = h("div", "", caja); f.className = "hi";
     const url = b => (urls.push(URL.createObjectURL(b)), urls.at(-1));
-    if (x) { const i = h("img", "", f); i.src = url(x.webp); i.width = i.height = 80; i.alt = "Sticker " + cod; }
-    h("span", `${cod}<br><small>${new Date(m.t * 1000).toLocaleString()}</small>`, f).style.flex = "1";
-    if (x && x.audio) { const p = h("button", "▶", f); p.className = "btn sm"; p.ariaLabel = "Escuchar"; p.onclick = () => new Audio(url(x.audio)).play(); }
-    if (x && x.src) { const e = h("button", "Editar", f); e.className = "btn sm"; e.onclick = () => editar(x); }
+    if (x) {
+      const s = h("button", "", f); s.type = "button"; s.className = "stk"; s.ariaLabel = "Reproducir sticker " + cod;
+      const i = h("img", "", s); i.src = url(x.webp); i.alt = "";
+      if (x.audio) { h("span", VOZ(0), s).className = "alt"; h("span", "", s).className = "flash"; s.onclick = () => tocar(s, x.audio); }
+    }
+    h("span", `<b>Enviado al grupo</b><br><small>${cod} · ${new Date(m.t * 1000).toLocaleString()}</small>`, f).style.flex = "1";
+        if (x && x.src) { const e = h("button", "Editar", f); e.className = "btn sm"; e.onclick = () => editar(x); }
     const d = h("button", "Borrar", f); d.className = "btn sm bad";
     d.onclick = () => dialogo({ ico: ic("trash"), titulo: "¿Borrar del grupo?", texto: "Se eliminará para todos el sticker " + cod + ".", botones: [{ t: "Cancelar", sec: 1 }, { t: "Borrar", pri: 1, fn: async () => {
       d.disabled = true; d.textContent = "Borrando…";
@@ -230,7 +238,48 @@ const aj2 = jobAjustar; jobAjustar = () => { aj2(); jb.classList.toggle("min", !
 const ji2 = jobIniciar; jobIniciar = o => { grande = false; ji2(o); jobAjustar(); };
 jb.addEventListener("click", e => { if (!JOB || e.target.closest("button")) return; grande = !grande; jobAjustar(); });
 if (ls.get("pi_news") !== VERSION) {
-  const n = h("div", `<div role="dialog" aria-label="Novedades"><button class="x" aria-label="Cerrar">✕</button><h3 style="margin:0">🎉 Nueva actualización</h3><small>Versión ${VERSION}</small><ul style="padding-left:18px"><li>Barra de carga líquida: tócala para agrandarla</li><li>Tus envíos correctos, con «Ver más»</li><li>Edita un sticker enviado y reemplaza el anterior</li><li>Videos largos un poco más fluidos</li><li>Botón «Más tickets»</li></ul></div>`, document.body);
+  const n = h("div", `<div role="dialog" aria-label="Novedades"><button class="x" aria-label="Cerrar">✕</button><h3 style="margin:0">Nueva actualización</h3><small>Versión ${VERSION}</small><ul style="padding-left:18px">${NOVEDADES.cambios.map(t => `<li>${t}</li>`).join("")}</ul></div>`, document.body);
   n.id = "nv"; n.querySelector(".x").onclick = () => { ls.set("pi_news", VERSION); n.remove(); };
 }
+
+/* ---- un solo reproductor ---- */
+const VOZ = on => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="${on ? "M16 9a4 4 0 010 6M19 6a8 8 0 010 12" : "M3 3l18 18"}"/></svg>`;
+const rep = new Audio(); let sonando = null, dir = "";
+const marcaVoz = (s, on) => { s.querySelector(".alt").innerHTML = VOZ(on); const p = s.querySelector(".flash"); p.innerHTML = on ? "▶\uFE0E" : "❚❚"; p.classList.remove("ve"); void p.offsetWidth; p.classList.add("ve"); };
+const ojo = new IntersectionObserver(l => { if (l.some(e => !e.isIntersecting)) callar(); });
+function callar() { rep.pause(); }
+rep.onpause = rep.onended = () => { if (sonando && (rep.paused || rep.ended)) marcaVoz(sonando, false); };
+rep.onplay = () => sonando && marcaVoz(sonando, true);
+function tocar(s, audio) {
+  if (sonando === s) return rep.paused ? rep.play() : rep.pause();
+  if (sonando) { marcaVoz(sonando, false); ojo.unobserve(sonando); }
+  URL.revokeObjectURL(dir); dir = URL.createObjectURL(audio); sonando = s; rep.src = dir; ojo.observe(s); rep.play().catch(() => toast("No se pudo reproducir", "err"));
+}
+const callarPv = () => { if (!creando && $("pv").dataset.on) { corte++; (window.PVS || []).forEach(x => { try { x.stop(); } catch (e) {} }); } };
+$("pv").addEventListener("click", () => { if ($("pv").dataset.on) (window.PVS || []).forEach(x => { try { x.stop(); } catch (e) {} }); }, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) { callar(); callarPv(); } });
+addEventListener("pagehide", callar);
+document.addEventListener("click", e => { if (!e.target.closest(".stk")) { if (e.target.closest("#crear,.tabs,#tkmini,.nav")) callar(); } }, true);
+
+/* ---- navegar mientras se graba: atrás solo oculta el editor, «Crear sticker» vuelve a él ---- */
+const grabando = () => JOB && JOB.tipo === "crear" && JOB.fase === "nav";
+for (const [id, ver] of [["atras", false], ["crear", true]]) document.addEventListener("click", e => {
+  if (grabando() && e.target.closest("#" + id)) { e.stopImmediatePropagation(); e.preventDefault(); verEditor(ver); }
+}, true);
+setInterval(() => { if (grabando()) $("atras").disabled = false; }, 400);
+
+h("style", `
+body.enjob #crear{pointer-events:auto;opacity:1}
+body.grabando #ed>:first-child{pointer-events:auto;opacity:1}
+#jb .bar i{background:linear-gradient(180deg,#ffd54a,#ff6a00 45%,#b3130b)!important;box-shadow:0 0 16px #ff6a00!important;animation:lava 1.4s ease-in-out infinite alternate!important}
+#jb .bar i::before{background:radial-gradient(12px 7px at 14px 0,#fff3a0 98%,#0000) 0 0/30px 11px;animation:ola 2.2s linear infinite}
+#jb .bar i::after{background:radial-gradient(circle,#ffe27acc 3px,#0000 5px) 0 0/27px 20px,radial-gradient(circle,#7a0b0599 4px,#0000 6px) 11px 7px/35px 18px;animation:ola 3s linear infinite}
+@keyframes lava{to{filter:brightness(1.3) saturate(1.3)}}
+.stk{position:relative;flex:none;width:104px;height:104px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0004}
+.stk img{width:100%;height:100%;object-fit:contain}
+.stk .alt{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.stk .flash{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none}
+.stk .flash.ve{animation:ve .8s}
+@keyframes ve{0%,60%{opacity:1}100%{opacity:0}}
+.hi{flex-wrap:wrap}`, document.head);
 })();
