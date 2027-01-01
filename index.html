@@ -1016,7 +1016,7 @@ body.con-tk .sh-h .mi svg{width:40px;height:40px}
 
 <script>
 /* ============================== CONFIGURACIÓN ============================== */
-const VERSION = "18.5";
+const VERSION = "19.0";
 const FB_KEY = "AIzaSyCSncHoLe_vBTQbJrEZvawseHl6HpPnztA";
 const DB = "https://star-ia-6bea9-default-rtdb.firebaseio.com";
 const TIKTOK = "https://www.tiktok.com/@starking_hxp";
@@ -1592,7 +1592,7 @@ const SW = () => MODE == "v" ? vid.videoWidth : IMG ? IMG.naturalWidth : 0, SH =
 // primero baja fluidez y compresión; el tamaño (nitidez) es lo último que se sacrifica
 const PRESETS = [[512, 15, .82], [512, 15, .7], [512, 15, .58], [512, 12, .55], [512, 10, .48], [448, 10, .45], [384, 10, .4], [320, 9, .35], [256, 8, .3]];
 const OBJETIVO = { alta: 930e3, media: 780e3, baja: 400e3 };
-const PRESETS_30 = [[512, 8, .45], [448, 8, .42], [384, 8, .38], [384, 6, .36], [320, 7, .32], [320, 6, .26], [256, 6, .25], [256, 5, .2], [192, 6, .2], [128, 8, .1], [128, 5, .08]];
+const PRESETS_30 = [[512, 10, .4], [448, 10, .36], [384, 10, .32], [384, 8, .34], [320, 8, .3], [320, 6, .26], [256, 6, .25], [256, 5, .2], [192, 6, .2], [128, 8, .1], [128, 5, .08]];
 
 function setPv(on) { $("pv").innerHTML = ic(on ? "stop" : "play"); }
 /* el lienzo se ajusta al espacio libre: así el editor cabe en una sola pantalla */
@@ -3058,5 +3058,5 @@ new MutationObserver(ms => ms.forEach(m => m.type === "childList" ? m.addedNodes
 $("lang").value = IDI; document.documentElement.lang = IDI; traducir(document.body);
 $("lang").onchange = e => { IDI = e.target.value; ls.set("idioma", IDI); document.documentElement.lang = IDI; traducir(document.body); };
 </script>
-<script src="mejoras.js?v=2"></script>
+<script src="mejoras.js?v=19.0"></script>
 </body></html>
